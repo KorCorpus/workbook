@@ -945,7 +945,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="OCR" data-to="col-01">Upstage API로 스캔 PDF 텍스트 추출하기</li>
+    <li data-cat="OCR" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출하기</li>
     <li data-cat="[분류]">[사례 2 내용]</li>
     <li data-cat="[분류]">[사례 3 내용]</li>
     <li data-cat="[분류]">[사례 4 내용]</li>
@@ -953,22 +953,63 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   </ul>
 </section>
 
-<section id="col-01" data-stop="API 키 발급" data-cards data-scene="steps">
-  <h2>Upstage API 키 발급</h2>
-  <p data-do="card" data-term="1. 콘솔 접속" data-ex="회원가입 후 로그인">console.upstage.ai</p>
-  <p data-do="card" data-term="2. API 키 생성" data-ex="발급 직후 1회만 표시">API Keys > Create new key</p>
-  <p data-do="card" data-term="3. .env 파일 저장" data-ex="프로젝트 폴더에 저장">UPSTAGE_API_KEY=발급받은키</p>
-  <ul data-words hidden><li>API 키는 외부에 공개되면 안 됩니다. ‘.env’ 파일은 반드시 ‘.gitignore’에 추가하세요.</li></ul>
+<section id="col-00" data-list>
+  <h2>OCR 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
 </section>
 
-<section id="col-02" data-stop="OCR 실행과 교정" data-cards data-scene="prompts">
-  <h2>Upstage OCR 실행과 교정</h2>
-  <p data-do="card">원본 PDF 첫 1쪽만 Upstage Document Parse(ocr=force)로 테스트해 줘.
-추출 결과와 전체 예상 비용을 먼저 알려 줘.</p>
-  <p data-do="card">전체 PDF를 1쪽씩 Upstage API로 OCR해 ‘01_ocr’ 폴더에 원본 JSON 그대로 저장해 줘.
-이미 처리한 쪽은 건너뛰고, 호출 시각과 입력 해시, 파라미터를 ‘calls.jsonl’에 남겨 줘.</p>
-  <p data-do="card">OCR 결과를 원본 스캔 이미지와 쪽마다 대조해 교정해 줘.
-OCR 오인만 고치고, 원문 자체의 오자는 그대로 둔 채 별도 목록에 기록해 줘.</p>
+<section id="col-01" data-stop="작업 준비" data-pic="icon:folder">
+  <h2>작업 폴더와 보안 설정</h2>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1132 28" data-text="44 156 1072 28" data-typed="t:ocr_init" data-n="72"><q>OCR 실습 폴더에 00_source, 01_ocr, 02_corrected, scripts 폴더를 만들고 Git을 초기화해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:ocr_init_run" data-at="26 180 1060 220">폴더 4개와 Git 저장소 확인하기</p>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:ocr_env" data-n="66"><q>.env 파일을 만들어 UPSTAGE_API_KEY= 빈 칸을 넣어 두고, .gitignore에 .env를 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>왜 ‘.env’와 ‘.gitignore’를 먼저 만드나요?</b>API 키가 코드나 Git에 섞이면 외부에 유출될 수 있습니다.<br>키를 넣기 전에 ‘.gitignore’에 등록해 두면 안전합니다.</aside>
+  <p data-do="look" data-shot="t:ocr_env_run" data-at="26 180 1060 200">‘.env’ 생성과 ‘.gitignore’ 등록 확인하기</p>
+</section>
+
+<section id="col-02" data-stop="API 키 발급" data-pic="icon:plug">
+  <h2>Upstage API 키 발급과 저장</h2>
+  <p data-do="click" data-shot="ocr-upstage-login" data-at="423 452 354 44"><q>console.upstage.ai</q> 접속 후 <i class="ui btn">Continue</i> 클릭</p>
+  <p data-do="click" data-shot="ocr-upstage-keys" data-at="1002 99 154 39">왼쪽 <i class="ui tab">API Keys</i>에서 <i class="ui btn">+ Create new key</i> 클릭</p>
+  <p data-do="click" data-shot="ocr-upstage-keys" data-at="1043 299 56 29">발급된 키 옆 <i class="ui btn">Copy</i> 클릭</p>
+  <aside><b>발급된 키는 왜 바로 복사하나요?</b>보안상 발급 직후 한 번만 전체가 표시됩니다.<br>창을 닫기 전에 복사해 ‘.env’에 붙여 넣으세요.</aside>
+  <p data-do="look" data-shot="ocr-env-edit" data-at="286 90 914 31">VS Code에서 ‘.env’를 열어 ‘UPSTAGE_API_KEY=’ 뒤에 붙여넣기 후 저장</p>
+</section>
+
+<section id="col-03" data-stop="예시 PDF" data-pic="icon:doc">
+  <h2>예시 PDF 다운로드</h2>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1132 28" data-text="44 156 1072 28" data-typed="t:ocr_dl" data-n="62"><q>국립국어원 새국어생활 공개 PDF(29_0302.pdf)를 00_source 폴더에 내려받고 쪽수를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>왜 국립국어원 공개 간행물을 쓰나요?</b>저작권 걱정 없이 누구나 실습할 수 있는 공개 자료입니다.<br>표, 각주, 세로 머리말이 들어 있어 OCR 연습에 알맞습니다.</aside>
+  <p data-do="look" data-shot="t:ocr_dl_run" data-at="26 180 1060 200">‘00_source/29_0302.pdf’ 저장과 14쪽 확인하기</p>
+</section>
+
+<section id="col-04" data-stop="1쪽 테스트" data-pic="icon:spark">
+  <h2>1쪽 파일럿 테스트</h2>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1120 28" data-text="44 156 1060 28" data-typed="t:ocr_p1" data-n="63"><q>전체 실행 전에 1쪽만 Upstage Document Parse로 OCR 테스트하고 소요 시간과 결과를 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>왜 1쪽만 먼저 실행하나요?</b>API는 쪽수만큼 비용이 발생합니다.<br>1쪽으로 추출 품질과 예상 시간을 확인한 뒤 전체를 실행하세요.</aside>
+  <p data-do="look" data-shot="t:ocr_p1_run" data-at="26 180 1060 220">소요 시간(2.29초)과 추출 품질 확인하기</p>
+</section>
+
+<section id="col-05" data-stop="전체 실행" data-pic="icon:loop">
+  <h2>전체 파이프라인 실행</h2>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:ocr_all" data-n="56"><q>전체 14쪽을 1쪽씩 OCR 실행하고 원본 JSON과 호출 기록(calls.jsonl)을 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>왜 1쪽씩 나눠 원본 JSON과 기록을 남기나요?</b>중간에 끊겨도 완료된 쪽은 건너뛰고 이어서 실행할 수 있습니다.<br>SHA-256 해시와 실행 시각을 남기면 재현 가능성을 검증할 수 있습니다.</aside>
+  <p data-do="look" data-shot="t:ocr_all_run" data-at="26 180 1060 260">14쪽 완료와 ‘calls.jsonl’ 기록 확인하기</p>
+</section>
+
+<section id="col-06" data-stop="원본 대조 교정" data-pic="icon:rules">
+  <h2>원본 대조 교정</h2>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1012 28" data-text="44 156 952 28" data-typed="t:ocr_fix" data-n="53"><q>7쪽 원본 이미지와 OCR 결과를 대조해 오인식을 교정하고 02_corrected에 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>OCR 결과를 왜 원본과 대조하나요?</b>세로 머리말 ‘네넴띤’이 ‘비빔면’으로 잘못 읽히는 오인식이 생깁니다.<br>원본 JSON은 그대로 두고 교정본만 ‘02_corrected/’에 따로 저장하세요.</aside>
+  <p data-do="look" data-shot="t:ocr_fix_run" data-at="26 180 1060 220">교정 3건과 저장 경로 확인하기</p>
+  <p data-do="look" data-shot="ocr-diff" data-at="517 121 644 135">원본 이미지와 교정 내역 대조하기</p>
+</section>
+
+<section id="col-07" data-stop="결과 확인" data-pic="icon:chart">
+  <h2>수집 결과 보고서 확인</h2>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 855 28" data-text="44 156 795 28" data-typed="t:ocr_rep" data-n="40"><q>수집과 교정 결과를 요약한 HTML 보고서를 만들어 브라우저로 띄워 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:ocr_rep_run" data-at="26 180 1060 190">보고서 생성 확인하기</p>
+  <p data-do="look" data-shot="ocr-result" data-at="28 80 1144 98">처리 쪽수, 추출 요소 분포, 교정된 표 확인하기</p>
 </section>
 
 </article>
