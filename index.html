@@ -175,7 +175,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 #next.fin { background:var(--blue); border-color:var(--blue); }
 #cheer { position:absolute; inset:0; z-index:9; display:grid; place-items:center; background:rgba(35,40,46,.52); backdrop-filter:blur(4px); }
 #cheer[hidden] { display:none; }
-#cheer canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#cheer canvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
 #cheer .box { position:relative; z-index:1; width:min(520px,88%); padding:34px 32px 28px; border-radius:var(--r-lg); background:#fff; border:2px solid var(--blue); box-shadow:0 20px 56px rgba(0,0,0,.28); text-align:center; animation:cheerPop .32s cubic-bezier(.22,1,.36,1); }
 #cheer img { width:64px; height:64px; margin-bottom:12px; animation:bob 1.8s ease-in-out infinite; }
 #cheer h3 { margin:0; font-size:26px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
