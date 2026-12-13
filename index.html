@@ -945,12 +945,30 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="[분류]">[사례 1 내용]</li>
+    <li data-cat="OCR" data-to="col-01">Upstage API로 스캔 PDF 텍스트 추출하기</li>
     <li data-cat="[분류]">[사례 2 내용]</li>
     <li data-cat="[분류]">[사례 3 내용]</li>
     <li data-cat="[분류]">[사례 4 내용]</li>
     <li data-cat="[분류]">[사례 5 내용]</li>
   </ul>
+</section>
+
+<section id="col-01" data-stop="API 키 발급" data-cards data-scene="steps">
+  <h2>Upstage API 키 발급</h2>
+  <p data-do="card" data-term="1. 콘솔 접속" data-ex="회원가입 후 로그인">console.upstage.ai</p>
+  <p data-do="card" data-term="2. API 키 생성" data-ex="발급 직후 1회만 표시">API Keys > Create new key</p>
+  <p data-do="card" data-term="3. .env 파일 저장" data-ex="프로젝트 폴더에 저장">UPSTAGE_API_KEY=발급받은키</p>
+  <ul data-words hidden><li>API 키는 외부에 공개되면 안 됩니다. ‘.env’ 파일은 반드시 ‘.gitignore’에 추가하세요.</li></ul>
+</section>
+
+<section id="col-02" data-stop="OCR 실행과 교정" data-cards data-scene="prompts">
+  <h2>Upstage OCR 실행과 교정</h2>
+  <p data-do="card">원본 PDF 첫 1쪽만 Upstage Document Parse(ocr=force)로 테스트해 줘.
+추출 결과와 전체 예상 비용을 먼저 알려 줘.</p>
+  <p data-do="card">전체 PDF를 1쪽씩 Upstage API로 OCR해 ‘01_ocr’ 폴더에 원본 JSON 그대로 저장해 줘.
+이미 처리한 쪽은 건너뛰고, 호출 시각과 입력 해시, 파라미터를 ‘calls.jsonl’에 남겨 줘.</p>
+  <p data-do="card">OCR 결과를 원본 스캔 이미지와 쪽마다 대조해 교정해 줘.
+OCR 오인만 고치고, 원문 자체의 오자는 그대로 둔 채 별도 목록에 기록해 줘.</p>
 </section>
 
 </article>
@@ -1104,7 +1122,7 @@ const at = (x, y, w, h, k, cls, body) => `<div${k === '' ? '' : ` data-k="${k}"`
 const draw = (k, body) => `<svg${k === '' ? '' : ` data-k="${k}"`} viewBox="0 0 1200 760" style="left:0;top:0;width:1200px;height:760px">${body}</svg>`;
 const said = (q, l) => `❯ ${q}` + l.filter(Boolean).map((x) => `<br><span class="hot">⏺</span> ${x}`).join('');
 const under = (s) => s.includes(' (') ? `<div>${s.replace(/ (\(.*)/, '<em style="display:block;font-size:20px;font-weight:500;white-space:nowrap">$1</em>')}</div>` : s;   // 괄호 안은 아래에 작게
-const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool'];   // 필수 용어: 빨리 나오는 장면
+const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool', 'steps'];   // 필수 용어: 빨리 나오는 장면
 const parts = (d) => d.split(/, (?![^(]*\))/).filter(Boolean);   // 쉼표로 나눈 칸. 괄호 안의 쉼표는 나누지 않는다
 const head = (x, e = '') => `<div class="row"><div class="ic">${x.i}</div><strong>${x.t}</strong>${e && `<em>${e}</em>`}</div>`, name = (x) => `<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><strong>${x.t}</strong><em>${x.e}</em></div>`;
 const SCENE = {
@@ -1138,6 +1156,10 @@ const SCENE = {
   ko: (L) => L.map((x, i) => at(44 + 378 * i, 120, 356, 520, i, 'cell box ' + (i === 1 ? 'only' : 'fill'), '')
     + at(68 + 378 * i, 164, 308, 0, i, '', `<div style="text-align:center"><strong style="font-size:34px;${i === 1 ? 'color:#B4552B' : ''}">${x.t}</strong><em style="display:block;margin-top:12px;font-size:20px;${i === 1 ? 'color:#B4552B' : ''}">${x.e}</em></div>`)
     + at(68 + 378 * i, 376, 308, 196, i, 'cell paper', i === 0 ? `<div class="mono" style="font-size:28px"><q>${x.d}</q></div>` : `<div style="padding:0 16px;font-size:24px;font-weight:600;color:var(--ink)">${x.d}</div>`)).join(''),
+  steps: (L, w) => L.map((x, i) => at(44 + 378 * i, 56, 356, 464, i, 'cell box ' + (i === 2 ? 'best' : 'fill'), '')
+    + at(68 + 378 * i, 100, 308, 0, i, i === 2 ? 'on' : '', `<div style="text-align:center"><strong style="font-size:31px">${x.t}</strong><em style="display:block;margin-top:10px;font-size:19px">${x.e}</em></div>`)
+    + at(68 + 378 * i, 286, 308, 196, i, 'cell paper', `<div class="mono" style="padding:0 10px;font-size:${x.d.length > 20 ? 14 : 18}px;color:var(--ink)">${i === 1 ? x.d : `<q>${x.d}</q>`}</div>`)).join('')
+    + (w[0] ? at(44, 558, 1112, 140, 2, 'cell only box', `<div style="padding:0 36px;font-size:23px;line-height:1.45;font-weight:600">${w[0]}</div>`) : ''),
   orch: ([head0, ...tools]) => at(44, 68, 1112, 624, 0, 'cell fill box', '')
     + at(80, 116, 1040, 0, 0, '', `<div style="text-align:center"><strong style="font-size:44px">${head0.t}</strong><em style="display:block;margin-top:14px;font-size:25px;color:var(--ink)">${head0.d}</em></div>`)
     + tools.map((x, i) => at(84 + 354 * i, 300, 324, 336, i + 1, 'cell box paper', `<div class="tile" style="gap:20px"><div class="ic big" style="width:116px;height:116px;border-radius:24px;overflow:hidden">${x.i}</div><strong style="font-size:36px">${x.t}</strong></div>`)).join(''),
