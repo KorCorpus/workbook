@@ -78,8 +78,15 @@ header { display:flex; align-items:center; gap:24px; min-height:62px; padding:12
 .map a b { font-size:22px; } .map a span { font-size:18px; } .map a i img { width:62%; height:62%; object-fit:contain; } .map a i svg { width:58%; height:58%; fill:none; stroke:var(--blue); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .map .seen i { border-color:#1E7F4F; background:#E1F1E7; color:#1E6B45; } .map .seen i::after { content:"✓"; position:absolute; right:-9px; top:-9px; width:27px; height:27px; display:grid; place-items:center; border-radius:50%; background:#1E7F4F; color:#fff; font-size:17px; } .map .next i { border-color:var(--orange); background:var(--orange); color:#fff; box-shadow:0 0 0 7px rgb(224 112 63 / .25); } .map .next i svg { stroke:#fff; } .map .next i:has(img) { background:#fff; }
 .walker { position:absolute; left:0; top:0; width:calc(34px + var(--r)*.6); offset-rotate:0deg; offset-anchor:50% calc(100% + var(--r) - 3px); offset-distance:100%; pointer-events:none; animation:walk 1.6s ease-in-out backwards, hop 1.2s steps(2) infinite; } @keyframes walk { from { offset-distance:0%; } }
-.shelf { position:absolute; inset:32px 50px; display:grid; grid-template-columns:150px 1fr; grid-auto-rows:1fr; gap:14px 20px; align-items:stretch; } .shelf h3 { align-self:center; margin:0; font-size:23px; line-height:1.35; word-break:keep-all; } .shelf div { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-#cards .shelf a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:2.5px solid #C6CBCF; border-radius:18px; background:#fff; text-align:center; line-height:1.3; transition:translate .15s; } #cards .shelf a:hover { border-color:var(--orange); translate:0 -5px; } .shelf i { display:grid; place-items:center; width:58px; height:58px; margin-bottom:2px; } .shelf i img { width:54px; height:54px; object-fit:contain; } .shelf i svg { width:50px; height:50px; fill:none; stroke:var(--blue); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .shelf b { font-size:21px; } .shelf span { font-size:18px; }
+.shelf { position:absolute; inset:0; padding:24px 44px 32px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
+.shelf-tip { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 20px; border-radius:14px; background:#E6EFF6; border:1.5px solid #B9D2E4; } .shelf-tip span { font-size:19px; font-weight:600; color:var(--ink); }
+#cards .shelf-tip a { display:inline-flex; align-items:center; gap:10px; padding:7px 16px; border:2px solid var(--blue); border-radius:10px; background:#fff; color:var(--blue); font-size:18px; font-weight:700; } #cards .shelf-tip a:hover { border-color:var(--orange); background:var(--orange); color:#fff; } .shelf-tip img { width:24px; height:24px; object-fit:contain; }
+.shelf-grid { display:grid; grid-template-columns:148px 1fr; gap:12px 18px; align-items:stretch; } .shelf h3 { align-self:center; margin:0; font-size:21px; line-height:1.35; word-break:keep-all; } .shelf-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+#cards .shelf-row a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:112px; padding:12px 10px; border:2px solid #C6CBCF; border-radius:16px; background:#fff; text-align:center; line-height:1.25; transition:translate .15s; } #cards .shelf-row a:hover { border-color:var(--orange); translate:0 -4px; } .shelf-row i { display:grid; place-items:center; width:46px; height:46px; } .shelf-row i img { width:44px; height:44px; object-fit:contain; } .shelf-row i svg { width:42px; height:42px; fill:none; stroke:var(--blue); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .shelf-row b { font-size:19px; } .shelf-row small { display:inline-block; margin-top:2px; padding:1px 8px; border-radius:99px; background:#EDF1F5; color:var(--sub); font-size:12px; font-weight:600; }
+.shelf-sep { border:0; border-top:2px solid #D5D8DA; margin:8px 0 4px; }
+.shelf-sub { display:flex; align-items:center; gap:10px; } .shelf-sub strong { font-size:22px; } .shelf-sub em { font-style:normal; padding:3px 10px; border-radius:99px; background:var(--ink); color:#fff; font-size:13px; font-weight:700; }
+.shelf-warn { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 20px; border-radius:14px; background:#FFF6F1; border:2px solid var(--orange); color:#B4552B; font-size:16px; font-weight:600; }
+#cards .shelf-warn a { flex:none; padding:6px 14px; border:2px solid var(--orange); border-radius:10px; background:#fff; color:#B4552B; font-size:15px; font-weight:700; } #cards .shelf-warn a:hover { background:var(--orange); color:#fff; }
 .goal { position:absolute; translate:-50% -50%; width:64px; height:64px; display:grid; place-items:center; border-radius:50%; background:var(--ink); } .goal svg { width:38px; height:38px; fill:#FFB81C; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .kit { position:absolute; translate:-50% -50%; padding:0 12px; background:#fff; color:var(--sub); font-size:19px; font-weight:700; line-height:30px; white-space:nowrap; } .map a em { display:block; height:20px; white-space:nowrap; } .map a em svg { width:18px; height:18px; fill:#D3D7DA; } .map a em .on { fill:#FFB81C; }
 .part { position:absolute; inset:0; display:grid; grid-template-columns:500px 1fr; } .part > div { padding:80px 40px 60px 70px; display:flex; flex-direction:column; color:#fff; } .part i { font-style:normal; font-size:120px; line-height:1; font-weight:700; color:var(--orange); } .part strong { margin-top:24px; font-size:60px; line-height:1.25; font-weight:700; word-break:keep-all; } .part > div > img { width:150px; margin-top:auto; }
@@ -578,7 +585,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="plug-01" data-kit="에이전트 활용" data-pic="logo:claude-mem.png">
+<section id="plug-01" data-kit="에이전트 활용" data-kind="플러그인" data-pic="logo:claude-mem.png">
   <h2>claude-mem<span>이전 작업 검색</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 831 28" data-text="44 156 748 28" data-typed="t:i_mem" data-n="62"><q>/plugin install claude-mem --marketplace thedotmack/claude-mem</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -586,7 +593,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <small data-when>활용</small>
 </section>
 
-<section id="plug-02" data-kit="에이전트 활용" data-pic="logo:caveman.svg">
+<section id="plug-02" data-kit="에이전트 활용" data-kind="플러그인" data-pic="logo:caveman.svg">
   <h2>Caveman<span>간결한 답변</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 795 28" data-text="44 156 712 28" data-typed="t:i_caveman" data-n="59"><q>/plugin install caveman --marketplace JuliusBrussee/caveman</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -595,31 +602,53 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="look" data-shot="t:cave_run" data-at="14 300 560 28">답변 확인하기</p>
 </section>
 
-<section id="plug-03" data-kit="에이전트 활용" data-pic="logo:ponytail.svg">
+<section id="plug-03" data-kit="에이전트 활용" data-kind="플러그인" data-pic="logo:ponytail.svg">
   <h2>Ponytail<span>짧은 코드</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 831 28" data-text="44 156 748 28" data-typed="t:i_ponytail" data-n="62"><q>/plugin install ponytail --marketplace DietrichGebert/ponytail</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-trend" data-kit="에이전트 활용" data-pic="logo:trendshift.png">
+<section id="plug-trend" data-kit="추천" data-pic="logo:trendshift.png">
   <h2>Trendshift<span>확장 기능 찾기</span></h2>
   <p data-do="look" data-shot="trendshift" data-at="32 230 804 420"><q>trendshift.io/weekly</q> 접속 후 주간 인기 저장소 확인하기</p>
   <aside><b>Trendshift가 무엇인가요?</b>이번 주에 주목받는 에이전트 확장 기능(GitHub 저장소)을 한 번에 확인할 수 있는 사이트입니다.</aside>
 </section>
 
-<section id="plug-04" data-kit="지식 베이스" data-pic="logo:dropbox.svg">
-  <h2>Dropbox<span>파일 검색과 정리</span></h2>
-  <p data-do="type" data-shot="t:blank" data-at="14 156 686 28" data-text="44 156 604 28" data-typed="t:i_dropbox" data-n="50"><q>/plugin install dropbox@anthropic-plugin-directory</q> 입력 후 <kbd>Enter</kbd></p>
-  <small data-when>설치</small>
+<section id="plug-playwright" data-kit="데이터 수집" data-kind="MCP" data-pic="logo:playwright.svg" data-cards data-scene="tool">
+  <h2>Playwright<span>웹 자동화</span></h2>
+  <p data-do="card" data-term="Playwright" data-pic="logo:playwright.svg" data-ex="MCP">Microsoft 공식 브라우저 자동화 MCP로 웹페이지를 열고 읽고 클릭합니다.</p>
+  <p data-do="card" data-term="설치" data-ex="github.com/microsoft/playwright-mcp">claude mcp add playwright npx @playwright/mcp@latest</p>
+  <ul data-words hidden><li>https://github.com/microsoft/playwright-mcp</li><li>확인일: 2026-12-13</li></ul>
 </section>
 
-<section id="plug-05" data-kit="지식 베이스" data-pic="logo:obsidian.svg">
+<section id="plug-firecrawl" data-kit="데이터 수집" data-kind="MCP" data-pic="logo:firecrawl.png" data-cards data-scene="tool">
+  <h2>Firecrawl<span>웹 마크다운 수집</span></h2>
+  <p data-do="card" data-term="Firecrawl" data-pic="logo:firecrawl.png" data-ex="MCP">웹페이지를 정제된 마크다운으로 수집합니다.</p>
+  <p data-do="card" data-term="설치" data-ex="firecrawl.dev">TODO (API 키 발급 후 공식 문서 기준 MCP 설정)</p>
+  <ul data-words hidden><li>https://www.firecrawl.dev/</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-gdrive" data-kit="지식 베이스" data-kind="MCP" data-pic="logo:gdrive.png" data-cards data-scene="tool">
+  <h2>Google Drive<span>클라우드 문서 연결</span></h2>
+  <p data-do="card" data-term="Google Drive" data-pic="logo:gdrive.png" data-ex="MCP">Google Drive의 문서와 파일을 검색하고 읽어옵니다.</p>
+  <p data-do="card" data-term="설치" data-ex="drive.google.com">TODO (공식 커넥터 및 MCP 설치 명령 확인 필요)</p>
+  <ul data-words hidden><li>https://drive.google.com/</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-05" data-kit="지식 베이스" data-kind="플러그인" data-pic="logo:obsidian.svg">
   <h2>Obsidian<span>문서 연결</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 867 28" data-text="44 156 785 28" data-typed="t:i_obsidian" data-n="65"><q>/plugin install obsidian --marketplace obsidianmd/obsidian-skills</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-06" data-kit="지식 베이스" data-pic="logo:graphify.png">
+<section id="plug-zotero" data-kit="지식 베이스" data-kind="MCP" data-pic="logo:zotero.png" data-cards data-scene="tool">
+  <h2>Zotero<span>문헌 서재 연결</span></h2>
+  <p data-do="card" data-term="Zotero" data-pic="logo:zotero.png" data-ex="MCP">내 문헌 서재를 검색, 요약하고 인용을 정리합니다.</p>
+  <p data-do="card" data-term="설치" data-ex="zotero.org">TODO (사용할 Zotero MCP 패키지 확정 필요)</p>
+  <ul data-words hidden><li>https://www.zotero.org/</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-06" data-kit="지식 베이스" data-kind="플러그인" data-pic="logo:graphify.png">
   <h2>Graphify<span>지식 그래프</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 636 28" data-text="44 156 554 28" data-typed="t:i_graphify" data-n="41"><q>github.com/Graphify-Labs/graphify를 설치해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -627,48 +656,97 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <small data-when>활용</small>
 </section>
 
-<section id="plug-07" data-kit="문서 작성" data-pic="icon:doc">
+<section id="plug-07" data-kit="문서 작성" data-kind="MCP" data-pic="icon:doc">
   <h2>HWPX<span>한글 문서</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 804 28" data-text="44 156 722 28" data-typed="t:i_hwpx" data-n="54"><q>github.com/airmang/python-hwpx-automation을 MCP로 설치해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-08" data-kit="문서 작성" data-pic="logo:powerpoint.png">
+<section id="plug-pandoc" data-kit="문서 작성" data-kind="CLI" data-pic="logo:pandoc.svg" data-cards data-scene="tool">
+  <h2>Pandoc<span>문서 형식 변환</span></h2>
+  <p data-do="card" data-term="Pandoc" data-pic="logo:pandoc.svg" data-ex="CLI">마크다운 원고를 Word, PDF, HTML로 변환합니다. 설치 후 Claude Code에게 ‘pandoc으로 docx 만들어 줘’라고 요청하세요.</p>
+  <p data-do="card" data-term="설치" data-ex="pandoc.org">brew install pandoc</p>
+  <ul data-words hidden><li>https://pandoc.org/</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-08" data-kit="문서 작성" data-kind="플러그인" data-pic="logo:powerpoint.png">
   <h2>PowerPoint MCP<span>PPT 편집</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 915 28" data-text="44 156 833 28" data-typed="t:i_ppt" data-n="69"><q>/plugin install powerpoint-mcp --marketplace kzarzycki/powerpoint-mcp</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-09" data-kit="디자인" data-pic="icon:chart">
+<section id="plug-09" data-kit="디자인" data-kind="플러그인" data-pic="icon:chart">
   <h2>Diagram Design<span>그래프 제작</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 963 28" data-text="44 156 881 28" data-typed="t:i_diagram" data-n="73"><q>/plugin install diagram-design --marketplace cathrynlavery/diagram-design</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-10" data-kit="디자인" data-pic="logo:canva.svg">
+<section id="plug-astryx" data-kit="디자인" data-kind="MCP" data-pic="logo:astryx.svg" data-cards data-scene="tool">
+  <h2>Astryx<span>디자인 시스템</span></h2>
+  <p data-do="card" data-term="Astryx" data-pic="logo:astryx.svg" data-ex="MCP">Meta 공식 오픈소스 디자인 시스템(베타)입니다.</p>
+  <p data-do="card" data-term="연결" data-ex="astryx.atmeta.com">claude mcp add --transport http astryx https://astryx.atmeta.com/mcp</p>
+  <ul data-words hidden><li>https://astryx.atmeta.com/</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-10" data-kit="디자인" data-kind="플러그인" data-pic="logo:canva.svg">
   <h2>Canva<span>디자인 제작</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 624 28" data-text="44 156 542 28" data-typed="t:i_canva" data-n="45"><q>/plugin install canva@claude-plugins-official</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
   <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다.<br>‘/mcp’를 입력하고 ‘Canva’를 선택해 로그인하세요.</aside>
 </section>
 
-<section id="plug-11" data-kit="디자인" data-pic="logo:figma.svg">
+<section id="plug-11" data-kit="디자인" data-kind="플러그인" data-pic="logo:figma.svg">
   <h2>Figma<span>화면 디자인</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 624 28" data-text="44 156 542 28" data-typed="t:i_figma" data-n="45"><q>/plugin install figma@claude-plugins-official</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
   <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다.<br>‘/mcp’를 입력하고 ‘Figma’를 선택해 로그인하세요.</aside>
 </section>
 
-<section id="plug-12" data-kit="개발" data-pic="logo:rea.png">
+<section id="plug-superpowers" data-kit="개발" data-kind="플러그인" data-pic="icon:spark" data-cards data-scene="tool">
+  <h2>Superpowers<span>개발 워크플로</span></h2>
+  <p data-do="card" data-term="Superpowers" data-pic="icon:spark" data-ex="플러그인">계획, 테스트, 코드 리뷰까지 체계적인 개발 워크플로를 제공합니다.</p>
+  <p data-do="card" data-term="설치" data-ex="github.com/obra/superpowers">/plugin install superpowers --marketplace obra/superpowers</p>
+  <ul data-words hidden><li>https://github.com/obra/superpowers</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-12" data-kit="개발" data-kind="플러그인" data-pic="logo:rea.png">
   <h2>REA<span>역공학 분석</span></h2>
   <p data-do="click" data-shot="rea" data-at="534 594 116 48"><q>rea.tools</q> 접속 후 <i class="ui btn">Get started</i> 클릭</p>
   <aside><b>REA가 무엇인가요?</b>특정 프로그램의 작동 원리를 역공학으로 분석하는 도구입니다.</aside>
 </section>
 
-<section id="plug-13" data-kit="개발" data-pic="logo:rust-anything.png">
+<section id="plug-13" data-kit="개발" data-kind="CLI" data-pic="logo:rust-anything.png">
   <h2>Rust Anything<span>Rust 재작성</span></h2>
   <p data-do="look" data-shot="rust-anything" data-at="54 562 426 138"><q>rustanything.ai</q> 접속 후 설치 프롬프트 복사하기</p>
   <aside><b>Rust Anything이 무엇인가요?</b>기존 프로그램의 기능은 그대로 두고 더 빠르고 안전한 ‘Rust’로 재작성하는 도구입니다.</aside>
+</section>
+
+<section id="plug-devtools" data-kit="개발" data-kind="MCP" data-pic="logo:chrome.svg" data-cards data-scene="tool">
+  <h2>Chrome DevTools<span>개발자 도구</span></h2>
+  <p data-do="card" data-term="Chrome DevTools" data-pic="logo:chrome.svg" data-ex="MCP">Google 공식 MCP로 콘솔과 네트워크 요청을 읽어 웹페이지가 데이터를 어디서 불러오는지 확인합니다.</p>
+  <p data-do="card" data-term="설치" data-ex="github.com/ChromeDevTools/chrome-devtools-mcp">claude mcp add chrome-devtools npx chrome-devtools-mcp@latest</p>
+  <ul data-words hidden><li>https://github.com/ChromeDevTools/chrome-devtools-mcp</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-chrome" data-kit="에이전트용 브라우저" data-kind="확장 프로그램" data-pic="logo:claude.svg" data-cards data-scene="tool">
+  <h2>Claude in Chrome<span>브라우저 확장</span></h2>
+  <p data-do="card" data-term="Claude in Chrome" data-pic="logo:claude.svg" data-ex="확장 프로그램">Anthropic 공식 확장 프로그램입니다. Claude Code에서 ‘/chrome’으로 연결합니다. 유료 플랜이 필요합니다.</p>
+  <p data-do="card" data-term="연결" data-ex="claude.ai/chrome">/chrome</p>
+  <ul data-words hidden><li>https://claude.ai/chrome</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-aside" data-kit="에이전트용 브라우저" data-kind="앱" data-pic="logo:aside.png" data-cards data-scene="tool">
+  <h2>Aside<span>독립 AI 브라우저</span></h2>
+  <p data-do="card" data-term="Aside" data-pic="logo:aside.png" data-ex="앱">에이전트가 내장된 독립 AI 브라우저입니다.</p>
+  <p data-do="card" data-term="연결" data-ex="aside.com">claude mcp add --scope user aside -- aside mcp</p>
+  <ul data-words hidden><li>https://aside.com/</li><li>확인일: 2026-12-13</li></ul>
+</section>
+
+<section id="plug-egolite" data-kit="에이전트용 브라우저" data-kind="앱" data-pic="logo:egolite.svg" data-cards data-scene="tool">
+  <h2>ego lite<span>에이전트 전용 브라우저</span></h2>
+  <p data-do="card" data-term="ego lite" data-pic="logo:egolite.svg" data-ex="앱">Claude Code가 조작하는 에이전트 전용 브라우저로 작업 공간이 분리됩니다.</p>
+  <p data-do="card" data-term="설치" data-ex="lite.ego.app">TODO (공식 사이트에서 설치 후 연결 명령 확인 필요)</p>
+  <ul data-words hidden><li>https://lite.ego.app/</li><li>확인일: 2026-12-13</li></ul>
 </section>
 
 </article>
@@ -948,7 +1026,7 @@ const at = (x, y, w, h, k, cls, body) => `<div${k === '' ? '' : ` data-k="${k}"`
 const draw = (k, body) => `<svg${k === '' ? '' : ` data-k="${k}"`} viewBox="0 0 1200 760" style="left:0;top:0;width:1200px;height:760px">${body}</svg>`;
 const said = (q, l) => `❯ ${q}` + l.filter(Boolean).map((x) => `<br><span class="hot">⏺</span> ${x}`).join('');
 const under = (s) => s.includes(' (') ? `<div>${s.replace(/ (\(.*)/, '<em style="display:block;font-size:20px;font-weight:500;white-space:nowrap">$1</em>')}</div>` : s;   // 괄호 안은 아래에 작게
-const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex'];   // 필수 용어: 빨리 나오는 장면
+const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool'];   // 필수 용어: 빨리 나오는 장면
 const parts = (d) => d.split(/, (?![^(]*\))/).filter(Boolean);   // 쉼표로 나눈 칸. 괄호 안의 쉼표는 나누지 않는다
 const head = (x, e = '') => `<div class="row"><div class="ic">${x.i}</div><strong>${x.t}</strong>${e && `<em>${e}</em>`}</div>`, name = (x) => `<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><strong>${x.t}</strong><em>${x.e}</em></div>`;
 const SCENE = {
@@ -999,6 +1077,11 @@ const SCENE = {
     + panes.map((x, i) => { const col = i % 2, row = i >> 1, badge = x.e === '완료' ? '#1E7F4F' : x.e === '응답 대기' ? '#E0703F' : '#226192';
       return at(70 + col * 540, 118 + row * 252, 520, 232, i, 'cell box', `<div style="width:100%;height:100%;padding:26px 28px;border-radius:16px;background:#22262B;border:1.5px solid #3A4046;display:flex;flex-direction:column;justify-content:space-between;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong style="font-size:25px;color:#E6E8EA">${x.t}</strong><span style="flex:none;padding:5px 14px;border-radius:99px;background:${badge};color:#fff;font-size:17px;font-weight:600">${x.e}</span></div><div class="mono" style="font-size:22px;white-space:nowrap;color:#CBD3D9"><span style="color:var(--orange)">›</span> ${x.d}</div></div>`); }).join('')
     + at(44, 666, 1112, 0, 3, '', `<div style="text-align:center;font-size:24px;color:var(--sub)">${w[0]}</div>`),
+  tool: ([info, cmd], w) => at(44, 72, 1112, 276, 0, 'cell fill box', '')
+    + at(88, 116, 1024, 188, 0, '', `<div class="row" style="gap:34px;height:100%"><div class="ic big" style="width:108px;height:108px;padding:14px;border-radius:24px;background:#fff">${info.i}</div><div style="text-align:left;flex:1"><div style="display:flex;align-items:center;gap:14px"><strong style="font-size:40px">${info.t}</strong><span style="padding:4px 14px;border-radius:99px;background:var(--blue);color:#fff;font-size:18px;font-weight:700">${info.e}</span></div><p style="margin:12px 0 0;font-size:24px;line-height:1.5;color:var(--ink)">${info.d}</p></div></div>`)
+    + at(44, 384, 1112, 210, 1, 'cell box', '')
+    + at(88, 412, 1024, 154, 1, '', `<div style="display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;text-align:left"><strong style="font-size:24px;color:var(--sub)">${cmd.t}</strong><div class="mono" style="font-size:22px;color:var(--ink)">${cmd.d.startsWith('TODO') ? `<span style="color:var(--sub)">${cmd.d}</span>` : `<q>${cmd.d}</q>`}</div></div>`)
+    + at(44, 634, 1112, 0, 1, '', `<div style="display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--sub)"><a href="${w[0]}" target="_blank" rel="noopener" style="padding:8px 18px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:600">${w[0].replace(/^https?:\/\//, '')}</a><span>${w[1] ?? ''}</span></div>`),
   prompts: (L) => { const h = Math.min(150, 690 / L.length); return L.map((x, i) => at(44, 36 + h * i, 1112, h - 16, i, 'pane', `<div class="ask"><strong>${x.t}</strong><q>${x.d}</q></div>`)).join(''); },
   docs: ([a, b, c], w) => { const hi = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="hot">$&</span>');
     return at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
@@ -1016,7 +1099,14 @@ const seen = () => { try { return new Set(JSON.parse(keep('seen') ?? '[]')); } c
 const stops = (own) => own.reduce((m, e) => { if (e.dataset.stop || !m.length || !own[0].dataset.stop) { const h = e.querySelector('h2'), [a, c] = e.dataset.stop?.split('|') ?? [h.firstChild.textContent, h.querySelector('span')?.textContent ?? '']; m.push({e, name: a, sub: c, pages: [e]}); } else m.at(-1).pages.push(e); return m; }, []);
 const emblem = (e, title) => { const v = (e.dataset.pic ?? document.querySelector(`#src [data-term="${title}"]`)?.dataset.pic)?.split(':'); return v?.[0] === 'logo' ? `<img src="그림/로고/${v[1].split('|')[0]}" alt="">` : `<svg viewBox="0 0 24 24">${DRAW[v?.[1] ?? 'plug']}</svg>`; };
 function shelf(box, own, name) {   // 순서 없이 골라 쓰는 목록
-  box.className = 'shelf'; box.innerHTML = [...new Set(own.map((e) => e.dataset.kit))].map((k) => `<h3>${k}</h3><div>${own.filter((e) => e.dataset.kit === k).map((e) => { const [a] = name(e); return `<a href="#${e.id}"><i>${emblem(e, a)}</i><b>${a}</b></a>`; }).join('')}</div>`).join('');
+  const card = (e) => { const [a] = name(e); return `<a href="#${e.id}"><i>${emblem(e, a)}</i><b>${a}</b>${e.dataset.kind ? `<small>${e.dataset.kind}</small>` : ''}</a>`; };
+  const tip = own.find((e) => e.dataset.kit === '추천');
+  const browsers = own.filter((e) => e.dataset.kit === '에이전트용 브라우저');
+  const main = own.filter((e) => e.dataset.kit !== '추천' && e.dataset.kit !== '에이전트용 브라우저');
+  box.className = 'shelf';
+  box.innerHTML = (tip ? `<div class="shelf-tip"><span>내 작업에 맞는 플러그인을 찾고 싶다면?</span><a href="#${tip.id}"><img src="그림/로고/trendshift.png" alt="">${name(tip)[0]}</a></div>` : '')
+    + `<div class="shelf-grid">${[...new Set(main.map((e) => e.dataset.kit))].map((k) => `<h3>${k}</h3><div class="shelf-row">${main.filter((e) => e.dataset.kit === k).map(card).join('')}</div>`).join('')}</div>`
+    + (browsers.length ? `<hr class="shelf-sep"><div class="shelf-sub"><strong>에이전트용 브라우저</strong><em>별도 앱</em></div><div class="shelf-grid"><h3>브라우저</h3><div class="shelf-row">${browsers.map(card).join('')}</div></div><div class="shelf-warn"><span>내 로그인 계정으로 실제 행동을 합니다. 민감한 계정에서는 맡길 범위를 먼저 정하세요.</span><a href="#cmd-permissions">/permissions 보기</a></div>` : '');
 }
 function roadmap(box, own, name) {
   const all = stops(own), stop = new Map(all.map((s) => [s.e, s])); own = all.map((s) => s.e); name = (e) => [stop.get(e).name, stop.get(e).sub];   // 전체 목록: 길을 따라 놓인 단계. 캐릭터는 아직 보지 않은 첫 단계까지 걸어간다
