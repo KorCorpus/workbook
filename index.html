@@ -419,6 +419,38 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="look" data-shot="t:plugin_run" data-at="26 372 1120 292"><kbd>/</kbd>로 검색 후 <kbd>Enter</kbd></p>
 </section>
 
+<section id="cmd-help" data-kit="설정·환경" data-star="5">
+  <h2>/help<span>도움말과 커맨드 목록</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 62 28" data-typed="t:help" data-n="5"><q>/help</q> 입력 후 <kbd>Enter</kbd></p>
+  <small data-when>모르는 커맨드를 찾을 때</small>
+  <p data-do="look" data-shot="t:help_run" data-at="26 156 560 44"><kbd>←</kbd> <kbd>→</kbd>로 <i class="ui opt">Commands</i> 탭 확인 후 <kbd>Esc</kbd></p>
+  <aside><b>실습 과제</b>‘/help’에서 ‘Commands’ 탭을 열어 모르는 커맨드 하나를 직접 찾아보세요.</aside>
+</section>
+
+<section id="cmd-status" data-kit="설정·환경" data-star="5">
+  <h2>/status<span>현재 상태 확인</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 86 28" data-typed="t:status" data-n="7"><q>/status</q> 입력 후 <kbd>Enter</kbd></p>
+  <small data-when>문제가 생기면 제일 먼저</small>
+  <p data-do="look" data-shot="t:status_run" data-at="26 228 940 240">계정, 모델, 작업 폴더 확인 후 <kbd>Esc</kbd></p>
+  <aside><b>실습 과제</b>‘/status’를 입력해 현재 작업 폴더가 내 실습 폴더인지 확인해 보세요.</aside>
+</section>
+
+<section id="cmd-config" data-kit="설정·환경" data-star="4">
+  <h2>/config<span>환경 설정</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 86 28" data-typed="t:config" data-n="7"><q>/config</q> 입력 후 <kbd>Enter</kbd></p>
+  <small data-when>테마나 기본 설정을 바꿀 때</small>
+  <p data-do="look" data-shot="t:config_run" data-at="26 252 840 264"><kbd>↑</kbd> <kbd>↓</kbd>로 설정 항목 확인 후 <kbd>Esc</kbd></p>
+  <aside><b>실습 과제</b>‘/config’에서 ‘Theme’ 항목을 찾아 현재 테마가 무엇인지 확인해 보세요.</aside>
+</section>
+
+<section id="cmd-permissions" data-kit="설정·환경" data-star="5">
+  <h2>/permissions<span>권한 규칙 관리</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 146 28" data-typed="t:permissions" data-n="12"><q>/permissions</q> 입력 후 <kbd>Enter</kbd></p>
+  <small data-when>파일 수정·명령 실행 허용 규칙 관리</small>
+  <p data-do="look" data-shot="t:permissions_run" data-at="26 156 910 44"><kbd>←</kbd> <kbd>→</kbd>로 <i class="ui opt">Allow</i> <i class="ui opt">Ask</i> <i class="ui opt">Deny</i> 탭 확인 후 <kbd>Esc</kbd></p>
+  <aside><b>왜 자꾸 허락을 묻나요?</b>안전하게 작업하려고 수정·실행 전마다 확인합니다.<br>‘/permissions’의 ‘Allow’·‘Ask’·‘Deny’ 탭에서 허용 규칙을 확인해 보세요.</aside>
+</section>
+
 <section id="cmd-05" data-kit="모델" data-star="5">
   <h2>/model<span>모델 전환</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 74 28" data-typed="t:model" data-n="6"><q>/model</q> 입력 후 <kbd>Enter</kbd></p>
@@ -893,7 +925,7 @@ function roadmap(box, own, name) {
   const all = stops(own), stop = new Map(all.map((s) => [s.e, s])); own = all.map((s) => s.e); name = (e) => [stop.get(e).name, stop.get(e).sub];   // 전체 목록: 길을 따라 놓인 단계. 캐릭터는 아직 보지 않은 첫 단계까지 걸어간다
   const kits = own[0].dataset.kit ? [...new Set(own.map((e) => e.dataset.kit))] : null, R = kits ? kits.length : Math.max(2, Math.ceil(own.length / 5));
   const rows = kits ? kits.map((n) => own.filter((e) => e.dataset.kit === n)) : Array.from({length: R}, (_, k) => own.slice(Math.ceil(own.length * k / R), Math.ceil(own.length * (k + 1) / R)));
-  const L = 185, E = 1015, turn = 118, c = 60, dy = [0, 0, 340, 232, 178][R], y0 = [0, 0, 190, 140, 92][R], rad = [0, 0, 56, 38, 31][R];
+  const L = 185, E = 1015, turn = 118, c = R >= 5 ? 48 : 60, dy = [0, 0, 340, 232, 178, 134][R], y0 = [0, 0, 190, 140, 92, 74][R], rad = [0, 0, 56, 38, 31, 26][R];
   const at = rows.flatMap((row, k) => row.map((e, i) => { const p = row.length > 1 ? i / (row.length - 1) : .5; return {e, k, i, n: row.length, x: L + (E - L) * (k % 2 ? 1 - p : p), y: y0 + dy * k}; }));
   const road = (k, x) => { let d = `M${L - turn} ${y0}`; for (let q = 0; q < k; q++) { const y = y0 + dy * q, s = q % 2 ? -1 : 1, X = s > 0 ? E + turn : L - turn; d += `H${X - s * c}Q${X} ${y} ${X} ${y + c}V${y + dy - c}Q${X} ${y + dy} ${X - s * c} ${y + dy}`; } return d + `H${x}`; };
   const read = seen(), done = {has: (id) => all.find((s) => s.e.id === id).pages.every((e) => read.has(e.id))}, next = at.find((a) => !done.has(a.e.id)), here = next ?? at.at(-1), last = R - 1, goal = last % 2 ? L - turn : E + turn, whole = road(last, goal), way = road(here.k, here.x);
