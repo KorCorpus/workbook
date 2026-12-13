@@ -693,8 +693,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>지식 베이스의 개념</h2>
   <p data-do="card" data-term="지식 베이스" data-ex="논문, 개념, 메모">자료를 정리하고 연결하여 모아 둔 저장소</p>
   <p data-do="card" data-term="Markdown" data-ex="파일 확장자는 ‘.md’">기호로 제목과 목록을 표시하는 텍스트 형식</p>
-  <p data-do="card" data-term="링크" data-ex="[[임시어]]">관련된 문서로 이동하는 연결 기능</p>
-  <ul data-words hidden><li># 신어</li><li>- 새로 생긴 말</li><li>- 신조어, 새말</li><li>관련 개념:</li><li>[[임시어]]</li><li># 임시어</li><li>- 일시적으로 사용하는 말</li></ul>
+  <p data-do="card" data-term="링크" data-ex="[[임시어]], [[박광길(2023)]]">관련된 개념과 인용을 연결하는 기능</p>
+  <ul data-words hidden><li># 신어</li><li>- 새로 생긴 말</li><li>- 신조어, 새말</li><li>관련 개념: [[임시어]], [[혼종어]]</li><li>인용: [[박광길(2023)]]</li><li># 임시어</li><li>- 일시적으로 사용하는 말</li><li>관련 개념: [[신어]]</li><li>인용: [[박광길(2023)]]</li></ul>
 </section>
 
 <section id="kb-02" data-pic="icon:graph" data-cards data-scene="graph">
@@ -962,9 +962,10 @@ const SCENE = {
       return at(70 + col * 540, 118 + row * 252, 520, 232, i, 'cell box', `<div style="width:100%;height:100%;padding:26px 28px;border-radius:16px;background:#22262B;border:1.5px solid #3A4046;display:flex;flex-direction:column;justify-content:space-between;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong style="font-size:25px;color:#E6E8EA">${x.t}</strong><span style="flex:none;padding:5px 14px;border-radius:99px;background:${badge};color:#fff;font-size:17px;font-weight:600">${x.e}</span></div><div class="mono" style="font-size:22px;white-space:nowrap;color:#CBD3D9"><span style="color:var(--orange)">›</span> ${x.d}</div></div>`); }).join('')
     + at(44, 666, 1112, 0, 3, '', `<div style="text-align:center;font-size:24px;color:var(--sub)">${w[0]}</div>`),
   prompts: (L) => { const h = Math.min(150, 690 / L.length); return L.map((x, i) => at(44, 36 + h * i, 1112, h - 16, i, 'pane', `<div class="ask"><strong>${x.t}</strong><q>${x.d}</q></div>`)).join(''); },
-  docs: ([a, b, c], w) => at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
-    + at(110, 156, 420, 350, 1, 'pane mono', '<div style="padding:22px 32px"><b style="font-size:32px">' + w[0] + '</b><br>' + w.slice(1, 3).filter(Boolean).join('<br>') + '<br><br>' + w[3] + '<br><span class="hot">' + w[4] + '</span></div>') + at(110, 536, 420, 0, 1, 'def', def(b))
-    + at(670, 156, 420, 350, 2, 'pane mono to', '<div style="padding:22px 32px"><b style="font-size:32px">' + w[5] + '</b><br>' + w[6] + '</div>') + at(670, 536, 420, 0, 2, 'def', def(c, false)),
+  docs: ([a, b, c], w) => { const hi = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="hot">$&</span>');
+    return at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
+      + at(92, 148, 480, 360, 1, 'pane mono', `<div style="padding:24px 30px;font-size:21px;line-height:1.7"><b style="font-size:30px">${w[0]}</b><br>${w.slice(1, 3).filter(Boolean).join('<br>')}<br><br>${hi(w[3])}<br>${hi(w[4])}</div>`) + at(92, 534, 480, 0, 1, 'def', def(b))
+      + at(628, 148, 480, 360, 2, 'pane mono to', `<div style="padding:24px 30px;font-size:21px;line-height:1.7"><b style="font-size:30px">${w[5]}</b><br>${w[6]}<br><br>${hi(w[7])}<br>${hi(w[8])}</div>`) + at(628, 534, 480, 0, 2, 'def', def(c, false)); },
   graph: ([a, b, c], w) => { const N = [[360, 380, 76], [600, 250, 58], [150, 220, 54], [170, 570, 54], [570, 580, 58], [390, 120, 46]].map((n, i) => [...n, w[i]]), E = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 4], [2, 5], [1, 5]];
     const line = ([p, q], s) => `<path d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}" style="stroke:${s ? 'var(--orange);stroke-width:10' : '#8FA6B8;stroke-width:4'}"/>`, ball = ([x, y, R, s], on) => `<circle cx="${x}" cy="${y}" r="${R}" stroke-width="4" fill="${on ? 'var(--blue)' : '#fff'}"/><text x="${x}" y="${y + 9}" ${on ? 'style="fill:#fff;font-size:32px"' : ''}>${s}</text>`;
     return draw(2, E.map((e) => line(e)).join('')) + draw(1, line([0, 1], true) + ball(N[1])) + draw(2, N.slice(2).map((n) => ball(n)).join('')) + draw(0, ball(N[0], true))
