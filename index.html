@@ -25,6 +25,11 @@ nav { overflow-y:auto; scrollbar-width:none; } nav h1 a { min-height:54px; borde
 nav .part-nav { --c:var(--blue); margin-bottom:6px; padding:4px; border-radius:14px; } nav .part-nav.on { background:color-mix(in srgb,var(--c) 13%,#fff); } nav .head { font-weight:700; } nav .head i { flex:none; width:28px; height:28px; display:grid; place-items:center; border-radius:8px; background:var(--c); color:#fff; font-style:normal; font-size:16px; }
 nav .sub { min-height:36px; margin:2px 0 0 38px; font-size:16px; } nav a:hover { background:color-mix(in srgb,var(--c,var(--ink)) 12%,#fff); } nav .on a:hover { background:#fff; }
 nav a[aria-current], nav .on a[aria-current]:hover { background:var(--c,var(--ink)); color:#fff; } nav .head[aria-current] i { background:#fff; color:var(--c); }
+.nav-prog { margin-top:16px; padding:12px 12px 10px; border:1px solid var(--line); border-radius:12px; background:#F7F8F9; display:flex; flex-direction:column; gap:8px; }
+.nav-prog .row { display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--sub); } .nav-prog b { color:var(--ink); font-variant-numeric:tabular-nums; }
+.nav-prog .track { height:6px; border-radius:99px; background:#DDE2E6; overflow:hidden; } .nav-prog .track i { display:block; height:100%; border-radius:99px; background:var(--blue); transition:width .3s; }
+.nav-prog button { width:100%; height:32px; border:1.5px solid #C6CBCF; border-radius:8px; background:#fff; color:var(--sub); font-size:13px; font-weight:600; } .nav-prog button:disabled { opacity:.4; cursor:default; }
+.reset-btn { margin-left:8px; padding:4px 12px; border:1.5px solid #C6CBCF; border-radius:99px; background:#fff; color:var(--sub); font-size:14px; font-weight:600; vertical-align:.22em; } .reset-btn:disabled { opacity:.4; cursor:default; }
 main { min-width:0; min-height:0; display:flex; flex-direction:column; padding:28px 28px 16px; gap:10px; }
 main > :is(#way, header, #order, #top3, footer) { width:min(100%, var(--w, 1200px)); margin-inline:auto; }
 header { display:flex; align-items:center; gap:24px; min-height:62px; padding:12px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; } header:has(+ #order:not(:empty)) { border-radius:14px 14px 0 0; border-bottom:0; } header:has(#title:empty):has(#tabs:empty) { display:none; }
@@ -1179,7 +1184,9 @@ function roadmap(box, own, name) {
     + `<div class="goal" style="left:${goal}px;top:${y0 + dy * last}px"><svg viewBox="0 0 24 24"><path d="M6 22V3"/><path d="M6 3.500h13l-3 4 3 4H6z"/></svg></div>`
     + at.map((a, i) => { const [t] = name(a.e), to = stop.get(a.e).pages.find((e) => !read.has(e.id)) ?? a.e; return `<a href="#${to.id}" class="${done.has(a.e.id) ? 'seen' : ''}${a === next ? ' next' : ''}" style="left:${a.x}px;top:${a.y - rad}px;width:${Math.min(230, (E - L) / Math.max(1, a.n - 1) - 12)}px;animation-delay:${i * 45}ms"><i>${pic(a)}</i><b>${t}</b>${a.e.dataset.star ? `<em aria-label="별 ${a.e.dataset.star}개">${starry(a.e.dataset.star)}</em>` : ''}</a>`; }).join('')
     + `<img class="walker" src="그림/로고/clawd.svg" alt="" style="offset-path:path('${way}')">`;
-  $('#title').insertAdjacentHTML('beforeend', `<em>${at.filter((a) => done.has(a.e.id)).length} / ${at.length} 완료</em>`);
+  const doneCnt = at.filter((a) => done.has(a.e.id)).length;
+  $('#title').insertAdjacentHTML('beforeend', `<em>${doneCnt} / ${at.length} 완료</em><button type="button" class="reset-btn"${doneCnt ? '' : ' disabled'}>초기화</button>`);
+  $('#title .reset-btn').onclick = () => { if (!confirm('이 장의 학습 진도를 초기화할까요?')) return; const r = seen(); all.flatMap((s) => s.pages).forEach((e) => r.delete(e.id)); keep('seen', JSON.stringify([...r])); show(cur, null); toast('초기화 완료!'); };
 }
 function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-list): 항목을 누르면 바로 간다
   const s = cur.s, name = (e) => { const h = e.querySelector('h2'); return [h.firstChild.textContent, h.querySelector('span')?.textContent ?? '']; };
@@ -1262,7 +1269,11 @@ function show(next, prev) {
     if (no) { const d = document.createElement('div'), i = document.createElement('i'); d.className = 'part-nav'; i.textContent = no; e.prepend(i); box.push(d); d.classList.toggle('on', title === part.dataset.title || !!g && g === part.dataset.group); }
     box.at(-1).append(e);
   }
-  $('nav').replaceChildren($('nav h1'), ...box);
+  const trackable = open.flatMap((a) => steps(a)).filter((e) => !('empty' in e.dataset)), readAll = seen(), doneAll = trackable.filter((e) => readAll.has(e.id)).length, pct = trackable.length ? Math.round(doneAll / trackable.length * 100) : 0;
+  const prog = document.createElement('div'); prog.className = 'nav-prog';
+  prog.innerHTML = `<div class="row"><span>학습 진도</span><b>${doneAll} / ${trackable.length} (${pct}%)</b></div><div class="track"><i style="width:${pct}%"></i></div><button type="button"${doneAll ? '' : ' disabled'}>전체 초기화</button>`;
+  prog.querySelector('button').onclick = () => { if (!confirm('모든 학습 진도를 초기화할까요?')) return; keep('seen', '[]'); show(cur, null); toast('초기화 완료!'); };
+  $('nav').replaceChildren($('nav h1'), ...box, prog);
   $('nav [aria-current]')?.scrollIntoView({block: 'nearest'});
   $('#tabs').replaceChildren(...arts.filter((a) => a.dataset.tab && a.dataset.title === part.dataset.title).map((a) => link(a.children[0], a.dataset.tab, a === part)));
   const star = +s.dataset.star, stars = $('#stars'); stars.hidden = !star;
