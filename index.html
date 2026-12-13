@@ -78,8 +78,8 @@ header { display:flex; align-items:center; gap:24px; min-height:62px; padding:12
 .map a b { font-size:22px; } .map a span { font-size:18px; } .map a i img { width:62%; height:62%; object-fit:contain; } .map a i svg { width:58%; height:58%; fill:none; stroke:var(--blue); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .map .seen i { border-color:#1E7F4F; background:#E1F1E7; color:#1E6B45; } .map .seen i::after { content:"✓"; position:absolute; right:-9px; top:-9px; width:27px; height:27px; display:grid; place-items:center; border-radius:50%; background:#1E7F4F; color:#fff; font-size:17px; } .map .next i { border-color:var(--orange); background:var(--orange); color:#fff; box-shadow:0 0 0 7px rgb(224 112 63 / .25); } .map .next i svg { stroke:#fff; } .map .next i:has(img) { background:#fff; }
 .walker { position:absolute; left:0; top:0; width:calc(34px + var(--r)*.6); offset-rotate:0deg; offset-anchor:50% calc(100% + var(--r) - 3px); offset-distance:100%; pointer-events:none; animation:walk 1.6s ease-in-out backwards, hop 1.2s steps(2) infinite; } @keyframes walk { from { offset-distance:0%; } }
-.shelf { position:absolute; inset:44px 50px; display:grid; grid-template-columns:150px 1fr; grid-auto-rows:1fr; gap:18px 20px; align-items:stretch; } .shelf h3 { align-self:center; margin:0; font-size:24px; line-height:1.35; word-break:keep-all; } .shelf div { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
-#cards .shelf a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:2.5px solid #C6CBCF; border-radius:18px; background:#fff; text-align:center; line-height:1.3; transition:translate .15s; } #cards .shelf a:hover { border-color:var(--orange); translate:0 -5px; } .shelf i { display:grid; place-items:center; width:72px; height:72px; margin-bottom:4px; } .shelf i img { width:68px; height:68px; object-fit:contain; } .shelf i svg { width:62px; height:62px; fill:none; stroke:var(--blue); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .shelf b { font-size:22px; } .shelf span { font-size:18px; }
+.shelf { position:absolute; inset:32px 50px; display:grid; grid-template-columns:150px 1fr; grid-auto-rows:1fr; gap:14px 20px; align-items:stretch; } .shelf h3 { align-self:center; margin:0; font-size:23px; line-height:1.35; word-break:keep-all; } .shelf div { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+#cards .shelf a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:2.5px solid #C6CBCF; border-radius:18px; background:#fff; text-align:center; line-height:1.3; transition:translate .15s; } #cards .shelf a:hover { border-color:var(--orange); translate:0 -5px; } .shelf i { display:grid; place-items:center; width:58px; height:58px; margin-bottom:2px; } .shelf i img { width:54px; height:54px; object-fit:contain; } .shelf i svg { width:50px; height:50px; fill:none; stroke:var(--blue); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .shelf b { font-size:21px; } .shelf span { font-size:18px; }
 .goal { position:absolute; translate:-50% -50%; width:64px; height:64px; display:grid; place-items:center; border-radius:50%; background:var(--ink); } .goal svg { width:38px; height:38px; fill:#FFB81C; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .kit { position:absolute; translate:-50% -50%; padding:0 12px; background:#fff; color:var(--sub); font-size:19px; font-weight:700; line-height:30px; white-space:nowrap; } .map a em { display:block; height:20px; white-space:nowrap; } .map a em svg { width:18px; height:18px; fill:#D3D7DA; } .map a em .on { fill:#FFB81C; }
 .part { position:absolute; inset:0; display:grid; grid-template-columns:500px 1fr; } .part > div { padding:80px 40px 60px 70px; display:flex; flex-direction:column; color:#fff; } .part i { font-style:normal; font-size:120px; line-height:1; font-weight:700; color:var(--orange); } .part strong { margin-top:24px; font-size:60px; line-height:1.25; font-weight:700; word-break:keep-all; } .part > div > img { width:150px; margin-top:auto; }
@@ -657,6 +657,18 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="type" data-shot="t:blank" data-at="14 156 624 28" data-text="44 156 542 28" data-typed="t:i_figma" data-n="45"><q>/plugin install figma@claude-plugins-official</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
   <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다.<br>‘/mcp’를 입력하고 ‘Figma’를 선택해 로그인하세요.</aside>
+</section>
+
+<section id="plug-12" data-kit="개발" data-pic="icon:code">
+  <h2>REA<span>역공학 분석</span></h2>
+  <p data-do="click" data-shot="rea" data-at="534 594 116 48"><q>rea.tools</q> 접속 후 <i class="ui btn">Get started</i> 클릭</p>
+  <aside><b>REA가 무엇인가요?</b>특정 프로그램의 작동 원리를 역공학으로 분석하는 도구입니다.</aside>
+</section>
+
+<section id="plug-13" data-kit="개발" data-pic="icon:chip">
+  <h2>Rust Anything<span>Rust 재작성</span></h2>
+  <p data-do="look" data-shot="rust-anything" data-at="54 562 426 138"><q>rustanything.ai</q> 접속 후 설치 프롬프트 복사하기</p>
+  <aside><b>Rust Anything이 무엇인가요?</b>기존 프로그램의 기능은 그대로 두고 더 빠르고 안전한 ‘Rust’로 재작성하는 도구입니다.</aside>
 </section>
 
 </article>
