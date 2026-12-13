@@ -798,8 +798,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 <article data-title="프롬프트 예제" data-group="기초 실습">
 <section data-cards data-scene="prompts" id="ask-01" data-pic="icon:rules">
   <h2>프롬프트 예제</h2>
-  <p data-do="card" data-term="컴퓨터 사양">내 컴퓨터 사양 확인하고, 거기에 맞게 작업해 줘.</p>
-  <p data-do="card" data-term="중요한 결정">중요한 결정은 선택지(AskUserQuestion)로 알려 줘.</p>
+  <p data-do="card">내 컴퓨터 사양 확인하고, 거기에 맞게 작업해 줘.</p>
+  <p data-do="card">중요한 결정은 선택지(AskUserQuestion)로 알려 줘.</p>
 </section>
 
 </article>
@@ -1120,7 +1120,7 @@ const SCENE = {
       + at(44, 384, 1112, 210, 1, 'cell box' + (conn ? ' only' : ''), '')
       + at(88, 412, 1024, 154, 1, '', `<div style="display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;text-align:left"><strong style="font-size:23px;color:${conn ? '#B4552B' : 'var(--blue)'}">${cmd.t}</strong>${isCmd ? `<div class="mono" style="font-size:19px;color:var(--ink)"><q>${cmd.d}</q></div>` : `<div style="font-size:22px;line-height:1.5;color:var(--ink);font-weight:500">${cmd.d}</div>`}</div>`)
       + at(44, 634, 1112, 0, 1, '', `<div style="display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--sub)"><a href="${w[0]}" target="_blank" rel="noopener" style="padding:8px 18px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:600">${w[0].replace(/^https?:\/\//, '')}</a><span>${w[1] ?? ''}</span></div>`); },
-  prompts: (L) => at(44, 36, 1112, 688, 0, 'pane dark', `<div class="vterm"><div class="vterm-bar"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span class="rhs"><span class="dot"></span>claude</span></div><div class="vterm-body">${L.map((x, i) => `<div class="vterm-row" data-k="${i}"><label>${x.t}</label><div class="vterm-line"><i>❯</i><q>${x.d}</q></div></div>`).join('')}</div></div>`),
+  prompts: (L) => at(44, 36, 1112, 688, 0, 'pane dark', `<div class="vterm"><div class="vterm-bar"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span class="rhs"><span class="dot"></span>claude</span></div><div class="vterm-body">${L.map((x, i) => `<div class="vterm-row" data-k="${i}">${x.t ? `<label>${x.t}</label>` : ''}<div class="vterm-line"><i>❯</i><q>${x.d}</q></div></div>`).join('')}</div></div>`),
   docs: ([a, b, c], w) => { const hi = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="hot">$&</span>');
     return at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
       + at(92, 148, 480, 360, 1, 'pane mono', `<div style="padding:24px 30px;font-size:21px;line-height:1.7"><b style="font-size:30px">${w[0]}</b><br>${w.slice(1, 3).filter(Boolean).join('<br>')}<br><br>${hi(w[3])}<br>${hi(w[4])}</div>`) + at(92, 534, 480, 0, 1, 'def', def(b))
