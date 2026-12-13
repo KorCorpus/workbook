@@ -702,7 +702,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="card" data-term="노드" data-ex="[예] 문서 1개 = 노드 1개">그래프에서 원으로 표시되는 항목</p>
   <p data-do="card" data-term="엣지" data-ex="[예] 링크 1개 = 엣지 1개">노드와 노드를 연결하는 선</p>
   <p data-do="card" data-term="지식 그래프" data-ex="[예] Obsidian 그래프 뷰">지식을 노드와 엣지로 표현한 구조</p>
-  <ul data-words hidden><li>신어</li><li>임시어</li><li>혼성어</li><li>사전</li><li>논문</li><li>한자어</li></ul>
+  <ul data-words hidden><li>신어</li><li>임시어</li><li>혼성어</li><li>사전</li><li>단어 형성법</li><li>차용어</li></ul>
 </section>
 
 <section id="kb-03" data-stop="Obsidian" data-pic="logo:obsidian.svg">
@@ -966,8 +966,8 @@ const SCENE = {
     return at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
       + at(92, 148, 480, 360, 1, 'pane mono', `<div style="padding:24px 30px;font-size:21px;line-height:1.7"><b style="font-size:30px">${w[0]}</b><br>${w.slice(1, 3).filter(Boolean).join('<br>')}<br><br>${hi(w[3])}<br>${hi(w[4])}</div>`) + at(92, 534, 480, 0, 1, 'def', def(b))
       + at(628, 148, 480, 360, 2, 'pane mono to', `<div style="padding:24px 30px;font-size:21px;line-height:1.7"><b style="font-size:30px">${w[5]}</b><br>${w[6]}<br><br>${hi(w[7])}<br>${hi(w[8])}</div>`) + at(628, 534, 480, 0, 2, 'def', def(c, false)); },
-  graph: ([a, b, c], w) => { const N = [[360, 380, 76], [600, 250, 58], [150, 220, 54], [170, 570, 54], [570, 580, 58], [390, 120, 46]].map((n, i) => [...n, w[i]]), E = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 4], [2, 5], [1, 5]];
-    const line = ([p, q], s) => `<path d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}" style="stroke:${s ? 'var(--orange);stroke-width:10' : '#8FA6B8;stroke-width:4'}"/>`, ball = ([x, y, R, s], on) => `<circle cx="${x}" cy="${y}" r="${R}" stroke-width="4" fill="${on ? 'var(--blue)' : '#fff'}"/><text x="${x}" y="${y + 9}" ${on ? 'style="fill:#fff;font-size:32px"' : ''}>${s}</text>`;
+  graph: ([a, b, c], w) => { const N = [[360, 380, 76], [600, 250, 58], [150, 220, 54], [170, 570, 54], [570, 580, 64], [390, 120, 48]].map((n, i) => [...n, w[i]]), E = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 4], [2, 5], [1, 5]];
+    const line = ([p, q], s) => `<path d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}" style="stroke:${s ? 'var(--orange);stroke-width:10' : '#8FA6B8;stroke-width:4'}"/>`, ball = ([x, y, R, s], on) => `<circle cx="${x}" cy="${y}" r="${R}" stroke-width="4" fill="${on ? 'var(--blue)' : '#fff'}"/><text x="${x}" y="${y + (s.length > 4 ? 7 : 9)}" ${on ? 'style="fill:#fff;font-size:32px"' : s.length > 4 ? 'style="font-size:21px"' : ''}>${s}</text>`;
     return draw(2, E.map((e) => line(e)).join('')) + draw(1, line([0, 1], true) + ball(N[1])) + draw(2, N.slice(2).map((n) => ball(n)).join('')) + draw(0, ball(N[0], true))
       + [a, b, c].map((x, i) => at(800, 96 + 210 * i, 350, 0, i, 'def', def(x))).join(''); },
 };
