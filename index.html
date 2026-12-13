@@ -960,9 +960,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="col-01" data-stop="작업 준비" data-pic="icon:folder">
   <h2>작업 폴더와 보안 설정</h2>
-  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1132 28" data-text="44 156 1072 28" data-typed="t:ocr_init" data-n="72"><q>OCR 실습 폴더에 00_source, 01_ocr, 02_corrected, scripts 폴더를 만들고 Git을 초기화해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <p data-do="look" data-shot="t:ocr_init_run" data-at="26 180 1060 220">폴더 4개와 Git 저장소 확인하기</p>
-  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:ocr_env" data-n="66"><q>.env 파일을 만들어 UPSTAGE_API_KEY= 빈 칸을 넣어 두고, .gitignore에 .env를 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1072 28" data-text="44 156 1012 28" data-typed="t:ocr_init" data-n="53"><q>PDF OCR 수집에 적합한 디렉토리 구조를 프로젝트 루트 폴더에 만들고 Git으로 관리해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:ocr_init_run" data-at="26 180 1060 220">추천된 폴더 구조와 Git 저장소 확인하기</p>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1157 28" data-text="44 156 1097 28" data-typed="t:ocr_env" data-n="67"><q>프로젝트 루트 폴더에 .env 파일을 만들어 UPSTAGE_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <aside><b>왜 ‘.env’와 ‘.gitignore’를 먼저 만드나요?</b>API 키가 코드나 Git에 섞이면 외부에 유출될 수 있습니다.<br>키를 넣기 전에 ‘.gitignore’에 등록해 두면 안전합니다.</aside>
   <p data-do="look" data-shot="t:ocr_env_run" data-at="26 180 1060 200">‘.env’ 생성과 ‘.gitignore’ 등록 확인하기</p>
 </section>
@@ -978,9 +978,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="col-03" data-stop="예시 PDF" data-pic="icon:doc">
   <h2>예시 PDF 다운로드</h2>
-  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1169 28" data-text="44 156 1109 28" data-typed="t:ocr_dl" data-n="66"><q>Aside로 국립국어원 새국어생활 공개 PDF(29_0302.pdf)를 00_source에 내려받고 쪽수를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1169 28" data-text="44 156 1109 28" data-typed="t:ocr_dl" data-n="62"><q>Aside로 국립국어원 새국어생활 공개 PDF(29_0302.pdf)를 원본 폴더에 내려받고 쪽수를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <aside><b>왜 국립국어원 공개 간행물을 쓰나요?</b>저작권 걱정 없이 누구나 실습할 수 있는 공개 자료입니다.<br>표, 각주, 세로 머리말이 들어 있어 OCR 연습에 알맞습니다.</aside>
-  <p data-do="look" data-shot="t:ocr_dl_run" data-at="26 180 1060 200">‘00_source/29_0302.pdf’ 저장과 14쪽 확인하기</p>
+  <p data-do="look" data-shot="t:ocr_dl_run" data-at="26 180 1060 200">원본 PDF 저장과 14쪽 확인하기</p>
 </section>
 
 <section id="col-04" data-stop="1쪽 테스트" data-pic="icon:spark">
@@ -992,15 +992,15 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="col-05" data-stop="전체 실행" data-pic="icon:loop">
   <h2>전체 파이프라인 실행</h2>
-  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:ocr_all" data-n="56"><q>전체 14쪽을 1쪽씩 OCR 실행하고 원본 JSON과 호출 기록(calls.jsonl)을 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 843 28" data-text="44 156 783 28" data-typed="t:ocr_all" data-n="43"><q>전체 14쪽을 1쪽씩 OCR 실행하고 원본 JSON과 호출 기록을 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <aside><b>왜 1쪽씩 나눠 원본 JSON과 기록을 남기나요?</b>중간에 끊겨도 완료된 쪽은 건너뛰고 이어서 실행할 수 있습니다.<br>SHA-256 해시와 실행 시각을 남기면 재현 가능성을 검증할 수 있습니다.</aside>
-  <p data-do="look" data-shot="t:ocr_all_run" data-at="26 180 1060 260">14쪽 완료와 ‘calls.jsonl’ 기록 확인하기</p>
+  <p data-do="look" data-shot="t:ocr_all_run" data-at="26 180 1060 260">14쪽 완료와 호출 기록 확인하기</p>
 </section>
 
 <section id="col-06" data-stop="원본 대조 교정" data-pic="icon:rules">
   <h2>원본 대조 교정</h2>
-  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1012 28" data-text="44 156 952 28" data-typed="t:ocr_fix" data-n="53"><q>7쪽 원본 이미지와 OCR 결과를 대조해 오인식을 교정하고 02_corrected에 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>OCR 결과를 왜 원본과 대조하나요?</b>세로 머리말 ‘네넴띤’이 ‘비빔면’으로 잘못 읽히는 오인식이 생깁니다.<br>원본 JSON은 그대로 두고 교정본만 ‘02_corrected/’에 따로 저장하세요.</aside>
+  <p data-do="type" data-shot="t:ocr0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:ocr_fix" data-n="47"><q>7쪽 원본 이미지와 OCR 결과를 대조해 오인식을 교정하고 원본과 분리해 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>OCR 결과를 왜 원본과 대조하나요?</b>세로 머리말 ‘네넴띤’이 ‘비빔면’으로 잘못 읽히는 오인식이 생깁니다.<br>원본 JSON은 그대로 두고 교정본만 별도 폴더에 저장하세요.</aside>
   <p data-do="look" data-shot="t:ocr_fix_run" data-at="26 180 1060 220">교정 3건과 저장 경로 확인하기</p>
   <p data-do="look" data-shot="ocr-diff" data-at="517 121 644 135">원본 이미지와 교정 내역 대조하기</p>
 </section>
