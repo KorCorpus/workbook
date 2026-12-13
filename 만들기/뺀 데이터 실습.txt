@@ -1,0 +1,84 @@
+<article data-title="데이터 수집">
+<section id="part-4" data-cover="4">
+  <h2>데이터 수집</h2>
+  <p data-do="menu"></p>
+  <ul>
+    <li>수집 계획<span>대상, 기간, 출처</span></li>
+    <li>공개 자료<span>말뭉치, 공공데이터</span></li>
+    <li>웹 자료<span>기사, 게시글</span></li>
+    <li>PDF 자료<span>텍스트 추출</span></li>
+    <li>정기 수집<span>같은 기준으로 반복</span></li>
+    <li>수집 기록<span>출처와 날짜</span></li>
+  </ul>
+</section>
+
+</article>
+<article data-title="데이터 가공">
+<section id="part-5" data-cover="5">
+  <h2>데이터 가공</h2>
+  <p data-do="menu"></p>
+  <ul>
+    <li>원본 보존<span>가공본은 따로 저장</span></li>
+    <li>중복 제거<span>같은 글 정리</span></li>
+    <li>개인정보 삭제<span>이름, 연락처</span></li>
+    <li>표기 통일<span>띄어쓰기, 기호</span></li>
+    <li>형태소 분석<span>단어와 품사</span></li>
+    <li>엑셀 정리<span>필터, 머리 행 고정</span></li>
+    <li>가공 기록<span>처리한 순서</span></li>
+  </ul>
+</section>
+
+</article>
+<article data-title="데이터 분석">
+<section id="part-6" data-cover="6">
+  <h2>데이터 분석</h2>
+  <p data-do="menu"></p>
+  <ul>
+    <li>빈도 분석<span>단어와 출현 횟수</span></li>
+    <li>용례 검색<span>앞뒤 문맥</span></li>
+    <li data-to="data-01">주제별 분류<span>연도별 빈도</span></li>
+    <li data-to="data-02">감성 분류<span>긍정, 부정, 중립</span></li>
+    <li data-to="data-03">그래프 작성<span>Diagram Design</span></li>
+    <li data-to="data-04">PPT에 표 넣기<span>PowerPoint MCP</span></li>
+    <li data-to="data-05">문서로 정리<span>Obsidian</span></li>
+    <li data-to="data-06">Python 코드 작성<span>Ponytail</span></li>
+    <li>결과 검증<span>다시 실행하여 비교</span></li>
+  </ul>
+</section>
+
+<section id="data-01">
+  <h2>주제별 분류</h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 961 28" data-text="44 156 879 28" data-typed="t:freq" data-n="44"><q>설문.csv의 의견을 주제별로 분류하고 연도별 빈도를 표 하나로 짧게 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:freq_run" data-at="38 204 686 412">빈도표 확인하기</p>
+  <p data-do="look" data-shot="t:freq_run" data-at="26 636 1144 52">해석 확인하기</p>
+</section>
+
+<section id="data-02">
+  <h2>긍정, 부정, 중립 분류</h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 1105 28" data-text="44 156 1023 28" data-typed="t:judge" data-n="50"><q>의견을 긍정, 부정, 중립으로 분류하고 판단하기 어려운 의견만 이유와 함께 표로 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:judge_run" data-at="38 132 1108 412">어려운 의견 확인하기</p>
+</section>
+
+<section id="data-03">
+  <h2>그래프 작성<span>Diagram Design</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 1021 28" data-text="44 156 939 28" data-typed="t:diagram" data-n="46"><q>설문.csv의 의견을 주제별로 분류하고 주제별 빈도를 한국어 막대그래프로 그려 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="diagram" data-at="90 250 1050 420">그래프 확인하기</p>
+</section>
+
+<section id="data-04">
+  <h2>PPT에 표 넣기<span>PowerPoint MCP</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 612 28" data-text="44 156 530 28" data-typed="t:ppt" data-n="28"><q>열려 있는 PPT 3쪽에 주제별 빈도표를 넣어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+<section id="data-05">
+  <h2>문서로 정리<span>Obsidian</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 1021 28" data-text="44 156 939 28" data-typed="t:n_doc" data-n="53"><q>설문.csv에서 좌석에 관한 의견을 모아 Obsidian 문서 ‘좌석 의견.md’로 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:n_doc_run" data-at="26 156 1130 76">문서 확인하기</p>
+</section>
+
+<section id="data-06">
+  <h2>Python 코드 작성<span>Ponytail</span></h2>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 588 28" data-text="44 156 506 28" data-typed="t:pony" data-n="28"><q>연도별 응답 수를 세는 Python 코드를 짜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
