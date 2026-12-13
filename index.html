@@ -172,6 +172,18 @@ footer { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-item
 footer button { width:112px; height:46px; border-radius:var(--r-sm); border:2px solid var(--ink); background:#fff; font-size:17px; } footer button:disabled { opacity:.3; cursor:default; }
 footer > div { display:flex; align-items:center; gap:10px; } footer > :last-child { justify-self:end; }
 #next { background:var(--ink); color:#fff; }
+#next.fin { background:var(--blue); border-color:var(--blue); }
+#cheer { position:absolute; inset:0; z-index:9; display:grid; place-items:center; background:rgba(35,40,46,.52); backdrop-filter:blur(4px); }
+#cheer[hidden] { display:none; }
+#cheer canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#cheer .box { position:relative; z-index:1; width:min(520px,88%); padding:34px 32px 28px; border-radius:var(--r-lg); background:#fff; border:2px solid var(--blue); box-shadow:0 20px 56px rgba(0,0,0,.28); text-align:center; animation:cheerPop .32s cubic-bezier(.22,1,.36,1); }
+#cheer img { width:64px; height:64px; margin-bottom:12px; animation:bob 1.8s ease-in-out infinite; }
+#cheer h3 { margin:0; font-size:26px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+#cheer p { margin:12px 0 0; font-size:17px; line-height:1.6; color:var(--sub); white-space:pre-line; }
+#cheer .btns { display:flex; justify-content:center; gap:10px; margin-top:24px; }
+#cheer .btns button { min-width:126px; height:44px; padding:0 18px; border-radius:var(--r-sm); border:2px solid var(--ink); background:#fff; color:var(--ink); font-size:16px; font-weight:700; cursor:pointer; }
+#cheer .btns button.pri { background:var(--blue); border-color:var(--blue); color:#fff; }
+@keyframes cheerPop { from { opacity:0; transform:scale(.88) translateY(14px); } to { opacity:1; transform:none; } }
 #steps { justify-content:center; min-width:0; gap:16px; color:var(--sub); font-variant-numeric:tabular-nums; } #count { white-space:nowrap; }
 #src { display:none; }
 @media (max-width:820px) { body { grid-template:auto minmax(0,1fr) / minmax(0,1fr); } #grip { display:none; } nav, nav[hidden] { display:flex; visibility:visible; gap:8px; padding:10px 16px; border:0; border-bottom:1px solid var(--line); } nav h1 { margin:0; } nav > *, nav a { flex:none; white-space:nowrap; } nav h1 a { min-height:40px; } nav .part-nav { display:flex; margin:0; padding:0; } nav .sub { margin:0; min-height:40px; } nav { overflow-x:auto; } nav > * { min-width:0; } nav a { margin:0; padding:8px 12px; } main { padding:14px 16px; } #title { font-size:22px; } #title span { font-size:18px; } #tabs a { width:92px; } footer { gap:10px; } footer button { width:84px; } #bar, #steps { display:none; } footer { grid-template-columns:1fr auto; } footer label { font-size:0; gap:0; margin:0; } select { font-size:16px; } }
@@ -194,6 +206,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <div id="mouse" aria-hidden="true"><i></i><svg viewBox="0 0 29 33"><path d="M2.500 2v23.500l6.200-5.600 4.200 10 4.700-2-4.200-9.700h8.600z" fill="#fff" stroke="#23282E" stroke-width="2.200" stroke-linejoin="round"/></svg></div>
   <div id="blank"></div>
   <div id="toast" role="status"></div>
+  <div id="cheer" hidden role="dialog" aria-modal="true"><canvas></canvas><div class="box"><img src="그림/로고/clawd.svg" alt=""><h3></h3><p></p><div class="btns"></div></div></div>
 </div></div>
 <footer><div><button id="play">정지</button><div id="pace"><button id="speed" aria-haspopup="true" aria-expanded="false"></button><div id="speeds" hidden><button value="0.5">0.5배</button><button value="0.75">0.75배</button><button value="1">1배</button><button value="1.5">1.5배</button><button value="2">2배</button></div></div></div><div id="steps"><output id="count"></output></div><div><button id="prev">이전</button><button id="next">다음</button></div></footer>
 </main>
@@ -1363,7 +1376,10 @@ function show(next, prev) {
     return a;
   })));
   $('#steps').style.visibility = n >= 0 && own.length > 1 && !pick ? '' : 'hidden'; $('#count').textContent = `${n + 1} / ${own.length}`;
-  const k = pages().indexOf(s); $('#prev').disabled = !k; $('#next').disabled = k === pages().length - 1; order(); $('#play').disabled = !cur.do || cur.do === 'menu';
+  const k = pages().indexOf(s), isEnd = own.length > 0 && s === own.at(-1), nxt = pages()[k + 1], canNext = isEnd || (nxt && (nxt.parentElement === part || ('head' in part.dataset && nxt.parentElement.dataset.group === part.dataset.group)));
+  $('#prev').disabled = !k || (pages()[k - 1]?.parentElement !== part && !('head' in part.dataset));
+  $('#next').disabled = !canNext; $('#next').textContent = isEnd ? '학습 완료' : '다음'; $('#next').classList.toggle('fin', isEnd);
+  $('#cheer').hidden = true; order(); $('#play').disabled = !cur.do || cur.do === 'menu';
   $('#stage').classList.toggle('empty', !cur.do); $('#blank').textContent = cur.do ? '' : cur.p.textContent;
   $('#stage').classList.toggle('cards', flat(cur)); $('#stage').classList.toggle('cover', 'cover' in s.dataset && !('table' in s.dataset)); $('#stage').classList.toggle('tall', 'pick' in s.dataset || s.dataset.scene === 'prompts'); $('#top3').replaceChildren();
   if (!cur.do) { playing = false; return; }
@@ -1383,7 +1399,41 @@ function show(next, prev) {
   const after = path[path.indexOf(cur) + 1]; if (after?.shot && !after.shot.startsWith('t:')) new Image().src = `화면/${after.shot}.webp`;
 }
 const learned = () => { if (cur.do !== 'menu') keep('seen', JSON.stringify([...seen().add(cur.s.id)])); };
-const go = (d) => { if (d > 0) learned(); const p = pages(), s = p[p.indexOf(cur.s) + d]; if (!s) return; history.pushState(null, '', '#' + s.id); show(first(s), d > 0 ? cur : null); };
+let cheerRaf = 0;
+function cheer(part) {
+  learned(); show(cur, null);
+  const el = $('#cheer'), cv = el.querySelector('canvas'), name = part.dataset.title, listSec = kids(part).find((e) => 'list' in e.dataset);
+  el.querySelector('h3').textContent = `‘${name}’ 챕터를 모두 학습했습니다!`;
+  el.querySelector('p').textContent = `수고하셨습니다.\n왼쪽 목차에서 다음 챕터를 선택해 이어서 학습해 보세요.`;
+  const btns = el.querySelector('.btns'); btns.replaceChildren();
+  if (listSec) { const b = Object.assign(document.createElement('button'), {textContent: '전체 목록으로', className: 'pri'}); b.onclick = () => { el.hidden = true; history.pushState(null, '', '#' + listSec.id); show(first(listSec), null); }; btns.append(b); }
+  const close = Object.assign(document.createElement('button'), {textContent: '닫기', className: listSec ? '' : 'pri'}); close.onclick = () => { el.hidden = true; }; btns.append(close);
+  el.hidden = false; cancelAnimationFrame(cheerRaf);
+  const rect = el.getBoundingClientRect(), dpr = devicePixelRatio || 1; cv.width = rect.width * dpr; cv.height = rect.height * dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const cols = ['#226192', '#E0703F', '#1E7F4F', '#F5B73B', '#5B8FB9'];
+  const ps = Array.from({length: 90}, (_, i) => { const a = -Math.PI / 2 + (Math.random() - .5) * 1.4, sp = 6 + Math.random() * 10; return {x: rect.width * (i % 2 ? .22 : .78), y: rect.height * .72, vx: Math.cos(a) * sp + (i % 2 ? 2.5 : -2.5), vy: Math.sin(a) * sp - 3, w: 7 + Math.random() * 6, h: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .25, c: cols[i % cols.length], life: 1}; });
+  const drawC = () => {
+    if (el.hidden) return;
+    ctx.clearRect(0, 0, rect.width, rect.height); let alive = false;
+    for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += .26; p.vx *= .99; p.r += p.vr; p.life -= .008; if (p.life > 0 && p.y < rect.height + 20) { alive = true; ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); } }
+    if (alive) cheerRaf = requestAnimationFrame(drawC);
+  };
+  if (!still) cheerRaf = requestAnimationFrame(drawC);
+}
+$('#cheer').onclick = (e) => { if (e.target === $('#cheer')) $('#cheer').hidden = true; };
+const go = (d) => {
+  const s = cur.s, part = s.parentElement, own = steps(part), p = pages(), idx = p.indexOf(s);
+  if (d > 0) {
+    if (own.length > 0 && s === own.at(-1)) return cheer(part);
+    const nxt = p[idx + 1];
+    if (!nxt || (nxt.parentElement !== part && !('head' in part.dataset && nxt.parentElement.dataset.group === part.dataset.group))) return;
+    learned(); history.pushState(null, '', '#' + nxt.id); show(first(nxt), cur); return;
+  }
+  const prv = p[idx - 1];
+  if (!prv || (prv.parentElement !== part && !('head' in part.dataset))) return;
+  history.pushState(null, '', '#' + prv.id); show(first(prv), null);
+};
 const open = () => show(first(secs.find((s) => '#' + s.id === location.hash) ?? acts[0].s));
 const grip = $('#grip'), keep = (k, v) => { try { if (v === undefined) return localStorage[k]; localStorage[k] = v; } catch {} };
 function toast(text, ok = true) { const e = $('#toast'); e.textContent = text; e.classList.toggle('ok', ok); e.getAnimations().forEach((a) => a.cancel());
@@ -1409,7 +1459,7 @@ new ResizeObserver(() => { const w = $('#stage').offsetWidth; if (w) $('main').s
 addEventListener('popstate', open); addEventListener('resize', () => { if (cur.do) { if (!flat(cur)) place(); render(); } });
 addEventListener('keydown', (e) => {
   if (e.altKey || e.metaKey || e.ctrlKey || e.target.isContentEditable) return;
-  if (e.key === 'Escape') shut();
+  if (e.key === 'Escape') { shut(); $('#cheer').hidden = true; }
   if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(1); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
   if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); if (cur.do) play(!playing); }
