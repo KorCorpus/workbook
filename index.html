@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code 워크북</title>
+<title>Claude Code Workbook</title>
 <!-- 내용은 아래 #src만 고친다. article = 왼쪽 탭(data-title, 묶는 이름은 data-group)과 위쪽 탭(data-tab), section = 단계, p = 동작 하나(‘다음’ 한 번).
      p: data-do click | type | key | look, data-shot 바탕 화면(화면/이름.webp, t:이름은 화면/터미널.js), data-at 강조할 곳 “x y 너비 높이”(1200×760 기준)
         입력은 data-typed 입력된 화면, data-text 글자 자리, data-n 글자 수, data-then 입력 뒤 화면
@@ -25,21 +25,22 @@ nav { overflow-y:auto; scrollbar-width:none; } nav h1 a { min-height:54px; borde
 nav .part-nav { --c:var(--blue); margin-bottom:6px; padding:4px; border-radius:14px; } nav .part-nav.on { background:color-mix(in srgb,var(--c) 13%,#fff); } nav .head { font-weight:700; } nav .head i { flex:none; width:28px; height:28px; display:grid; place-items:center; border-radius:8px; background:var(--c); color:#fff; font-style:normal; font-size:16px; }
 nav .sub { min-height:36px; margin:2px 0 0 38px; font-size:16px; } nav a:hover { background:color-mix(in srgb,var(--c,var(--ink)) 12%,#fff); } nav .on a:hover { background:#fff; }
 nav a[aria-current], nav .on a[aria-current]:hover { background:var(--c,var(--ink)); color:#fff; } nav .head[aria-current] i { background:#fff; color:var(--c); }
-main { min-width:0; min-height:0; display:grid; grid-template-rows:auto auto auto minmax(0,1fr) auto; padding:20px 32px; gap:16px; }
-header { display:flex; align-items:center; gap:24px; min-height:44px; }
+main { min-width:0; min-height:0; display:flex; flex-direction:column; padding:16px 28px; gap:10px; }
+header { display:flex; align-items:center; gap:24px; min-height:62px; padding:12px 20px; border:1px solid var(--line); border-radius:14px; background:#fff; } header:has(+ #order:not(:empty)) { border-radius:14px 14px 0 0; border-bottom:0; } header:has(#title:empty):has(#tabs:empty) { display:none; }
 #title { font-size:28px; line-height:1.25; margin:0; } #title span { font-size:22px; color:var(--sub); margin-left:14px; }
 #tabs { display:flex; gap:8px; margin-left:auto; }
 #tabs a { width:116px; height:42px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:10px; background:#fff; color:inherit; text-decoration:none; font-size:17px; }
 #tabs a[aria-current] { background:var(--ink); color:#fff; }
-#way { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.6fr) repeat(2,minmax(0,1fr)); } #way:empty { margin-top:-16px; } #way a { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; height:38px; color:var(--sub); font-size:15px; text-decoration:none; }
-#way a::before { content:""; position:absolute; inset:12px 0; border:solid #B9C3CB; border-width:2px 0; background:#fff; } #way .past::before { background:#F3B79D; } #way [aria-current]::before { background:linear-gradient(90deg,#F3B79D 50%,#fff 50%); } #way .head::before { left:12px; border-left-width:2px; border-radius:9px 0 0 9px; } #way .tail::before { right:12px; border-right-width:2px; border-radius:0 9px 9px 0; }
-#way i { position:relative; flex:none; width:32px; height:32px; display:grid; place-items:center; border:2px solid #8A96A0; border-radius:50%; background:#fff; font-style:normal; font-weight:700; } #way b { position:relative; min-width:0; padding:2px 10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; border-radius:99px; background:#EEF0F0; font-weight:600; } #way .past i { border-color:var(--orange); } #way a:hover b { color:var(--orange); }
-#way [aria-current] i { width:38px; height:38px; border:3px solid var(--orange); } #way [aria-current] img { width:24px; } #way [aria-current] b { background:var(--orange); color:#fff; font-size:16px; }
-@media (max-width:1200px) { #way { grid-template-columns:52px minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) 52px; } #way > :first-child b, #way > :last-child b { display:none; } }
+#way { display:flex; align-items:center; padding:8px 14px; border:1px solid #C8D2DC; border-radius:14px; background:#E4EAEF; } #way:empty { display:none; } #way a { position:relative; flex:1 1 0; display:flex; align-items:center; justify-content:center; min-width:0; height:42px; color:var(--sub); font-size:15px; text-decoration:none; }
+#way a::before { content:""; position:absolute; left:0; right:0; top:50%; height:4px; translate:0 -50%; background:#C6CBCF; } #way .past::before { background:var(--orange); } #way [aria-current]::before { background:linear-gradient(90deg,var(--orange) 50%,#C6CBCF 50%); } #way .head::before { left:50%; } #way .tail::before { right:50%; } #way .head[aria-current]::before { background:#C6CBCF; } #way .tail[aria-current]::before { background:var(--orange); } #way .head.tail::before { display:none; }
+#way a > span { position:relative; display:inline-flex; align-items:center; gap:8px; max-width:calc(100% - 12px); padding:4px 14px 4px 5px; border:2px solid #C6CBCF; border-radius:99px; background:#fff; } #way .past > span { border-color:var(--orange); color:var(--ink); } #way a:hover > span { border-color:var(--orange); }
+#way i { flex:none; width:26px; height:26px; display:grid; place-items:center; border-radius:50%; background:#E6E9EB; color:var(--sub); font-style:normal; font-size:14px; font-weight:700; } #way b { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; } #way .past i { background:#FFF0E8; color:var(--orange); }
+#way [aria-current] > span { border-color:var(--orange); background:var(--orange); color:#fff; padding:3px 16px 3px 4px; font-size:16px; } #way [aria-current] i { width:32px; height:32px; background:#fff; } #way [aria-current] img { width:22px; }
+@media (max-width:960px) { #way a:not([aria-current]) > span { padding:4px; } #way a:not([aria-current]) b { display:none; } }
 @media (max-height:780px) { body main { gap:9px; padding-block:12px; } body #order li { padding-block:3px; } body footer button { height:40px; } }
-#order { display:flex; flex-wrap:wrap; gap:8px 12px; margin:0; padding:0; list-style:none; } #order:empty { margin-top:-16px; } #order li { display:flex; align-items:center; gap:10px; min-width:0; padding:7px 16px 7px 8px; border:2px solid #C6CBCF; border-radius:12px; background:#fff; color:var(--sub); font-size:16px; line-height:1.4; cursor:pointer; } #order li > i { flex:none; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:#C6CBCF; color:#fff; font-style:normal; font-weight:600; font-size:15px; }
+#order { display:flex; flex-wrap:nowrap; align-items:center; gap:8px 10px; min-height:58px; margin:-10px 0 0; padding:10px 20px 12px; border:1px solid var(--line); border-top:1px solid #EAEDEF; border-radius:0 0 14px 14px; background:#fff; list-style:none; overflow:hidden; } #order:empty { display:none; } #order li { flex:0 1 auto; min-width:0; display:flex; align-items:center; gap:8px; white-space:nowrap; padding:5px 12px 5px 7px; border:2px solid #C6CBCF; border-radius:10px; background:#F7F8F9; color:var(--sub); font-size:15px; line-height:1.35; cursor:pointer; } #order li[aria-current] { flex:none; } #order li > span { min-width:0; overflow:hidden; text-overflow:ellipsis; } #order li > i { flex:none; width:24px; height:24px; display:grid; place-items:center; border-radius:50%; background:#C6CBCF; color:#fff; font-style:normal; font-weight:600; font-size:13px; }
 #order .done { color:var(--ink); } #order .done > i { background:var(--blue); } #order [aria-current] { border-color:var(--orange); color:var(--ink); } #order [aria-current] > i { background:var(--orange); } #order li:hover { border-color:var(--orange); }
-#room { container-type:size; min-height:0; display:grid; place-items:center; }
+#room { flex:1; container-type:size; min-height:0; display:grid; place-items:start center; } .at-home #room { place-items:center; }
 #stage { position:relative; width:min(100cqw,157.89cqh); aspect-ratio:1200/760; overflow:hidden; border-radius:12px; background:#C9CED2; container-type:inline-size; }
 #stage.empty { background:none; border:2px dashed #A9B0B6; } #stage.empty > :not(#blank) { display:none; }
 #blank { display:none; position:absolute; inset:0; place-items:center; font-size:26px; color:var(--sub); } .empty #blank { display:grid; }
@@ -57,14 +58,14 @@ header { display:flex; align-items:center; gap:24px; min-height:44px; }
 @font-face { font-family:Galmuri11; src:url(그림/글꼴/Galmuri11.woff2); font-display:block; } @font-face { font-family:Galmuri11; font-weight:700; src:url(그림/글꼴/Galmuri11-Bold.woff2); font-display:block; }
 .at-home #stage { background:none; border-radius:0; }
 .village { --body:#D97757; --dim:#B65A3C; position:absolute; inset:6px 0 8px; border:5px solid var(--ink); border-radius:80px 80px 120px 120px; background:var(--body); box-shadow:inset 0 9px 0 #E99A7F, inset 0 -16px 0 var(--dim); font-family:Galmuri11,"IBM Plex Sans KR",sans-serif; font-weight:400; } .village button { border-radius:0; }
-.village .lcd { position:absolute; left:163px; top:42px; width:864px; height:576px; overflow:hidden; outline:26px solid var(--ink); border-radius:4px; } .village canvas { display:block; width:864px; height:576px; image-rendering:pixelated; cursor:pointer; }
+.village .lcd { position:absolute; left:163px; top:42px; width:864px; height:576px; overflow:hidden; outline:26px solid var(--ink); border-radius:4px; } .village canvas { display:block; width:864px; height:576px; image-rendering:pixelated; }
 .village .score { position:absolute; left:16px; top:16px; display:flex; align-items:center; gap:10px; padding:7px 14px; border:3px solid var(--ink); background:#fff; font-size:24px; line-height:1.2; } .village .score svg { width:26px; height:26px; fill:#F3C04B; stroke:var(--ink); stroke-width:1; }
 .village h3 { position:absolute; left:50%; top:50%; translate:-50% 40px; margin:0; padding:18px 34px; border:5px solid var(--ink); outline:5px solid #fff; background:#fff; font-size:48px; line-height:1.2; white-space:nowrap; pointer-events:none; transition:opacity .25s; } .village h3.gone { opacity:0; }
 .village .talk { position:absolute; left:20px; right:20px; bottom:20px; min-height:150px; padding:18px 24px; border:5px solid var(--ink); outline:5px solid #fff; background:#fff; font-size:25px; line-height:1.5; cursor:pointer; } .village .talk.high { top:20px; bottom:auto; } .village .talk[hidden] { display:none; } .village .talk strong { display:block; font-weight:700; color:#B4532F; } .village .talk p { margin:0; } .village .talk .rest { visibility:hidden; }
 .village .talk i { position:absolute; right:22px; bottom:18px; border:12px solid transparent; border-top:15px solid var(--ink); border-bottom:0; visibility:hidden; } .village .talk.done i { visibility:visible; animation:hop 1s steps(2) infinite; }
 .village .picks { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; visibility:hidden; } .village .done .picks { visibility:visible; } .village .picks button { padding:10px 6px; border:3px solid var(--ink); background:#fff; font-size:24px; line-height:1.3; } .village .picks .on { background:var(--blue); color:#fff; }
 .village .pad { position:absolute; right:5px; top:230px; width:126px; height:126px; display:grid; grid-template:repeat(3,42px) / repeat(3,42px); filter:drop-shadow(0 6px 0 var(--dim)); } .village .pad button { padding:9px; border:0; background:var(--ink); touch-action:none; } .village .pad i { grid-area:2/2; background:var(--ink); } .village .pad svg { display:block; width:100%; height:100%; fill:#8A949D; } .village .pad .down svg { fill:#fff; }
-.village .key { position:absolute; left:8px; top:265px; width:120px; height:56px; padding:0; border:4px solid var(--ink); border-radius:14px; background:#F5F2EC; box-shadow:0 6px 0 var(--dim); font-size:26px; font-weight:700; }
+.village .key, .village .alt { position:absolute; left:8px; top:230px; width:120px; height:56px; padding:0; border:4px solid var(--ink); border-radius:14px; background:#F5F2EC; box-shadow:0 6px 0 var(--dim); font-size:26px; font-weight:700; } .village .alt { top:300px; } .village .alt.down { background:var(--ink); color:#fff; transform:translateY(3px); box-shadow:0 3px 0 var(--dim); }
 .village .auto { position:absolute; left:50%; bottom:27px; translate:-50%; height:50px; padding:0 26px; display:flex; align-items:center; gap:12px; border:4px solid var(--ink); border-radius:99px; background:#F5F2EC; box-shadow:0 5px 0 var(--dim); font-size:24px; font-weight:700; } .village .auto i { width:14px; height:14px; border:3px solid var(--ink); border-radius:50%; background:#B9C3CB; } .village .auto[aria-pressed=true] { background:var(--ink); color:#fff; } .village .auto[aria-pressed=true] i { border-color:#fff; background:#5FD08A; }
 .village .brand { position:absolute; left:170px; bottom:38px; font-size:24px; font-weight:700; color:var(--ink); } .village .holes { position:absolute; right:170px; bottom:36px; width:150px; height:30px; background:radial-gradient(circle,var(--ink) 4px,transparent 4.500px) 0 0/15px 15px; }
 /* 간지와 전체 목록 */
@@ -100,8 +101,8 @@ header { display:flex; align-items:center; gap:24px; min-height:44px; }
 #say.below::before { bottom:auto; top:-11px; transform:rotate(225deg); } #say.mid::before { display:none; }
 #say p { margin:0; display:flex; align-items:center; text-wrap:pretty; gap:12px; font-size:clamp(17px,2.4cqw,25px); line-height:1.35; }
 #say p > svg { flex:none; width:38px; height:38px; padding:8px; border-radius:50%; background:var(--blue); fill:#fff; }
-:is(#say,#order,.ask) q { quotes:none; cursor:copy; padding:3px 4px 4px 9px; border-radius:8px; background:#DCE9F3; box-decoration-break:clone; -webkit-box-decoration-break:clone; line-height:1.75; }
-:is(#say,#order,.ask) q b { font-weight:inherit; white-space:nowrap; } :is(#say,#order,.ask) q a { margin-left:8px; padding:4px 9px; border-radius:6px; background:var(--blue); color:#fff; font-size:.66em; vertical-align:.12em; }
+:is(#say,#order,.ask,.scene) q { quotes:none; cursor:copy; padding:3px 4px 4px 9px; border-radius:8px; background:#DCE9F3; box-decoration-break:clone; -webkit-box-decoration-break:clone; line-height:1.75; }
+:is(#say,#order,.ask,.scene) q b { font-weight:inherit; white-space:nowrap; } :is(#say,#order,.ask,.scene) q a { margin-left:8px; padding:4px 9px; border-radius:6px; background:var(--blue); color:#fff; font-size:.66em; vertical-align:.12em; }
 #say small[data-when] { margin:0 0 6px 50px; font-size:17px; color:var(--blue); font-weight:600; }
 #say small { display:block; margin:8px 0 0 50px; font-size:16px; color:var(--sub); white-space:pre-wrap; }
 #say .short { margin:8px 0 0 50px; font-size:16px; color:var(--sub); display:flex; align-items:center; gap:8px; }
@@ -109,13 +110,13 @@ kbd { display:inline-block; font:inherit; font-size:.86em; line-height:1.3; padd
 #pace { position:relative; display:inline-block; } #speeds { position:absolute; left:0; bottom:calc(100% + 8px); z-index:5; display:grid; width:100%; padding:6px; border:2px solid var(--ink); border-radius:12px; background:#fff; } #speeds[hidden] { display:none; }
 footer #speeds button { width:100%; height:38px; padding:0; border:0; border-radius:7px; background:none; } footer #speeds button:hover { background:#E6EFF6; } footer #speeds button[aria-current] { background:var(--ink); color:#fff; }
 #stars { display:flex; align-items:center; gap:3px; white-space:nowrap; } #stars[hidden] { display:none; } #stars svg { width:27px; height:27px; fill:#DDE0E2; stroke:#DDE0E2; stroke-width:2; stroke-linejoin:round; } #stars .on { fill:#FFB81C; stroke:#FFB81C; animation:star .45s cubic-bezier(.3,1.8,.5,1) backwards; filter:drop-shadow(0 1px 1px rgb(160 100 0 / .35)); } @keyframes star { from { transform:scale(0) rotate(-50deg); } }
-#guide { position:absolute; display:flex; align-items:flex-end; gap:20px; width:min(560px,84%); } #guide[hidden] { display:none; } #guide img { flex:none; width:clamp(64px,9cqw,104px); animation:hop 1.6s steps(2) infinite; } @keyframes hop { 50% { translate:0 -5px; } }
-#guide p { position:relative; margin:0 0 6px; padding:12px 18px; border:3px solid #D97757; border-radius:16px; background:#FFF8F4; font-size:clamp(14px,1.65cqw,18px); line-height:1.5; } #guide b { display:block; margin-bottom:4px; font-size:1.12em; font-weight:600; color:#B4532F; }
+#guide { position:absolute; display:flex; align-items:flex-end; gap:20px; width:max-content; max-width:92%; } #guide[hidden] { display:none; } #guide img { flex:none; width:clamp(64px,9cqw,104px); animation:hop 1.6s steps(2) infinite; } @keyframes hop { 50% { translate:0 -5px; } }
+#guide p { position:relative; margin:0 0 6px; padding:14px 22px; border:3px solid #D97757; border-radius:16px; background:#FFF8F4; font-size:clamp(16px,1.85cqw,21px); line-height:1.55; } #guide b { display:block; margin-bottom:6px; font-size:1.1em; font-weight:700; color:#B4532F; }
 #guide p::before { content:""; position:absolute; left:-11px; bottom:20px; width:16px; height:16px; background:#FFF8F4; border:3px solid #D97757; border-width:0 0 3px 3px; transform:rotate(45deg); }
 .ui { display:inline-block; vertical-align:middle; font-style:normal; white-space:nowrap; line-height:1.3; font-size:.88em; } .ui.btn { padding:3px 12px; border-radius:6px; background:#0E70C0; color:#fff; } .ui.tab { padding:4px 14px 3px; border-radius:7px 7px 0 0; border-top:3px solid #3794FF; background:#1F1F1F; color:#E7E7E7; }
 .ui.ic { min-width:1.75em; height:1.75em; padding:0 .2em; border-radius:6px; background:#1F1F1F; color:#E7E7E7; text-align:center; line-height:1.75; vertical-align:middle; } .ui.ic img, .ui.ic svg { width:1.2em; height:1.2em; vertical-align:-.2em; } .ui.ic img[src*=extensions] { filter:invert(1); } .ui.opt { padding:3px 10px; border-radius:6px; background:#16181A; color:#B1B9F9; font-family:Menlo,Consolas,monospace; font-size:.8em; }
 #toast { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:9; padding:22px 40px; border-radius:18px; background:var(--ink); color:#fff; font-size:34px; font-weight:600; white-space:nowrap; opacity:0; pointer-events:none; box-shadow:0 12px 40px rgb(0 0 0 / .35); } #toast.ok { background:#1E7F4F; } #toast.ok::before { content:"✓"; margin-right:14px; }
-:is(#say,#order,.ask) q.done { background:#CDEBDB; } :is(#say,#order,.ask) q.done a { background:#1E7F4F; } :is(#say,#order,.ask) q a:hover { background:#174A70; } :is(#say,#order,.ask) q a:active { transform:scale(.92); } :is(#say,#order,.ask) q a { display:inline-block; }
+:is(#say,#order,.ask,.scene) q.done { background:#CDEBDB; } :is(#say,#order,.ask,.scene) q.done a { background:#1E7F4F; } :is(#say,#order,.ask,.scene) q a:hover { background:#174A70; } :is(#say,#order,.ask,.scene) q a:active { transform:scale(.92); } :is(#say,#order,.ask,.scene) q a { display:inline-block; }
 button:not(:disabled):hover, #tabs a:hover { box-shadow:0 0 0 3px rgb(34 97 146 / .25); } button:not(:disabled):active, #tabs a:active, nav a:active { transform:translateY(2px) scale(.96); background:var(--orange); border-color:var(--orange); color:#fff; }
 #say.hit kbd { background:#F6C9B3; border-bottom-width:2px; translate:0 3px; }
 footer { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:20px; }
@@ -130,11 +131,11 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 </style>
 </head>
 <body>
-<nav aria-label="목차"><h1><a href="#home"><img src="그림/로고/clawd.svg" alt="">Claude Code 워크북</a></h1></nav>
+<nav aria-label="목차"><h1><a href="#home"><img src="그림/로고/clawd.svg" alt="">Claude Code Workbook</a></h1></nav>
 <div id="grip" role="separator" aria-orientation="vertical" aria-label="목차 너비" tabindex="0" title="목차 너비"></div>
 <main>
 <div id="way" role="navigation" aria-label="로드맵에서 지금 위치"></div>
-<header><h2 id="title"></h2><div id="stars" role="img" hidden></div><a id="all" hidden>전체 목록</a><div id="tabs" role="navigation" aria-label="운영 체제"></div></header>
+<header><h2 id="title"></h2><div id="stars" role="img" hidden></div><div id="tabs" role="navigation" aria-label="운영 체제"></div></header>
 <ol id="order" aria-label="순서"></ol><div id="room"><div id="stage">
   <div id="cam"><div class="shot" id="was"></div><div class="shot" id="now"></div><div class="shot" id="typed"></div><div class="shot" id="then"></div></div>
   <div id="cards"></div>
@@ -152,7 +153,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <div id="src">
 <article data-title="홈" data-home>
 <section id="home" data-home>
-  <h2>Claude Code 워크북</h2>
+  <h2>Claude Code Workbook</h2>
   <p data-do="menu"></p>
 </section>
 </article>
@@ -173,17 +174,17 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <ul data-words hidden><li>작업 범위</li></ul>
 </section>
 
-<section data-cards data-scene="compare" id="agent-02">
+<section data-cards="" data-scene="compare" id="agent-02">
   <h2>AI Agent의 개념</h2>
   <p data-do="card" data-term="Claude 웹" data-pic="logo:claude.svg">파일 업로드, 질문과 답변, 파일 다운로드</p>
-  <p data-do="card" data-term="Claude 터미널" data-pic="logo:claude.svg">설문.csv (읽기), 분류.py (실행), 빈도표.csv (저장)</p>
-  <p data-do="card" data-term="에이전틱 워크플로 (스스로 수행)">계획, 실행, 확인, 수정</p>
-  <ul data-words hidden><li>내 컴퓨터</li></ul>
+  <p data-do="card" data-term="Claude 터미널" data-pic="logo:claude.svg">용례 색인.csv (읽기), 빈도 분석.py (실행), 빈도 목록.csv (저장)</p>
+  <p data-do="card" data-term="에이전틱 워크플로">계획, 실행, 확인, 수정</p>
+  <ul data-words="" hidden=""><li>내 컴퓨터</li></ul>
 </section>
 
 <section data-cards data-scene="hub" id="agent-03">
   <h2>AI Agent의 확장</h2>
-  <p data-do="card" data-term="Skill" data-pic="icon:doc" data-ex="“용례 추출 형식(KWIC 형식 등) 적용할 것”">필요할 때 적용하는 지침</p>
+  <p data-do="card" data-term="Skill" data-pic="icon:doc" data-ex="“용례 추출 형식(KWIC 형식 등) 적용할 것”">필요할 때 적용되는 지침</p>
   <p data-do="card" data-term="Hook" data-pic="icon:hook" data-ex="“파일 삭제는 휴지통 보내기로 대체할 것”">무조건 적용되는 지침</p>
   <p data-do="card" data-term="MCP" data-pic="icon:plug" data-ex="“Gmail 첨부 파일을 Google Drive에 저장할 것”">외부 도구 연결</p>
   <p data-do="card" data-term="플러그인">Skill, Hook, MCP 일괄 설치</p>
@@ -194,32 +195,17 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section data-cards data-scene="window" id="cc-01">
   <h2>실행 환경</h2>
   <p data-do="card" data-term="VS Code" data-pic="logo:vscode.png">코드 편집기</p>
-  <p data-do="card" data-term="확장 프로그램" data-pic="logo:extensions.svg">기능 추가</p>
-  <p data-do="card" data-term="터미널" data-pic="logo:terminal.png">명령어 입력</p>
+  <p data-do="card" data-term="확장 프로그램" data-pic="logo:extensions.svg">특정 기능(예: 엑셀 파일 읽기) 추가</p>
+  <p data-do="card" data-term="터미널" data-pic="logo:terminal.png">CLI(Command Line Interface)
+UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="card" data-term="Claude Code" data-pic="logo:claude.svg">AI Agent</p>
 </section>
 
 <section data-cards data-scene="terminal" id="cc-02">
   <h2>기본 기능</h2>
   <p data-do="card" data-term="세션" data-ex="하나의 대화">시작, 질문, 답변, 질문, 답변, 종료</p>
-  <p data-do="card" data-term="커맨드" data-ex="‘/’로 시작하는 명령어">/model (모델 변경), /effort (추론 정도), /usage (사용량 확인)</p>
-  <p data-do="card" data-term="effort" data-ex="추론 정도">low, medium, high, xhigh, max</p>
-</section>
-
-<section data-cards data-scene="list" id="cc-03">
-  <h2>플러그인</h2>
-  <p data-do="card" data-term="claude-mem" data-pic="icon:memory" data-col="0">이전 작업 검색</p>
-  <p data-do="card" data-term="Caveman" data-pic="icon:chat" data-col="0">간결한 답변</p>
-  <p data-do="card" data-term="Ponytail" data-pic="icon:code" data-col="0">짧은 코드</p>
-  <p data-do="card" data-term="Dropbox" data-pic="logo:dropbox.svg" data-col="1">파일 검색과 정리</p>
-  <p data-do="card" data-term="Obsidian" data-pic="logo:obsidian.svg" data-col="1">문서 연결</p>
-  <p data-do="card" data-term="Graphify" data-pic="icon:graph" data-col="1">지식 그래프</p>
-  <p data-do="card" data-term="HWPX" data-pic="icon:doc" data-col="2">한글 문서</p>
-  <p data-do="card" data-term="PowerPoint MCP" data-pic="logo:powerpoint.png" data-col="2">PPT 편집</p>
-  <p data-do="card" data-term="Diagram Design" data-pic="icon:chart" data-col="3">그래프 제작</p>
-  <p data-do="card" data-term="Canva" data-pic="logo:canva.svg" data-col="3">디자인 제작</p>
-  <p data-do="card" data-term="Figma" data-pic="logo:figma.svg" data-col="3">화면 디자인</p>
-  <ul data-words hidden><li>에이전트 활용</li><li>지식 베이스</li><li>문서 작성</li><li>디자인</li></ul>
+  <p data-do="card" data-term="커맨드" data-ex="‘/’로 시작하는 명령어">/model (모델 변경), /effort (모델 추론 능력), /fast (빠른 응답)</p>
+  <p data-do="card" data-term="effort" data-ex="모델 추론 능력">low, medium, high, xhigh, max</p>
 </section>
 
 </article>
@@ -255,7 +241,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <h2>로그인 없이 시작</h2>
   <img src="그림/mac02.png" alt="로그인 없이 시작 화면" width="1920" height="1140">
   <p data-do="click" data-shot="welcome" data-at="858 616 186 30"><i class="ui btn">Continue without Signing In</i> 클릭</p>
-  <aside><b>여기서 로그인하지 않아도 되나요?</b>VS Code 계정은 필요 없습니다. Claude 로그인은 나중에 합니다.</aside>
+  <aside><b>여기서 로그인하지 않아도 되나요?</b>VS Code 계정은 필요 없습니다.<br>Claude 로그인은 나중에 합니다.</aside>
 </section>
 
 <section id="mac-03">
@@ -266,13 +252,13 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 </section>
 
 <section id="mac-04">
-  <h2>Chat 창 닫기</h2>
+  <h2>‘Chat’ 창 닫기</h2>
   <img src="그림/mac04.png" alt="Chat 창 닫기 화면" width="1280" height="720">
   <p data-do="click" data-shot="chat" data-at="1166 39 28 28">오른쪽 <i class="ui tab">Chat</i> 탭의 <i class="ui ic">✕</i> 클릭</p>
   <aside><b>왜 닫나요?</b>Claude Code가 아닌 VS Code의 기본 AI 창입니다.</aside>
 </section>
 
-<section id="mac-05" data-pic="logo:extensions.svg" data-stop="VS Code 확장 프로그램 설치">
+<section id="mac-05" data-pic="logo:extensions.svg" data-stop="확장 프로그램 내 설치">
   <h2>확장 프로그램 화면 열기</h2>
   <img src="그림/mac05.png" alt="확장 화면 열기 화면" width="1120" height="640">
   <p data-do="click" data-shot="main" data-at="8 217 34 34">왼쪽 사이드바의 <i class="ui ic"><img src="그림/로고/extensions.svg" alt="확장"></i> 확장 아이콘 클릭</p>
@@ -295,10 +281,17 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <h2>게시자 신뢰 확인</h2>
   <img src="그림/mac08.png" alt="게시자 신뢰 확인 화면" width="960" height="632">
   <p data-do="click" data-shot="trust" data-at="661 490 157 30"><i class="ui btn">Trust Publisher &amp; Install</i> 클릭</p>
-  <aside><b>왜 신뢰하는지 묻나요?</b>확장 프로그램은 내 컴퓨터에서 실행됩니다. 게시자가 Anthropic인지 확인하세요.</aside>
+  <aside><b>왜 신뢰하는지 묻나요?</b>확장 프로그램은 내 컴퓨터에서 실행됩니다.<br>게시자가 Anthropic인지 확인하세요.</aside>
 </section>
 
-<section id="mac-09" data-pic="logo:claude.svg" data-stop="Claude Code 로그인">
+<section id="mac-ko" data-cards data-scene="ko">
+  <h2>VS Code 한국어 설정<span>선택</span></h2>
+  <p data-do="card" data-term="1. 확장 검색" data-ex="Cmd+Shift+X">Korean</p>
+  <p data-do="card" data-term="2. 언어 팩 설치" data-ex="Korean Language Pack for Visual Studio Code">Install 클릭</p>
+  <p data-do="card" data-term="3. 재시작" data-ex="오른쪽 아래 알림창">Change Language and Restart 클릭</p>
+</section>
+
+<section id="mac-09" data-pic="logo:claude.svg" data-stop="로그인">
   <h2>Claude Code 열기</h2>
   <img src="그림/mac09.png" alt="Claude Code 열기 화면" width="1120" height="620">
   <p data-do="click" data-shot="installed" data-at="8 260 34 34">왼쪽 사이드바의 <i class="ui ic"><img src="그림/로고/claude.svg" alt="Claude Code"></i> Claude Code 아이콘 클릭</p>
@@ -323,8 +316,8 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <p data-do="click" data-shot="newsession" data-at="1051 605 26 26">아래쪽 안내문의 <i class="ui ic">✕</i> 클릭</p>
 </section>
 
-<section id="mac-13" data-pic="logo:terminal.png" data-stop="터미널용 Claude Code 설치">
-  <h2>터미널용 Claude Code 설치</h2>
+<section id="mac-13" data-pic="logo:terminal.png" data-stop="터미널 내 설치">
+  <h2>터미널 내 Claude Code 설치</h2>
   <img src="그림/mac13.png" alt="터미널용 Claude Code 설치 화면" width="860" height="320">
   <p data-do="type" data-shot="prompt0" data-at="790 638 389 72" data-text="799 648 280 24" data-typed="prompt1" data-n="32"><q>터미널에서도 Claude Code를 쓸 수 있게 설치해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
@@ -333,7 +326,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <h2>PATH 설정</h2>
   <img src="그림/mac14.png" alt="PATH 설정 화면" width="860" height="320">
   <p data-do="type" data-shot="prompt0" data-at="790 638 389 72" data-text="799 648 334 24" data-typed="prompt2" data-n="38"><q>터미널에서 claude 명령이 바로 실행되도록 PATH를 설정해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>PATH가 무엇인가요?</b>터미널이 프로그램을 찾는 폴더 목록입니다. 등록하면 claude만 입력해도 실행됩니다.</aside>
+  <aside><b>PATH가 무엇인가요?</b>터미널이 프로그램을 찾는 폴더 목록입니다.<br>등록하면 ‘claude’만 입력해도 실행됩니다.</aside>
 </section>
 
 <section id="mac-15">
@@ -350,10 +343,19 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <p data-do="type" data-shot="prompt0" data-at="790 638 389 72" data-text="799 648 278 24" data-typed="prompt3" data-n="31"><q>새 터미널에서 claude 명령이 실행되는지 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
-<section id="mac-17" data-pic="logo:clawd.svg" data-stop="Claude Code 실행">
+<section id="mac-folder" data-pic="logo:clawd.svg" data-stop="실행">
+  <h2>작업 폴더 만들기</h2>
+  <p data-do="click" data-shot="folder0" data-at="69 137 258 28"><i class="ui btn">Open Folder</i> 클릭</p>
+  <kbd>Cmd+O</kbd>
+  <p data-do="click" data-shot="folder1" data-at="347 560 84 26"><i class="ui tab">데스크탑</i>에서 <i class="ui btn">새로운 폴더</i> 클릭</p>
+  <p data-do="type" data-shot="folder2a" data-at="456 368 288 30" data-text="464 374 96 18" data-typed="folder2" data-n="8">‘폴더명’ 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="click" data-shot="folder3" data-at="946 560 74 26" data-then="folder4"><i class="ui btn">열기</i> 클릭</p>
+</section>
+
+<section id="mac-17">
   <h2>터미널 열기</h2>
   <img src="그림/mac17.png" alt="터미널 열기 화면" width="1000" height="260">
-  <p data-do="click" data-shot="prompt9" data-at="1138 6 26 26">오른쪽 위의 <i class="ui ic"><svg viewBox="0 0 16 16"><path d="M2 2.500h12v11H2zM2 9.500h12" fill="none" stroke="currentColor" stroke-width="1.300"/><path d="M2 9.500h12v4H2z" fill="currentColor"/></svg></i> 패널 아이콘 클릭</p>
+  <p data-do="click" data-shot="prompt9" data-at="1138 6 26 26">오른쪽 위의 <i class="ui ic"><svg viewBox="0 0 16 16"><path d="M2 2.500h12v11H2zM2 9.500h12" fill="none" stroke="currentColor" stroke-width="1.300"></path><path d="M2 9.500h12v4H2z" fill="currentColor"></path></svg></i> 패널 아이콘 클릭</p>
   <kbd>Cmd+J</kbd>
 </section>
 
@@ -366,13 +368,21 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="mac-19">
   <h2>폴더 신뢰 확인</h2>
   <p data-do="look" data-shot="t:start" data-at="14 372 380 52"><kbd>↓</kbd>로 <i class="ui opt">Yes, I trust this folder</i> 선택 후 <kbd>Enter</kbd></p>
-  <aside><b>왜 신뢰하는지 묻나요?</b>저는 폴더의 파일을 읽고, 고치고, 실행할 수 있습니다. 직접 만들었거나 믿을 수 있는 폴더만 Yes를 선택하세요.</aside>
+  <aside><b>왜 신뢰하는지 묻나요?</b>저는 폴더의 파일을 읽고, 고치고, 실행할 수 있습니다.<br>직접 만들었거나 믿을 수 있는 폴더만 ‘Yes’를 선택하세요.</aside>
 </section>
 
 <section id="mac-20">
   <h2>실행 확인</h2>
   <img src="그림/mac19.png" alt="실행 확인 화면" width="1016" height="166">
   <p data-do="look" data-shot="run" data-at="366 478 400 52">로고와 버전 확인하기</p>
+</section>
+
+<section id="mac-21" data-cards data-scene="modes">
+  <h2>실행 모드</h2>
+  <p data-do="card" data-term="기본 실행" data-ex="작업마다 확인 후 실행">claude</p>
+  <p data-do="card" data-term="YOLO 모드" data-ex="확인 없이 바로 실행 (시작할 때만 입력)">claude --dangerously-skip-permissions</p>
+  <p data-do="card" data-term="실행 중 모드 전환" data-ex="YOLO 모드는 전환 불가">default (기본 모드), accept edits (자동 편집 모드), plan mode (계획 모드)</p>
+  <ul data-words hidden><li>Shift + Tab</li></ul>
 </section>
 
 </article>
@@ -417,10 +427,10 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 </section>
 
 <section id="cmd-06" data-kit="모델" data-star="4">
-  <h2>/effort<span>추론 정도 설정</span></h2>
+  <h2>/effort<span>모델 추론 능력</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 86 28" data-typed="t:effort" data-n="7"><q>/effort</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>어려운 작업을 맡길 때</small>
-  <p data-do="look" data-shot="t:effort_run" data-at="207 276 590 76"><kbd>←</kbd> <kbd>→</kbd>로 effort 선택 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:effort_run" data-at="207 276 590 76"><kbd>←</kbd> <kbd>→</kbd>로 ‘effort’ 선택 후 <kbd>Enter</kbd></p>
 </section>
 
 <section id="cmd-07" data-kit="컨텍스트" data-star="4">
@@ -453,7 +463,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 
 <section id="cmd-11" data-kit="대화" data-star="4">
   <h2>/rename<span>세션 이름 변경</span></h2>
-  <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 229 28" data-typed="t:rename" data-n="14"><q>/rename 데이터 분석</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="type" data-shot="t:blank" data-at="14 156 494 28" data-text="44 156 229 28" data-typed="t:rename" data-n="14"><q>/rename</q> 뒤에 ‘세션명’ 입력 후 <kbd>Enter</kbd></p>
   <small data-when>세션을 구분할 때</small>
   <p data-do="look" data-shot="t:rename_run" data-at="38 156 542 28">바뀐 이름 확인하기</p>
 </section>
@@ -497,28 +507,28 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="rule-02" data-pic="draw:folder">
   <h2>디렉토리 구조<span>data, output, docs</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 792 28" data-text="44 156 710 28" data-typed="t:r_dir" data-n="42"><q>디렉토리 구조를 data, output, docs로 나누고 파일을 옮겨 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>디렉토리 구조가 무엇인가요?</b>폴더의 계층 구조입니다. data는 원본, output은 결과, docs는 문서입니다.</aside>
+  <aside><b>디렉토리 구조가 무엇인가요?</b>폴더의 계층 구조입니다.<br>‘data’는 원본, ‘output’은 결과, ‘docs’는 문서입니다.</aside>
   <p data-do="look" data-shot="t:r_dir_run" data-at="26 132 560 196">나뉜 폴더 확인하기</p>
 </section>
 
 <section id="rule-03" data-pic="draw:target">
   <h2>작업 목표<span>CLAUDE.md</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 1057 28" data-text="44 156 975 28" data-typed="t:w_goal" data-n="52"><q>CLAUDE.md를 만들고 작업 목표를 써 줘. 목표: 의견을 주제별로 분류하고 빈도표 작성.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>CLAUDE.md가 무엇인가요?</b>작업 목표와 규칙을 적는 파일입니다. 제가 세션을 시작할 때마다 읽습니다.</aside>
+  <aside><b>CLAUDE.md가 무엇인가요?</b>작업 목표와 규칙을 적는 파일입니다.<br>제가 세션을 시작할 때마다 읽습니다.</aside>
   <p data-do="look" data-shot="t:w_goal_run" data-at="14 84 1172 28">작업 목표 확인하기</p>
 </section>
 
 <section id="rule-04" data-pic="draw:rules">
   <h2>작업 규칙<span>CLAUDE.md</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 1045 28" data-text="44 156 963 28" data-typed="t:w_rule" data-n="62"><q>작업 규칙도 써 줘. data는 read-only, 결과는 output에 저장, CPU와 RAM 상한은 80%.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>read-only가 무엇인가요?</b>읽기 전용이라는 의미입니다. 상한 80%는 컴퓨터 과부하를 방지합니다.</aside>
+  <aside><b>read-only가 무엇인가요?</b>읽기 전용이라는 의미입니다.<br>상한 80%는 컴퓨터 과부하를 방지합니다.</aside>
   <p data-do="look" data-shot="t:w_rule_run" data-at="26 132 800 76">작업 규칙 확인하기</p>
 </section>
 
 <section id="rule-05" data-pic="logo:git.svg">
   <h2>Git<span>변경 이력 저장</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 780 28" data-text="44 156 698 28" data-typed="t:w_git" data-n="35"><q>Git 저장소를 초기화하고 현재 상태를 첫 커밋으로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>Git이 무엇인가요?</b>파일의 변경 이력을 저장하는 도구입니다. 커밋은 그 시점의 상태를 저장한 기록입니다.</aside>
+  <aside><b>Git이 무엇인가요?</b>파일의 변경 이력을 저장하는 도구입니다.<br>커밋은 그 시점의 상태를 저장한 기록입니다.</aside>
   <p data-do="look" data-shot="t:w_git_run" data-at="14 84 1156 76">첫 커밋 확인하기</p>
 </section>
 
@@ -530,7 +540,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <p data-do="menu"></p>
 </section>
 
-<section id="plug-01" data-kit="에이전트 활용">
+<section id="plug-01" data-kit="에이전트 활용" data-pic="icon:memory">
   <h2>claude-mem<span>이전 작업 검색</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 831 28" data-text="44 156 748 28" data-typed="t:i_mem" data-n="62"><q>/plugin install claude-mem --marketplace thedotmack/claude-mem</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -538,7 +548,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <small data-when>활용</small>
 </section>
 
-<section id="plug-02" data-kit="에이전트 활용">
+<section id="plug-02" data-kit="에이전트 활용" data-pic="icon:chat">
   <h2>Caveman<span>간결한 답변</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 795 28" data-text="44 156 712 28" data-typed="t:i_caveman" data-n="59"><q>/plugin install caveman --marketplace JuliusBrussee/caveman</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -547,19 +557,19 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <p data-do="look" data-shot="t:cave_run" data-at="14 300 560 28">답변 확인하기</p>
 </section>
 
-<section id="plug-03" data-kit="에이전트 활용">
+<section id="plug-03" data-kit="에이전트 활용" data-pic="icon:code">
   <h2>Ponytail<span>짧은 코드</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 831 28" data-text="44 156 748 28" data-typed="t:i_ponytail" data-n="62"><q>/plugin install ponytail --marketplace DietrichGebert/ponytail</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-04" data-kit="지식 베이스">
+<section id="plug-04" data-kit="지식 베이스" data-pic="logo:dropbox.svg">
   <h2>Dropbox<span>파일 검색과 정리</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 686 28" data-text="44 156 604 28" data-typed="t:i_dropbox" data-n="50"><q>/plugin install dropbox@anthropic-plugin-directory</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-05" data-kit="지식 베이스">
+<section id="plug-05" data-kit="지식 베이스" data-pic="logo:obsidian.svg">
   <h2>Obsidian<span>문서 연결</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 867 28" data-text="44 156 785 28" data-typed="t:i_obsidian" data-n="65"><q>/plugin install obsidian --marketplace obsidianmd/obsidian-skills</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -579,13 +589,13 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <small data-when>설치</small>
 </section>
 
-<section id="plug-08" data-kit="문서 작성">
+<section id="plug-08" data-kit="문서 작성" data-pic="logo:powerpoint.png">
   <h2>PowerPoint MCP<span>PPT 편집</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 915 28" data-text="44 156 833 28" data-typed="t:i_ppt" data-n="69"><q>/plugin install powerpoint-mcp --marketplace kzarzycki/powerpoint-mcp</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
 </section>
 
-<section id="plug-09" data-kit="디자인">
+<section id="plug-09" data-kit="디자인" data-pic="icon:chart">
   <h2>Diagram Design<span>그래프 제작</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 963 28" data-text="44 156 881 28" data-typed="t:i_diagram" data-n="73"><q>/plugin install diagram-design --marketplace cathrynlavery/diagram-design</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
@@ -595,14 +605,14 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <h2>Canva<span>디자인 제작</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 624 28" data-text="44 156 542 28" data-typed="t:i_canva" data-n="45"><q>/plugin install canva@claude-plugins-official</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
-  <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다. /mcp를 입력하고 Canva를 선택해 로그인하세요.</aside>
+  <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다.<br>‘/mcp’를 입력하고 ‘Canva’를 선택해 로그인하세요.</aside>
 </section>
 
 <section id="plug-11" data-kit="디자인" data-pic="logo:figma.svg">
   <h2>Figma<span>화면 디자인</span></h2>
   <p data-do="type" data-shot="t:blank" data-at="14 156 624 28" data-text="44 156 542 28" data-typed="t:i_figma" data-n="45"><q>/plugin install figma@claude-plugins-official</q> 입력 후 <kbd>Enter</kbd></p>
   <small data-when>설치</small>
-  <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다. /mcp를 입력하고 Figma를 선택해 로그인하세요.</aside>
+  <aside><b>설치하면 바로 쓸 수 있나요?</b>로그인이 필요합니다.<br>‘/mcp’를 입력하고 ‘Figma’를 선택해 로그인하세요.</aside>
 </section>
 
 </article>
@@ -643,7 +653,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="kb-01" data-stop="지식 베이스" data-pic="icon:memory" data-cards data-scene="docs">
   <h2>지식 베이스의 개념</h2>
   <p data-do="card" data-term="지식 베이스" data-ex="논문, 개념, 메모">자료를 정리하고 연결하여 모아 둔 저장소</p>
-  <p data-do="card" data-term="Markdown" data-ex="파일 확장자는 .md">기호로 제목과 목록을 표시하는 텍스트 형식</p>
+  <p data-do="card" data-term="Markdown" data-ex="파일 확장자는 ‘.md’">기호로 제목과 목록을 표시하는 텍스트 형식</p>
   <p data-do="card" data-term="링크" data-ex="[[임시어]]">관련된 문서로 이동하는 연결 기능</p>
   <ul data-words hidden><li># 신어</li><li>- 새로 생긴 말</li><li>- 신조어, 새말</li><li>관련 개념:</li><li>[[임시어]]</li><li># 임시어</li><li>- 일시적으로 사용하는 말</li></ul>
 </section>
@@ -666,7 +676,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="kb-04" data-stop="Aside" data-pic="logo:aside.png">
   <h2>Aside 설치</h2>
   <p data-do="click" data-shot="kb-aside" data-at="512 302 176 42"><q>aside.com</q> 접속 후 <i class="ui btn">Download</i> 클릭</p>
-  <aside><b>Aside가 무엇인가요?</b>에이전트가 조작할 수 있는 브라우저입니다. 설치 후 Settings > Developers에서 CLI도 설치하세요.</aside>
+  <aside><b>Aside가 무엇인가요?</b>에이전트가 조작할 수 있는 브라우저입니다.<br>설치 후 ‘Settings > Developers’에서 CLI도 설치하세요.</aside>
   <p data-do="type" data-shot="t:sh0" data-at="14 36 660 28" data-text="104 36 554 28" data-typed="t:a_mcp" data-n="46">터미널에 <q>claude mcp add --scope user aside -- aside mcp</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a_mcp_run" data-at="14 60 850 28">연결 확인하기</p>
 </section>
@@ -681,7 +691,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="kb-06">
   <h2>PDF 저장<span>웹 자동화</span></h2>
   <p data-do="type" data-shot="t:kb0" data-at="14 156 756 28" data-text="44 156 674 28" data-typed="t:n_pdf" data-n="35"><q>그중 오픈 액세스 논문 5편의 PDF를 원문 폴더에 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>오픈 액세스가 무엇인가요?</b>누구나 무료로 읽을 수 있게 공개한 논문입니다. 유료 논문은 도서관에서 받아 원문 폴더에 넣으세요.</aside>
+  <aside><b>오픈 액세스가 무엇인가요?</b>누구나 무료로 읽을 수 있게 공개한 논문입니다.<br>유료 논문은 도서관에서 받아 ‘원문’ 폴더에 넣으세요.</aside>
   <p data-do="look" data-shot="t:n_pdf_run" data-at="26 156 1130 316">저장한 논문 확인하기</p>
 </section>
 
@@ -696,7 +706,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="kb-08" data-stop="Git" data-pic="logo:git.svg">
   <h2>Git 관리</h2>
   <p data-do="type" data-shot="t:kb0" data-at="14 156 937 28" data-text="44 156 855 28" data-typed="t:n_git" data-n="49"><q>Git 저장소를 초기화하고 문서를 커밋해 줘. PDF는 .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>PDF는 왜 제외하나요?</b>논문의 저작권은 저자와 학회에 있습니다. .gitignore에 적은 파일은 커밋되지 않습니다.</aside>
+  <aside><b>PDF는 왜 제외하나요?</b>논문의 저작권은 저자와 학회에 있습니다.<br>‘.gitignore’에 적은 파일은 커밋되지 않습니다.</aside>
   <p data-do="look" data-shot="t:n_git_run" data-at="14 84 1150 52">첫 커밋 확인하기</p>
 </section>
 
@@ -717,7 +727,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 <section id="kb-11">
   <h2>인용 대조</h2>
   <p data-do="type" data-shot="t:kb0" data-at="14 156 841 28" data-text="44 156 759 28" data-typed="t:n_check" data-n="38"><q>답변의 인용을 원문 PDF와 대조해 틀린 부분을 문서에서 수정해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>왜 다시 대조하나요?</b>저도 인용을 틀릴 수 있습니다. 이번에도 다섯 군데를 바로잡았습니다.</aside>
+  <aside><b>왜 다시 대조하나요?</b>저도 인용을 틀릴 수 있습니다.<br>이번에도 다섯 군데를 바로잡았습니다.</aside>
   <p data-do="look" data-shot="t:n_check_run" data-at="26 180 1130 244">수정한 내용 확인하기</p>
 </section>
 
@@ -788,7 +798,8 @@ const ramp = (t, a, b) => { const p = Math.min(1, Math.max(0, (t - a) / (b - a))
 const mix = (a, b, p) => Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + (b[k] - a[k]) * p]));
 
 const OS = ['Windows', 'Mac'];
-let tab = /Mac/.test(navigator.platform) ? 'Mac' : 'Windows', path = [], cur, t = 0, playing = false, T = {}, last = 0;
+const isMac = /Mac|iPhone|iPad/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
+let tab = isMac ? 'Mac' : 'Windows', path = [], cur, t = 0, playing = false, T = {}, last = 0;
 
 function render() {
   const a = cur, S = $('#stage').clientWidth / W; if (!a.do) return;
@@ -826,7 +837,7 @@ const at = (x, y, w, h, k, cls, body) => `<div${k === '' ? '' : ` data-k="${k}"`
 const draw = (k, body) => `<svg${k === '' ? '' : ` data-k="${k}"`} viewBox="0 0 1200 760" style="left:0;top:0;width:1200px;height:760px">${body}</svg>`;
 const said = (q, l) => `❯ ${q}` + l.filter(Boolean).map((x) => `<br><span class="hot">⏺</span> ${x}`).join('');
 const under = (s) => s.includes(' (') ? `<div>${s.replace(/ (\(.*)/, '<em style="display:block;font-size:20px;font-weight:500;white-space:nowrap">$1</em>')}</div>` : s;   // 괄호 안은 아래에 작게
-const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list'];   // 필수 용어: 빨리 나오는 장면
+const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko'];   // 필수 용어: 빨리 나오는 장면
 const parts = (d) => d.split(/, (?![^(]*\))/).filter(Boolean);   // 쉼표로 나눈 칸. 괄호 안의 쉼표는 나누지 않는다
 const head = (x, e = '') => `<div class="row"><div class="ic">${x.i}</div><strong>${x.t}</strong>${e && `<em>${e}</em>`}</div>`, name = (x) => `<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><strong>${x.t}</strong><em>${x.e}</em></div>`;
 const SCENE = {
@@ -836,16 +847,30 @@ const SCENE = {
     + draw(0, '<path stroke="var(--ink)" stroke-width="5" d="M315 664H1152m-18-15l18 15-18 15"/>') + at(315, 678, 834, 0, 0, '', `<div style="text-align:center">${w[0]}</div>`),
   compare: ([a, b, c], w) => at(44, 50, 340, 470, 0, 'cell box', '') + at(72, 74, 290, 0, 0, '', head(a)) + parts(a.d).map((s, i) => at(72, 152 + 116 * i, 284, 100, 0, 'cell paper', under(s))).join('')
     + at(424, 50, 732, 470, 1, 'cell fill box', '') + at(456, 78, 400, 0, 1, '', `<strong>${w[0]}</strong>`) + at(456, 152, 668, 140, 1, 'cell best', head(b)) + parts(b.d).map((s, i, l) => at(456 + 684 / l.length * i, 308, 684 / l.length - 16, 180, 1, 'cell paper', `<div class="tile"><div class="ic"><svg viewBox="0 0 24 24">${DRAW.doc}</svg></div>${under(s)}</div>`)).join('')
-    + at(44, 586, 360, 124, 2, '', `<div style="display:flex;align-items:center;height:100%"><strong style="font-size:30px">${under(c.t)}</strong></div>`) + parts(c.d).map((s, i, l) => at(424 + 742 / l.length * i, 586, 742 / l.length - 10, 124, 2, 'cell only', `<span style="font-size:28px">${s}</span>`)).join(''),
-  hub: ([a, b, c, d]) => [a, b, c].map((x, i) => at(44 + 378 * i, 50, 356, 490, i, 'cell box ' + (i < 2 ? 'fill' : 'best'), '') + at(44 + 378 * i, 84, 356, 0, i, i < 2 ? '' : 'on', `<div class="tile"><div class="ic big">${x.i}</div><strong style="font-size:42px">${x.t}</strong><span>${x.d}</span></div>`) + (x.e ? at(66 + 378 * i, 372, 312, 144, i, 'cell paper', `<span style="padding:0 18px;font-size:23px">${x.e.replace(/\(.*?\)/, (m) => '<wbr>' + m.replaceAll(' ', '\u00a0'))}</span>`) : '')).join('')
-    + at(44, 566, 1112, 144, 3, 'cell only', `<div>${d.t}<em style="display:block;font-size:24px!important;font-weight:500">${d.d}</em></div>`),
+    + at(44, 562, 360, 124, 2, '', `<div class="row" style="height:100%"><div class="ic"><svg viewBox="0 0 24 24" style="stroke:var(--orange);stroke-width:2.2">${DRAW.loop}</svg></div><strong style="font-size:30px">${under(c.t)}</strong></div>`)
+    + draw(2, '<path stroke="var(--orange)" stroke-width="4" d="M590 608h18m-7-7l7 7-7 7M780 608h18m-7-7l7 7-7 7M970 608h18m-7-7l7 7-7 7M1074 654v32a18 18 0 0 1-18 18H522a18 18 0 0 1-18-18v-28m-8 9l8-9 8 9"/>')
+    + parts(c.d).map((s, i) => at(424 + 190 * i, 562, 160, 92, 2, 'cell only', `<span style="font-size:28px">${s}</span>`)).join(''),
+  hub: ([a, b, c, d]) => at(44, 44, 1112, 672, 3, 'cell only box', '') + at(76, 62, 1048, 72, 3, '', `<div style="display:flex;align-items:baseline;justify-content:center;gap:20px"><strong style="font-size:38px;color:#B4552B">${d.t}</strong><span style="font-size:25px;color:#B4552B">${d.d}</span></div>`)
+    + [a, b, c].map((x, i) => at(76 + 358 * i, 148, 332, 536, i, 'cell box ' + (i < 2 ? 'fill' : 'best'), '') + at(76 + 358 * i, 182, 332, 0, i, i < 2 ? '' : 'on', `<div class="tile"><div class="ic big">${x.i}</div><strong style="font-size:40px">${x.t}</strong><span style="padding:0 14px">${x.d}</span></div>`) + (x.e ? at(96 + 358 * i, 508, 292, 148, i, 'cell paper', `<span style="padding:0 16px;font-size:22px">${x.e.replace(/\(.*?\)/, (m) => '<wbr>' + m.replaceAll(' ', '\u00a0'))}</span>`) : '')).join(''),
   window: ([a, b, c, d]) => at(44, 44, 1112, 672, 0, 'cell box', '') + at(76, 68, 1000, 0, 0, '', head(a, a.d))
-    + [b, c].map((x, i) => at(76 + 532 * i, 160, 516, 524, i + 1, 'cell box ' + (i ? 'best' : 'fill'), '') + at(76 + 532 * i, 196, 516, 0, i + 1, i ? 'on' : '', `<div class="tile"><div class="ic big">${x.i}</div><strong style="font-size:40px">${x.t}</strong><span>${x.d}</span></div>`) + at(108 + 532 * i, 492, 452, 160, 3, 'cell only', `<div class="row"><div class="ic">${d.i}</div><div style="text-align:left">${d.t}<em style="display:block;font-size:24px!important;font-weight:500">${d.d}</em></div></div>`)).join(''),
+    + [b, c].map((x, i) => at(76 + 532 * i, 160, 516, 524, i + 1, 'cell box ' + (i ? 'best' : 'fill'), '') + at(76 + 532 * i, 196, 516, 0, i + 1, i ? 'on' : '', `<div class="tile"><div class="ic big">${x.i}</div><strong style="font-size:40px">${x.t}</strong><span style="padding:0 28px;white-space:pre-line">${x.d}</span></div>`) + at(108 + 532 * i, 492, 452, 160, 3, 'cell only', `<div class="row"><div class="ic">${d.i}</div><div style="text-align:left">${d.t}<em style="display:block;font-size:24px!important;font-weight:500">${d.d}</em></div></div>`)).join(''),
   terminal: ([a, b, c]) => at(44, 50, 1112, 200, 0, 'cell box', '') + at(76, 50, 230, 200, 0, '', name(a)) + parts(a.d).map((s, i, l) => at(316 + 816 / l.length * i, 90, 816 / l.length - 8, 120, 0, 'cell ' + (i % (l.length - 1) ? i % 2 ? 'paper' : 'fill' : 'ink'), s)).join('')
     + at(44, 274, 480, 436, 1, 'cell ink box', '') + at(76, 296, 420, 0, 1, 'on', `<strong>${b.t}</strong><em style="display:block">${b.e}</em>`) + parts(b.d).map((s, i, l) => { const [n, e] = s.split(' ('); return at(76, 392 + 300 / l.length * i, 416, 300 / l.length - 12, 1, 'cell key', `<div class="mono">${n}</div>${e ? `<span>${e.slice(0, -1)}</span>` : ''}`); }).join('')
     + at(548, 274, 608, 436, 2, 'cell box', '') + at(580, 296, 420, 0, 2, '', `<strong>${c.t}</strong><em style="display:block">${c.e}</em>`) + parts(c.d).map((s, i, l) => { const h = 64 + 250 / l.length * i, W = 548 / l.length; return at(580 + W * i, 640 - h, W - 8, h, 2, 'cell', `<div style="position:absolute;inset:0;border-radius:12px;background:color-mix(in srgb,var(--blue) ${100 * i / (l.length - 1 || 1)}%,#B9D2E4)"></div>`) + at(580 + W * i, 650, W - 8, 0, 2, '', `<div style="text-align:center;font-size:22px">${s}</div>`); }).join(''),
   list: (L, w) => w.map((n, c) => { const own = L.map((x, i) => ({...x, k: i})).filter((x) => +x.c === c), X = 44 + 282 * c, k = own[0]?.k ?? 0; return !own.length ? '' : at(X, 44, 266, 84 + 196 * own.length, k, 'cell box ' + ['best', 'fill', 'best', 'fill'][c], '') + at(X, 62, 266, 0, k, c % 2 ? '' : 'on', `<div style="text-align:center"><strong style="font-size:28px">${n}</strong></div>`)
     + own.map((x, i) => at(X + 14, 118 + 196 * i, 238, 182, x.k, 'cell paper', `<div class="tile"><div class="ic">${x.i}</div><b style="font-weight:600">${x.t}</b><em>${x.d}</em></div>`)).join(''); }).join(''),
+  modes: ([a, b, c], w) => at(44, 48, 408, 384, 0, 'cell box', '')
+    + at(68, 86, 360, 0, 0, '', `<div style="text-align:center"><strong style="font-size:36px">${a.t}</strong><em style="display:block;margin-top:10px;font-size:22px">${a.e}</em></div>`)
+    + at(68, 224, 360, 168, 0, 'cell paper', `<div class="mono" style="font-size:28px;white-space:nowrap"><q>${a.d}</q></div>`)
+    + at(484, 48, 672, 384, 1, 'cell only box', '')
+    + at(512, 86, 616, 0, 1, '', `<div style="text-align:center"><strong style="font-size:38px;color:#B4552B">${b.t}</strong><em style="display:block;margin-top:10px;font-size:22px;color:#B4552B">${b.e}</em></div>`)
+    + at(512, 224, 616, 168, 1, 'cell paper', `<div class="mono" style="font-size:20px;white-space:nowrap"><q>${b.d}</q></div>`)
+    + at(44, 464, 1112, 248, 2, 'cell box', '')
+    + at(76, 496, 320, 184, 2, '', `<div style="display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%"><strong style="font-size:30px">${c.t}</strong><div><kbd style="font-size:23px">${w[0]}</kbd></div><em style="font-size:19px;color:#B4552B;font-weight:600">${c.e}</em></div>`)
+    + parts(c.d).map((s, i, l) => { const [en, ko] = s.split(' ('); return at(424 + 704 / l.length * i, 514, 704 / l.length - 16, 148, 2, 'cell paper', `<div style="text-align:center"><div class="mono" style="font-size:24px;font-weight:700;color:var(--ink)">${en}</div>${ko ? `<em style="display:block;margin-top:8px;font-size:21px;color:var(--sub)">${ko.slice(0, -1)}</em>` : ''}</div>`); }).join(''),
+  ko: (L) => L.map((x, i) => at(44 + 378 * i, 120, 356, 520, i, 'cell box ' + (i === 1 ? 'only' : 'fill'), '')
+    + at(68 + 378 * i, 164, 308, 0, i, '', `<div style="text-align:center"><strong style="font-size:34px;${i === 1 ? 'color:#B4552B' : ''}">${x.t}</strong><em style="display:block;margin-top:12px;font-size:20px;${i === 1 ? 'color:#B4552B' : ''}">${x.e}</em></div>`)
+    + at(68 + 378 * i, 376, 308, 196, i, 'cell paper', i === 0 ? `<div class="mono" style="font-size:28px"><q>${x.d}</q></div>` : `<div style="padding:0 16px;font-size:24px;font-weight:600;color:var(--ink)">${x.d}</div>`)).join(''),
   prompts: (L) => { const h = Math.min(150, 690 / L.length); return L.map((x, i) => at(44, 36 + h * i, 1112, h - 16, i, 'pane', `<div class="ask"><strong>${x.t}</strong><q>${x.d}</q></div>`)).join(''); },
   docs: ([a, b, c], w) => at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
     + at(110, 156, 420, 350, 1, 'pane mono', '<div style="padding:22px 32px"><b style="font-size:32px">' + w[0] + '</b><br>' + w.slice(1, 3).filter(Boolean).join('<br>') + '<br><br>' + w[3] + '<br><span class="hot">' + w[4] + '</span></div>') + at(110, 536, 420, 0, 1, 'def', def(b))
@@ -939,7 +964,7 @@ function copyable(root) {   // q를 누르면 복사한다
   }
 }
 function order() {   // 한 장에 동작이 둘 이상이면 위에 순서를 보인다. 누르면 그 동작부터 다시 본다
-  const m = mates(cur), list = $('#order'); if (flat(cur) || m.length < 2) { list.replaceChildren(); list.dataset.of = ''; return; }
+  const m = mates(cur), list = $('#order'); if (flat(cur) || !m.length) { list.replaceChildren(); list.dataset.of = ''; return; }
   if (list.dataset.of !== cur.s.id) {
     list.dataset.of = cur.s.id;
     list.replaceChildren(...m.map((a, i) => { const e = document.createElement('li'); e.tabIndex = 0; e.innerHTML = `<i>${i + 1}</i><span>${a.p.innerHTML}</span>`; e.onclick = () => show(a, null); e.onkeydown = (k) => { if (k.key === 'Enter' && k.target === e) show(a, null); }; copyable(e); return e; }));
@@ -952,7 +977,7 @@ function show(next, prev) {
   if (OS.includes(part.dataset.tab)) tab = part.dataset.tab;
   const open = arts.filter((a) => !OS.includes(a.dataset.tab) || a.dataset.tab === tab), listed = open.filter((a) => !('home' in a.dataset));   // 이전/다음은 고른 운영 체제만 지난다
   path = acts.filter((a) => open.includes(a.s.parentElement)); document.body.classList.toggle('at-home', 'home' in s.dataset);
-  $('#title').innerHTML = 'cover' in s.dataset || 'home' in s.dataset ? '' : s.querySelector('h2').innerHTML; $('#all').hidden = !all || all === s; if (all) $('#all').href = '#' + all.id;
+  $('#title').innerHTML = 'cover' in s.dataset || 'home' in s.dataset ? '' : s.querySelector('h2').innerHTML;
   const box = []; $('nav h1 a').toggleAttribute('aria-current', 'home' in s.dataset);   // 왼쪽 목차: 번호 색은 하나로 쓴다
   for (const a of listed.filter((a, i) => listed.findIndex((b) => b.dataset.title === a.dataset.title) === i)) {
     const {title, group: g} = a.dataset, e = link(a.children[0], title, title === part.dataset.title), no = a.children[0].dataset.cover; e.className = no ? 'head' : 'sub';
@@ -967,11 +992,14 @@ function show(next, prev) {
   stars.dataset.of = s.id;
   const way = stops(own), here = way.findIndex((x) => x.pages.includes(s)), leg = way[here]?.pages ?? [];
   const pick = all && 'pick' in all.dataset;   // 골라 쓰는 장에는 순서를 보이지 않는다
-  $('#way').replaceChildren(...(n < 0 || pick ? [] : [-2, -1, 0, 1, 2].map((d) => {   // 로드맵에서 지금 단계와 앞뒤 두 단계
-    const x = way[here + d], e = x?.e; if (!e) return document.createElement('span');
-    const a = link(e, '', !d); a.className = (d < 0 ? 'past' : '') + (here + d ? '' : ' head') + (way[here + d + 1] ? '' : ' tail'); a.innerHTML = `<i>${d ? here + d + 1 : '<img src="그림/로고/clawd.svg" alt="">'}</i><b>${x.name}</b>`; return a;
+  const w0 = Math.max(0, Math.min(here - 2, way.length - 5)), win = way.slice(w0, w0 + 5);
+  $('#way').replaceChildren(...(n < 0 || pick ? [] : win.map((x, j) => {
+    const idx = w0 + j, a = link(x.e, '', idx === here);
+    a.className = (idx < here ? 'past' : '') + (j ? '' : ' head') + (j === win.length - 1 ? ' tail' : '');
+    a.innerHTML = `<span><i>${idx === here ? '<img src="그림/로고/clawd.svg" alt="">' : idx + 1}</i><b>${x.name}</b></span>`;
+    return a;
   })));
-  $('#steps').style.visibility = leg.length > 1 && !pick ? '' : 'hidden'; $('#count').textContent = `${leg.indexOf(s) + 1} / ${leg.length}`;
+  $('#steps').style.visibility = n >= 0 && own.length > 1 && !pick ? '' : 'hidden'; $('#count').textContent = `${n + 1} / ${own.length}`;
   const k = pages().indexOf(s); $('#prev').disabled = !k; $('#next').disabled = k === pages().length - 1; order(); $('#play').disabled = !cur.do || cur.do === 'menu';
   $('#stage').classList.toggle('empty', !cur.do); $('#blank').textContent = cur.do ? '' : cur.p.textContent;
   $('#stage').classList.toggle('cards', flat(cur)); $('#stage').classList.toggle('cover', 'cover' in s.dataset);

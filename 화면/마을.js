@@ -7,36 +7,30 @@ const Village = (() => {
   // tired(대학원생)는 말을 걸면 울고, busy(연구교수)는 늘 허둥댄다. at은 서 있는 칸.
   // 용어의 정의는 워크북의 각 장과 ‘지식 베이스/개념’(재현가능성과 반복가능성, 말뭉치 기반·주도·명세 주도, 핵심어, 연어, 모니터 말뭉치)을 따른다.
   const FOLK = [
-    {who: '교수', at: [6, 9], hair: '#C6CBCF', top: '#4A5560', glasses: '#fff', talk: ['입문을 축하합니다! Claude Code와 말뭉치언어학의 세계에 잘 오셨습니다.', '마을 사람들과 이야기하면 AI Agent의 필수 용어부터 과학철학의 개념까지 만날 수 있습니다.', '방향키로 걷고, 스페이스로 대화하세요. 천천히 둘러보셔도 좋습니다.']},
-    {who: '석사과정', at: [10, 8], hair: '#4A3426', top: '#226192', tired: true, joke: '제, 제가 또 실수했나요…? 죄송합니다…. 바로 다시 하겠습니다….', quiz: [
-      ['필요할 때 적용하는 지침을 무엇이라고 하나요?', ['Skill', 'Hook', 'MCP'], 1, 'Skill은 필요할 때 적용되고, Hook은 무조건 적용되는군요!'],
-      ['외부 도구를 연결하는 것은 무엇인가요?', ['MCP', 'effort', '세션'], 0, 'MCP로 외부 도구를 연결하는군요! 실수한 게 아니라서 다행이에요…!']]},
-    {who: '박사과정', at: [18, 12], hair: '#23282E', top: '#F3C04B', tired: true, joke: '어, 어떡하죠…? 대화가 너무 길어져서 앞부분이 기억나지 않아요….', quiz: [
-      ['긴 대화를 요약하려면 무엇을 입력하나요?', ['/compact', '/logout', '/rename'], 2, '/compact는 컨텍스트가 부족할 때 대화를 요약하는군요!'],
-      ['새 작업을 시작하려면 무엇을 입력하나요?', ['/clear', '/export', '/usage'], 1, '/clear로 새 대화를 시작하는군요! 제 마음도 가벼워졌어요…!']]},
-    {who: '박사수료', at: [8, 16], hair: '#B5563A', top: '#5FA272', tired: true, joke: '조, 졸업은 언제 하냐고요…? 그건 묻지 않기로 했잖아요…. 논문 파일을 8개월 만에 열었어요….', quiz: [
-      ['이전 대화를 이어서 하려면 무엇을 입력하나요?', ['/resume', '/model', '/login'], 2, '/resume으로 이전 대화를 재개하는군요! 이제 정말 거의 다 썼어요…!'],
-      ['지시를 취소하고 이전 시점으로 돌아가려면 무엇을 입력하나요?', ['/rewind', '/effort', '/context'], 0, '/rewind로 이전 시점을 복원하는군요! 8개월 전으로도 갈 수 있나요…?']]},
-    {who: '연구교수', at: [14, 23], hair: '#6B7078', top: '#C4572B', busy: true, talk: ['세미나 참석 부탁드려요! 오늘 2시예요! 앗, 벌써 1시 59분이에요!', '주제는 ‘명세 주도 말뭉치언어학’이에요! LLM이 판정할 기준을 글로 명시하는 방법이에요!', '명세를 고치면 몇 번째 판인지도 꼭 기록하세요! 그래야 결과를 되짚어 볼 수 있어요!', '저는 다음 회의에 가야 해요! 세미나 꼭 오세요!']},
+    {who: '교수', at: [6, 9], hair: '#4A3426', top: '#226192', glasses: '#fff', woman: true, talk: ['반갑습니다! Claude Code와 말뭉치언어학의 세계에 잘 오셨습니다.', '마을 사람들과 이야기하면 AI Agent의 필수 용어부터 과학철학의 개념까지 만날 수 있습니다.', '방향키로 걷고, Ctrl로 대화하세요. 천천히 둘러보셔도 좋습니다.']},
+    {who: '학부연구생', at: [16, 8], hair: '#4A3426', top: '#79B4DC', joke: '도서관 자리를 맡으러 왔다가 연구실에 들어왔어요!', quiz: [
+      ['새로운 텍스트를 계속 더해 가는 말뭉치는 무엇인가요?', ['모니터 말뭉치', '표본 말뭉치', '병렬 말뭉치'], 2, '모니터 말뭉치는 끝없이 자라는군요! 언어의 변화도 볼 수 있겠어요!'],
+      ['말뭉치의 증거에서 기술의 범주를 도출하는 방법은 무엇인가요?', ['말뭉치 주도', '말뭉치 기반', '명세 주도'], 1, '기존 이론을 검증하면 말뭉치 기반, 증거에서 범주를 도출하면 말뭉치 주도군요!']]},
+    {who: '친구', at: [7, 17], hair: '#B5563A', top: '#E0703F', joke: '내 파일 이름 볼래? ‘진짜최종_7.hwp’야. 어제는 6이었어.', quiz: [
+      ['Git은 무엇을 저장하는 도구야?', ['파일의 변경 이력', '남은 사용량', '로그인 정보'], 1, '파일의 변경 이력이구나! 잘 가, 진짜최종_7.'],
+      ['그 시점의 상태를 저장한 기록은 뭐라고 해?', ['커밋', '노드', '세션'], 2, '커밋이구나! 이제 파일 이름에 숫자를 안 붙여도 되겠어.']]},
     {who: '심사위원 2', at: [7, 26], hair: '#8A5A2B', top: '#C4572B', glasses: INK, joke: '휴가 중이지만 심사는 합니다. 말뭉치언어학 용어를 확인하겠습니다.', quiz: [
       ['다른 말뭉치와 비교했을 때 빈도가 현저히 높거나 낮은 단어는 무엇입니까?', ['핵심어', '신어', '연어'], 1, '핵심어가 맞습니다. 비교한 말뭉치가 무엇인지도 함께 적어 주세요.'],
       ['우연보다 높은 빈도로 함께 나타나는 낱말의 쌍은 무엇입니까?', ['연어', '어절', '표제어'], 0, '연어가 맞습니다. 바닷가라서 드리는 말씀이 아닙니다. 수정 없이 게재합니다!']]},
-    {who: '학부연구생', at: [33, 8], hair: '#4A3426', top: '#79B4DC', joke: '도서관 자리를 맡으러 왔다가 연구실에 들어왔어요!', quiz: [
-      ['새로운 텍스트를 계속 더해 가는 말뭉치는 무엇인가요?', ['모니터 말뭉치', '표본 말뭉치', '병렬 말뭉치'], 2, '모니터 말뭉치는 끝없이 자라는군요! 언어의 변화도 볼 수 있겠어요!'],
-      ['말뭉치의 증거에서 기술의 범주를 도출하는 방법은 무엇인가요?', ['말뭉치 주도', '말뭉치 기반', '명세 주도'], 1, '기존 이론을 검증하면 말뭉치 기반, 증거에서 범주를 도출하면 말뭉치 주도군요!']]},
-    {who: '조교', at: [39, 6], hair: '#4A3426', top: '#3F7F5A', hat: '#C98F58', joke: '원본 파일이 또 바뀌었어요. 아무도 안 그랬대요.', quiz: [
-      ['원본 폴더를 read-only로 하면 어떻게 되나요?', ['읽기만 가능', '자동 저장', '자동 삭제'], 1, '읽기 전용이 되는군요! 냉장고에 있는 제 푸딩에도 붙여야겠어요.'],
-      ['작업 목표와 규칙은 어느 파일에 적나요?', ['CLAUDE.md', '설문.csv', '.gitignore'], 0, 'Claude가 세션을 시작할 때마다 CLAUDE.md를 읽는군요!']]},
-    {who: '친구', at: [33, 16], hair: '#B5563A', top: '#E0703F', joke: '내 파일 이름 볼래? ‘진짜최종_7.hwp’야. 어제는 6이었어.', quiz: [
-      ['Git은 무엇을 저장하는 도구야?', ['파일의 변경 이력', '남은 사용량', '로그인 정보'], 1, '파일의 변경 이력이구나! 잘 가, 진짜최종_7.'],
-      ['그 시점의 상태를 저장한 기록은 뭐라고 해?', ['커밋', '노드', '세션'], 2, '커밋이구나! 이제 파일 이름에 숫자를 안 붙여도 되겠어.']]},
-    {who: '박사후연구원', at: [39, 17], hair: '#23282E', top: '#5B6B79', joke: '플러그인을 하나만 더 설치하려고 했는데, 벌써 열한 개예요.', quiz: [
+    {who: '연구교수', at: [18, 22], hair: '#6B7078', top: '#C4572B', busy: true, talk: ['세미나 참석 부탁드려요! 오늘 2시예요! 앗, 벌써 1시 59분이에요!', '주제는 ‘명세 주도 말뭉치언어학’이에요! LLM이 판정할 기준을 글로 명시하는 방법이에요!', '명세를 고치면 몇 번째 판인지도 꼭 기록하세요! 그래야 결과를 되짚어 볼 수 있어요!', '저는 다음 회의에 가야 해요! 세미나 꼭 오세요!']},
+    {who: '석사과정', at: [29, 8], hair: '#4A3426', top: '#226192', tired: true, joke: '제, 제가 또 실수했나요…? 죄송합니다…. 바로 다시 하겠습니다….', quiz: [
+      ['필요할 때 적용하는 지침을 무엇이라고 하나요?', ['Skill', 'Hook', 'MCP'], 1, 'Skill은 필요할 때 적용되고, Hook은 무조건 적용되는군요!'],
+      ['외부 도구를 연결하는 것은 무엇인가요?', ['MCP', 'effort', '세션'], 0, 'MCP로 외부 도구를 연결하는군요! 실수한 게 아니라서 다행이에요…!']]},
+    {who: '박사수료', at: [40, 8], hair: '#B5563A', top: '#5FA272', tired: true, joke: '조, 졸업은 언제 하냐고요…? 그건 묻지 않기로 했잖아요…. 논문 파일을 8개월 만에 열었어요….', quiz: [
+      ['이전 대화를 이어서 하려면 무엇을 입력하나요?', ['/resume', '/model', '/login'], 2, '/resume으로 이전 대화를 재개하는군요! 이제 정말 거의 다 썼어요…!'],
+      ['지시를 취소하고 이전 시점으로 돌아가려면 무엇을 입력하나요?', ['/rewind', '/effort', '/context'], 0, '/rewind로 이전 시점을 복원하는군요! 8개월 전으로도 갈 수 있나요…?']]},
+    {who: '박사후연구원', at: [33, 16], hair: '#23282E', top: '#5B6B79', joke: '플러그인을 하나만 더 설치하려고 했는데, 벌써 열한 개예요.', quiz: [
       ['이전 작업을 검색하는 플러그인은 무엇인가요?', ['claude-mem', 'Caveman', 'Canva'], 0, 'claude-mem은 이전 작업을 찾고, Caveman은 답변을 간결하게 하는군요!'],
       ['한글 문서를 다루는 플러그인은 무엇인가요?', ['HWPX', 'Figma', 'Graphify'], 2, 'HWPX로 한글 문서를 작성하는군요! 이것까지만 설치할게요. 정말로요.']]},
     {who: '방문학자', at: [29, 24], hair: '#E0A94B', top: '#2F7FB5', joke: '같은 분석을 세 번 했는데 세 번 다 결과가 같았어요. 오늘은 잠이 잘 오겠네요.', quiz: [
       ['같은 자료, 도구, 방법으로 같은 결과를 얻는 것은 무엇인가요?', ['반복 가능성', '재현 가능성', '반증 가능성'], 1, '제가 확인한 것은 반복 가능성이군요!'],
       ['다른 자료나 도구로도 결과가 도출되는 것은 무엇인가요?', ['재현 가능성', '반복 가능성', '반증 가능성'], 2, '그것이 재현 가능성이군요! 내일은 다른 말뭉치로 해 보겠습니다.']]},
-    {who: '명예교수', at: [33, 30], hair: '#E9EDF0', top: '#226192', hat: '#F3C04B', talk: ['‘모든 백조는 희다.’ 흰 백조를 아무리 많이 보아도 증명할 수 없지만, 검은 백조 한 마리면 반증된다네.', '틀렸음이 드러날 길을 열어 두는 것, 그것이 포퍼가 말한 반증 가능성이지.', '‘단어는 함께 쓰이는 말을 보면 안다.’ 언어학자 퍼스가 1957년에 남긴 말도 기억해 두게.', '먼 길 오느라 고생했네. 좋은 연구는 잘 쉬는 데서 시작된다네.']}];
+    {who: '명예교수', at: [34, 30], hair: '#E9EDF0', top: '#226192', hat: '#F3C04B', talk: ['“모든 백조는 희다.” 흰 백조를 아무리 많이 보아도 증명할 수 없지만, 검은 백조 한 마리면 반증된다네.', '틀렸음이 드러날 길을 열어 두는 것, 그것이 포퍼가 말한 반증 가능성이지.', '“단어는 함께 쓰이는 말을 보면 안다.” 언어학자 퍼스가 1957년에 남긴 말도 기억해 두게.', '먼 길 오느라 고생했네. 좋은 연구는 잘 쉬는 데서 시작된다네.']}];
   const NO = '수정 후 재심입니다. 다시 생각해 주세요.', ALL = '졸업을 축하합니다!';
   const DIR = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}, BACK = {up: 'down', down: 'up', left: 'right', right: 'left'};
   const KEY = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right'};
@@ -100,16 +94,18 @@ const Village = (() => {
     if (face === 'up') { P('#C4663F', 2, 4, 7, 1); return; }
     const s = {left: -1, right: 1}[face] ?? 0; for (const i of [2, 8]) { const j = Math.min(9, Math.max(1, i + s)); if (blink) { g.fillStyle = INK; g.fillRect(x - 11 + j * 2, y - 11 - lift, 2, 1); } else P(INK, j, 2, 1, 1); }
   }
-  function person(g, f, x, y, face, blink, lift, done, sob) {   // 16×22픽셀 사람
+  function person(g, f, x, y, face, blink, lift, done, sob, active) {   // 16×22픽셀 사람
     const P = (c, i, j, w, h) => { g.fillStyle = c; g.fillRect(x - 8 + i, y - 22 - lift + j, w, h); }, skin = '#F6D3B0', side = face === 'left' ? -1 : face === 'right' ? 1 : 0, back = face === 'up';
     g.fillStyle = 'rgb(35 40 46 / .25)'; g.fillRect(x - 6, y - 1, 12, 2);
+    if (f.woman) { P(INK, 0, 5, 16, 11); P(f.hair, 1, 5, 14, 10); }
     P(INK, 2, 0, 12, 13); P(INK, 1, 2, 14, 9); P(f.hair, 3, 1, 10, 11); P(f.hair, 2, 3, 12, 7);
-    if (!back) { P(skin, 4 + side, 5, 8, 7); P(f.hair, 4 + side, 4, 8, 2); for (const i of [5, 9]) P(INK, i + side, blink ? 9 : 7, 2, blink ? 1 : 3); if (f.tired) for (const i of [5, 9]) P('#B98FA0', i + side, 10, 2, 1); if (f.glasses) { P(INK, 4 + side, 6, 9, 1); for (const i of [4, 9]) { P(INK, i + side, 6, 4, 4); P(f.glasses, i + 1 + side, 7, 2, 2); } if (f.glasses !== INK) for (const i of [5, 9]) P(INK, i + side + (i > 5 ? 1 : 0), 8, 1, 1); } }
+    if (!back) { P(skin, 4 + side, 5, 8, 7); P(f.hair, 4 + side, 4, 8, 2); if (f.woman) { P(f.hair, 3, 5, 1, 7); P(f.hair, 12, 5, 1, 7); } for (const i of [5, 9]) P(INK, i + side, blink ? 9 : 7, 2, blink ? 1 : 3); if (f.tired) for (const i of [5, 9]) P('#B98FA0', i + side, 10, 2, 1); if (f.glasses) { P(INK, 4 + side, 6, 9, 1); for (const i of [4, 9]) { P(INK, i + side, 6, 4, 4); P(f.glasses, i + 1 + side, 7, 2, 2); } if (f.glasses !== INK) for (const i of [5, 9]) P(INK, i + side + (i > 5 ? 1 : 0), 8, 1, 1); } }
     if (f.hat) { P(INK, 0, 3, 16, 3); P(f.hat, 1, 4, 14, 1); P(f.hat, 3, 0, 10, 4); }
-    P(INK, 2, 12, 12, 8); P(f.top, 3, 12, 10, 7); P(skin, 2, 16, 1, 2); P(skin, 13, 16, 1, 2); P(INK, 4, 19, 8, 3); P('#4A5560', 5, 19, 2, 2); P('#4A5560', 9, 19, 2, 2);
+    P(INK, 2, 12, 12, 8); P(f.top, 3, 12, 10, 7); if (f.woman && !back) P('#fff', 6 + side, 12, 4, 2); P(skin, 2, 16, 1, 2); P(skin, 13, 16, 1, 2); P(INK, 4, 19, 8, 3); P('#4A5560', 5, 19, 2, 2); P('#4A5560', 9, 19, 2, 2);
     if (sob !== null && !back) { for (const i of [4, 10]) { P('#4FA3DC', i + side, 9, 2, 4); P('#4FA3DC', i + side, 13 + sob % 7, 2, 2); } P(INK, 7 + side, 11, 2, 1); P('#4FA3DC', -1 - sob % 4, 8 + sob % 6, 2, 2); P('#4FA3DC', 15 + sob % 4, 8 + sob % 6, 2, 2); }
     if (f.busy) { const k = performance.now() / 120 | 0; P('#4FA3DC', -2 - k % 3, 2 + k % 4, 2, 3); P('#4FA3DC', 16 + k % 3, 1 + (k + 2) % 4, 2, 3); P('#fff', 13, 13, 6, 7); P('#8A949D', 14, 14, 4, 1); P('#8A949D', 14, 16, 4, 1); }
     if (f.who === '명예교수') { P('#6E4A2C', 14, 8, 1, 10); P('#6E4A2C', 15, 5, 1, 4); P('#6E4A2C', 16, 3, 5, 1); P('#fff', 21, 3, 1, 22); P('#E0703F', 20, 25, 3, 3); }
+    if (active) return;
     const c = done ? '#1E7F4F' : INK; P(c, 3, -15, 10, 11); P(c, 2, -14, 12, 9); P(c, 7, -4, 2, 2); P(done ? '#1E7F4F' : '#fff', 3, -14, 10, 9); P(done ? '#1E7F4F' : '#fff', 7, -5, 2, 2);
     if (done) for (const [i, j] of [[4, -10], [5, -9], [6, -8], [7, -9], [8, -10], [9, -11], [10, -12]]) P('#fff', i, j, 2, 2);
     else for (const [i, j, w, h] of f.talk ? [[7, -13, 2, 5], [7, -7, 2, 1]] : [[5, -13, 5, 1], [9, -12, 2, 2], [7, -10, 3, 1], [7, -9, 2, 1], [7, -7, 2, 1]]) P('#C4572B', i, j, w, h);
@@ -119,9 +115,10 @@ const Village = (() => {
     const box = document.createElement('div'); box.className = 'village'; const world = build(), count = () => `${solved.size} / ${FOLK.length}`;
     box.innerHTML = `<div class="lcd"><canvas width="${VW}" height="${VH}" role="img" aria-label="${title}"></canvas><div class="score" aria-label="만난 사람"><svg viewBox="0 0 14 14"><path d="M5 1h4v3h4v4h-2v5H8v-2H6v2H3V8H1V4h4z"/></svg><b>${count()}</b></div><h3>${title}</h3><div class="talk" role="dialog" aria-live="polite" hidden></div></div>`
       + `<div class="pad" role="group" aria-label="방향키">${[['up', '위', '1/2'], ['left', '왼쪽', '2/1'], ['down', '아래', '3/2'], ['right', '오른쪽', '2/3']].map(([d, n, p]) => `<button data-dir="${d}" aria-label="${n}" style="grid-area:${p}"><svg viewBox="0 0 10 10" style="rotate:${{up: 0, right: 90, down: 180, left: 270}[d]}deg"><path d="M4 2h2v1h1v1h1v1h1v2H1V5h1V4h1V3h1z"/></svg></button>`).join('')}<i></i></div>`
-      + `<button class="key" aria-label="스페이스 대화">SPACE</button><button class="auto" aria-pressed="false"><i></i>AUTO</button><div class="brand">${title}</div><div class="holes"></div>`;
+      + `<button class="key" aria-label="컨트롤 대화·점프">CTRL</button><button class="alt" aria-label="알트 빠르게 달리기">ALT</button><button class="auto" aria-pressed="false"><i></i>AUTO</button><div class="brand">${title}</div><div class="holes"></div>`;
     const g = box.querySelector('canvas').getContext('2d'), talk = box.querySelector('.talk'), head = box.querySelector('h3'); head.hidden = met;   // 제목은 처음 움직일 때까지만
-    const me = {...home, from: null, t: 0, route: [], aim: null, leg: 1, jump: 0}, held = [], folk = FOLK.map((f, i) => ({...f, i, face: 'down', jump: 0})); let last = performance.now(), line = null, cam = {x: 0, y: 0}, party = 0, auto = false;
+    const me = {...home, from: null, t: 0, route: [], aim: null, leg: 1, jump: 0}, held = [], folk = FOLK.map((f, i) => ({...f, i, face: 'down', jump: 0})); let last = performance.now(), line = null, cam = {x: 0, y: 0}, party = 0, auto = false, keyDash = false, btnDash = false;
+    const isDash = () => keyDash || btnDash;
     const who = (x, y) => folk.find((f) => f.at[0] === x && f.at[1] === y), solid = (x, y) => !WALK.includes(world.ground[y]?.[x]) || !!who(x, y);
     function say(f, text, then, opts, put) {
       held.length = 0; light(); me.route = []; me.aim = null; met = true; if (!party) head.classList.add('gone'); line = {f, text, then, opts, put, pick: 0, at: performance.now()}; talk.hidden = false;
@@ -159,7 +156,7 @@ const Village = (() => {
       if (!box.isConnected) { if (game?.box === box) game = null; return; }
       const dt = Math.min(60, now - last); last = now;
       if (line) type(now); if (auto) drive(now);
-      if (me.from) { me.t += dt / STEP; if (me.t >= 1) { me.from = null; home = {x: me.x, y: me.y, face: me.face}; } }
+      if (me.from) { me.t += dt / (isDash() ? STEP / 2.8 : STEP); if (me.t >= 1) { me.from = null; home = {x: me.x, y: me.y, face: me.face}; } }
       if (!me.from && !line) { const d = held.at(-1) ?? me.route.shift(); if (d) step(d); }
       const t = me.from ? me.t : 1, [fx, fy] = me.from ?? [me.x, me.y], px = Math.round((fx + (me.x - fx) * t) * TILE) + 8, py = Math.round((fy + (me.y - fy) * t) * TILE) + 14;
       cam = {x: Math.max(0, Math.min(COLS * TILE - VW, px - VW / 2)), y: Math.max(0, Math.min(ROWS * TILE - VH, py - VH / 2 + (line ? 30 : -8)))}; talk.classList.toggle('high', py - cam.y > 108);
@@ -167,35 +164,36 @@ const Village = (() => {
       const beat = still ? 0 : now, hopping = (o) => { o.jump = Math.max(0, o.jump - dt / 380); return Math.round(Math.sin(o.jump * Math.PI) * 12); };
       for (let y = Math.max(0, cam.y / 16 | 0); y < Math.min(ROWS, (cam.y + VH) / 16 + 1); y++) for (let x = cam.x / 16 | 0; x < Math.min(COLS, (cam.x + VW) / 16 + 1); x++) if (world.ground[y][x] === 'water' && rand(x, y) > .55) { const s = (beat / 450 + x * 3 + y * 5 | 0) % 8; g.fillStyle = '#B9DDF2'; g.fillRect(x * 16 + s - cam.x + 2, y * 16 + 6 + (x + y) % 3 * 2 - cam.y, 5, 1); }
       { const X = 35 * 16 - cam.x, Y = 16 * 16 - cam.y, s = beat / 160 % 3 | 0, F = (c, a, b, w, h) => { g.fillStyle = c; g.fillRect(X + a, Y + b, w, h); }; F('#6E4A2C', 1, 12, 14, 3); F('#4A3426', 3, 10, 10, 3); F('#E0703F', 4, 2 + s, 8, 10 - s); F('#F3C04B', 6, 5 + s, 4, 7 - s); F('#E0703F', 6 + s, -s, 2, 4); }
-      const all = [...folk.map((f) => ({y: f.at[1] * 16 + 14, draw: () => { if (party && !f.jump) f.jump = 1; const bob = Math.floor(beat / 520 + f.i * .37) % 2, cry = f.tired && line?.f === f && !solved.has(f.i); person(g, f, f.at[0] * 16 + 8 - cam.x, f.at[1] * 16 + 14 - cam.y, line?.f === f ? f.face : f.busy && !still ? ['left', 'down', 'right', 'down'][(beat / 350 | 0) % 4] : 'down', (beat + f.i * 700) % 3700 < 130, hopping(f) || (cry || f.busy ? (beat / 110 | 0) % 2 : bob), solved.has(f.i), cry ? beat / 90 | 0 : null); }})),
-        {y: py, draw: () => { const lift = hopping(me); clawd(g, px - cam.x, py - cam.y, me.face, me.from && me.t < .6 ? me.leg : 0, beat % 3400 < 130, lift || (!me.from && beat % 1000 < 500 && !still ? 1 : 0)); if (world.ground[me.y][me.x] === 'tall' && !lift) { g.fillStyle = '#4C8C55'; for (let i = -9; i < 9; i += 3) g.fillRect(px + i - cam.x, py - 5 - cam.y + (i & 1), 1, 6); g.fillStyle = '#6FAE6A'; g.fillRect(px - 10 - cam.x, py - 2 - cam.y, 20, 3); } }}];
+      const all = [...folk.map((f) => ({y: f.at[1] * 16 + 14, draw: () => { if (party && !f.jump) f.jump = 1; const bob = Math.floor(beat / 520 + f.i * .37) % 2, cry = f.tired && line?.f === f && !solved.has(f.i); person(g, f, f.at[0] * 16 + 8 - cam.x, f.at[1] * 16 + 14 - cam.y, line?.f === f ? f.face : f.busy && !still ? ['left', 'down', 'right', 'down'][(beat / 350 | 0) % 4] : 'down', (beat + f.i * 700) % 3700 < 130, hopping(f) || (cry || f.busy ? (beat / 110 | 0) % 2 : bob), solved.has(f.i), cry ? beat / 90 | 0 : null, line?.f === f); }})),
+        {y: py, draw: () => { const run = isDash() && !!me.from, [dx, dy] = DIR[me.face], lift = hopping(me) || (run ? Math.round(Math.sin(me.t * Math.PI) * 4) : 0), leg = run ? (me.t * 4 | 0) % 2 + 1 : me.from && me.t < .6 ? me.leg : 0; if (run) { g.save(); g.globalAlpha = .35; clawd(g, px - cam.x - dx * 6, py - cam.y - dy * 5, me.face, 3 - leg, false, lift); g.restore(); const bx = px - cam.x - dx * 14, by = py - cam.y - dy * 12 - 5; g.fillStyle = '#fff'; for (const [ox, oy, w, h] of dx ? [[-2, -6, 8, 2], [-5, -1, 10, 2], [0, 4, 7, 2]] : [[-7, -2, 2, 8], [0, -5, 2, 9], [6, 0, 2, 7]]) g.fillRect(bx + ox, by + oy, w, h); g.fillStyle = 'rgb(255 255 255 / .9)'; const p = (me.t * 6 | 0) % 2; g.fillRect(px - cam.x - dx * (11 + p * 3) - 2, py - cam.y - dy * (9 + p * 2) - 4, 5, 4); g.fillRect(px - cam.x - dx * (17 - p * 2) - 1, py - cam.y - dy * (14 - p * 2) - 2, 4, 3); } clawd(g, px - cam.x + (run ? dx * 2 : 0), py - cam.y, me.face, leg, beat % 3400 < 130, lift || (!me.from && beat % 1000 < 500 && !still ? 1 : 0)); if (world.ground[me.y][me.x] === 'tall' && !lift) { g.fillStyle = '#4C8C55'; for (let i = -9; i < 9; i += 3) g.fillRect(px + i - cam.x, py - 5 - cam.y + (i & 1), 1, 6); g.fillStyle = '#6FAE6A'; g.fillRect(px - 10 - cam.x, py - 2 - cam.y, 20, 3); } }}];
       for (const o of all.sort((a, b) => a.y - b.y)) o.draw();
       if (party && now - party < 6000 && !still) for (let i = 0; i < 70; i++) { g.fillStyle = ['#E0703F', '#226192', '#F3C04B', '#fff'][i % 4]; g.fillRect(rand(i, 1) * VW + Math.sin(now / 300 + i) * 6 | 0, ((now - party) / (9 + rand(i, 2) * 9) + rand(i, 3) * VH) % (VH + 20) - 10 | 0, 3, 3); }
       if (party && now - party > 4000) head.classList.add('gone');
       requestAnimationFrame(frame);
     }
-    box.querySelector('canvas').onclick = (e) => {
-      if (!greeted) return; setAuto(false);
-      if (line) { if (!line.done || !line.opts) next(); return; } const r = e.target.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width * VW + cam.x) / TILE), y = Math.floor(((e.clientY - r.top) / r.height * VH + cam.y) / TILE);
-      if (x === me.x && (y === me.y || y === me.y - 1) && !me.from) { me.jump = 1; return; }
-      const f = who(x, y) ?? who(x, y + 1) ?? who(x, y + 2); me.route = route(...(f ? f.at : [x, y]));
-    };
     talk.onclick = () => { setAuto(false); if (!line?.done || !line.opts) next(); };
-    const light = () => box.querySelectorAll('[data-dir]').forEach((b) => b.classList.toggle('down', held.includes(b.dataset.dir)));
+    const light = () => { box.querySelectorAll('[data-dir]').forEach((b) => b.classList.toggle('down', held.includes(b.dataset.dir))); box.querySelector('.alt').classList.toggle('down', isDash()); };
+    const sprint = (on) => { keyDash = on; light(); };
     const press = (d) => { if (!greeted) return; setAuto(false); if (line) { if (line.done && line.opts) choose(line.pick + (d === 'up' || d === 'left' ? -1 : 1)); return; } me.route = []; if (!held.includes(d)) held.push(d); light(); if (!me.from) step(d); }, lift = (d) => { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); light(); };
     for (const b of box.querySelectorAll('[data-dir]')) { b.onpointerdown = (e) => { e.preventDefault(); press(b.dataset.dir); b.setPointerCapture(e.pointerId); }; b.onpointerup = b.onpointercancel = () => lift(b.dataset.dir); }
     const act = () => { setAuto(false); if (next()) return; const [dx, dy] = DIR[me.face], f = !me.from && who(me.x + dx, me.y + dy); if (f) meet(f); else me.jump ||= 1; };
     box.querySelector('.key').onclick = act;
+    box.querySelector('.alt').onclick = () => { btnDash = !btnDash; light(); };
     box.querySelector('.auto').onclick = () => { if (!auto && solved.size === FOLK.length) { solved.clear(); party = 0; head.classList.add('gone'); box.querySelector('.score b').textContent = count(); } setAuto(!auto); };
-    game = {box, press, lift, act, talking: () => !!line, stop: () => { held.length = 0; light(); }, look: () => ({cam, x: me.x, y: me.y, route, solved: solved.size, auto})}; requestAnimationFrame(frame);
+    game = {box, press, lift, act, sprint, talking: () => !!line, stop: () => { held.length = 0; keyDash = false; light(); }, look: () => ({cam, x: me.x, y: me.y, route, solved: solved.size, auto})}; requestAnimationFrame(frame);
     if (!greeted) setTimeout(() => { if (box.isConnected && !greeted) meet(folk[0]); }, 1300);   // 교수가 먼저 축하한다
     return box;
   }
+  const isAlt = (e) => e.key === 'Alt' || e.code === 'AltLeft' || e.code === 'AltRight';
   addEventListener('keydown', (e) => {
-    if (!game?.box.isConnected || e.altKey || e.metaKey || e.ctrlKey || e.target.isContentEditable || e.target.closest?.('#grip,input,textarea')) return;
-    const d = KEY[e.code]; if (d) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) game.press(d); return; }
+    if (!game?.box.isConnected || e.metaKey || e.target.isContentEditable || e.target.closest?.('#grip,input,textarea')) return;
+    if (e.key === 'Control' || e.code === 'ControlLeft' || e.code === 'ControlRight') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) game.act(); return; }
+    if (isAlt(e)) { e.preventDefault(); e.stopImmediatePropagation(); game.sprint(true); return; }
+    if (e.ctrlKey) return;
+    const d = KEY[e.code]; if (d) { e.preventDefault(); e.stopImmediatePropagation(); game.sprint(e.altKey); if (!e.repeat) game.press(d); return; }
+    if (e.altKey) return;
     if ([' ', 'Enter'].includes(e.key) && (game.talking() || e.key === ' ' && !e.target.closest('a,button'))) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) game.act(); }
   }, true);
-  addEventListener('keyup', (e) => { if (KEY[e.code]) game?.lift(KEY[e.code]); }, true); addEventListener('blur', () => game?.stop());
+  addEventListener('keyup', (e) => { if (isAlt(e)) game?.sprint(false); if (KEY[e.code]) game?.lift(KEY[e.code]); }, true); addEventListener('blur', () => game?.stop());
   return {open, folk: FOLK, look: () => game?.look()};
 })();

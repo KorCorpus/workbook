@@ -26,7 +26,26 @@
     const attr = (e, k) => field(esc(e.dataset[k]), (_, v) => { e.dataset[k] = v; hit(); }, () => { if (k === 'ex') delete e.dataset.ex; else e.dataset[k] = ''; hit(); }, acts.find((a) => a.p === e));
     head('왼쪽 탭'); const old = art.dataset.title; field(esc(old), (_, v) => { if (!v) return; const now = art.dataset.title; for (const a of arts) { if (a.dataset.group === now) a.dataset.group = v; if (a.dataset.title === now) a.dataset.title = v; } const first = [...titles].find(([, n]) => n === now)?.[0] ?? now; titles.set(first, v); });
     head('제목'); field(esc(h.firstChild.textContent), (_, v) => { h.firstChild.textContent = v; hit(); }); const sub = h.querySelector('span'); if (sub) field(sub.innerHTML, (v) => { sub.innerHTML = v; hit(); }, () => { sub.remove(); hit(); });
-    if (s.dataset.stop) { head('단계 이름'); field(esc(s.dataset.stop.split('|')[0]), (_, v) => { if (v) { s.dataset.stop = v; hit(); } }); }
+    const own = steps(art), stop = stops(own).find((x) => x.pages.includes(s));
+    if (stop?.e.dataset.stop) { head('단계 이름'); field(esc(stop.e.dataset.stop.split('|')[0]), (_, v) => { if (v) { stop.e.dataset.stop = v; dirty.add(stop.e); } }); }
+    if ('list' in s.dataset && own.length) {
+      const items = 'pick' in s.dataset ? own.map((e) => ({e, stop: false})) : stops(own).map((x) => ({e: x.e, stop: !!x.e.dataset.stop}));
+      head('pick' in s.dataset ? '항목 이름' : '로드맵 단계');
+      for (const it of items) {
+        const eh = it.e.querySelector('h2'), val = it.stop ? it.e.dataset.stop.split('|')[0] : eh.firstChild.textContent;
+        field(esc(val), (_, v) => { if (!v) return; if (it.stop) it.e.dataset.stop = v; else eh.firstChild.textContent = v; dirty.add(it.e); });
+      }
+    }
+    if ('cover' in s.dataset && !$$('li', s).length) {
+      const parts = arts.filter((a) => a.dataset.group === art.dataset.group && !('head' in a.dataset) && (!a.dataset.tab || a.dataset.tab === 'Mac'));
+      if (parts.length) {
+        head('하위 탭');
+        for (const a of parts) field(esc(a.dataset.title), (_, v) => { if (!v) return; const now = a.dataset.title; for (const x of arts) if (x.dataset.title === now) x.dataset.title = v; const first = [...titles].find(([, n]) => n === now)?.[0] ?? now; titles.set(first, v); });
+      } else if (own.length) {
+        head('목록');
+        for (const e of own) { const eh = e.querySelector('h2'); field(esc(eh.firstChild.textContent), (_, v) => { if (!v) return; eh.firstChild.textContent = v; dirty.add(e); }); }
+      }
+    }
     const mine = acts.filter((a) => a.s === s && a.do !== 'menu'), free = !('cards' in s.dataset) || ['list', 'range', 'prompts'].includes(s.dataset.scene);
     mine.forEach((a, i) => {
       const drop = free && mine.length > 1 && (() => { a.more.filter((e) => !('words' in e.dataset)).forEach((e) => e.remove()); a.p.remove(); hit(); commit(true); });
@@ -58,12 +77,12 @@
     for (const e of $$(`#src li[data-to="${s.id}"]`)) { if (next) e.dataset.to = next.id; else e.remove(); dirty.add(e.closest('section') ?? next); }
     commit(true, s).then(() => history.replaceState(null, '', '#' + to.id));
   };
-  const flip = (v) => { on = v; panel.hidden = !v; document.body.classList.toggle('editing', v); toggle.textContent = v ? '수정 닫기' : '수정'; if (v) fields(); dispatchEvent(new Event('resize')); };
+  const flip = async (v) => { on = v; panel.hidden = !v; document.body.classList.toggle('editing', v); toggle.textContent = v ? '수정 닫기' : '수정'; if (v) { if (!dirty.size && !titles.size) raw = await (await fetch('index.html', {cache: 'no-store'})).text(); fields(); } dispatchEvent(new Event('resize')); };
   toggle.onclick = () => flip(!on);
   const draw0 = show; show = (...a) => { draw0(...a); if (on && cur.s !== sec) fields(); stick(); };
   addEventListener('keydown', (e) => { if (on && (e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (!save.disabled) commit(); } });
   document.addEventListener('click', (e) => {   // 화면의 글을 누르면 그 칸으로 간다
-    if (!on || !e.target.closest('#stage, #title, #order') || e.target.closest('a[href]')) return; e.preventDefault(); e.stopPropagation();
+    if (!on || !e.target.closest('#stage, #title, #order, #way')) return; e.preventDefault(); e.stopPropagation();
     const flat = (x) => x.replace(/복사|\s+|[❯⏺]/g, ''), all = $$('[contenteditable]', list); let n = e.target, hit;
     for (let k = 0; k < 4 && n && n.id !== 'stage' && !hit; k++, n = n.parentElement) { const v = flat(n.textContent); if (v) hit = all.find((x) => flat(x.textContent) === v) ?? all.find((x) => v.length > 1 && flat(x.textContent).includes(v)); }
     if (hit) { hit.focus(); hit.scrollIntoView({block: 'center'}); getSelection().selectAllChildren(hit); getSelection().collapseToEnd(); }
