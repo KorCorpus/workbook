@@ -697,7 +697,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <ul data-words hidden><li># 신어</li><li>- 새로 생긴 말</li><li>- 신조어, 새말</li><li>관련 개념:</li><li>[[임시어]]</li><li># 임시어</li><li>- 일시적으로 사용하는 말</li></ul>
 </section>
 
-<section id="kb-02" data-stop="지식 그래프" data-pic="icon:graph" data-cards data-scene="graph">
+<section id="kb-02" data-pic="icon:graph" data-cards data-scene="graph">
   <h2>지식 그래프의 개념</h2>
   <p data-do="card" data-term="노드" data-ex="문서 1개 = 노드 1개">그래프에서 원으로 표시되는 항목</p>
   <p data-do="card" data-term="엣지" data-ex="링크 1개 = 엣지 1개">노드와 노드를 연결하는 선</p>
@@ -807,7 +807,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="more-01" data-cards data-scene="orch">
   <h2>에이전트 워크스페이스</h2>
-  <p data-do="card" data-term="멀티 에이전트 워크스페이스">여러 기기의 여러 에이전트를 한 화면에서 관리하는 도구</p>
+  <p data-do="card" data-term="에이전트 워크스페이스">여러 기기의 여러 에이전트를 한 화면에서 관리하는 도구</p>
   <p data-do="card" data-term="Herdr" data-pic="logo:herdr.png"></p>
   <p data-do="card" data-term="Orca" data-pic="logo:orca.png"></p>
   <p data-do="card" data-term="T3 Code" data-pic="logo:t3.png"></p>
@@ -816,8 +816,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 <section id="more-02" data-cards data-scene="herdr">
   <h2>Herdr로 여러 기기 연결하기</h2>
   <p data-do="card" data-term="iPhone" data-pic="icon:phone" data-ex="원격 조종">/remote-control</p>
-  <p data-do="card" data-term="MacBook" data-pic="icon:laptop">메인 워크스페이스</p>
-  <p data-do="card" data-term="Mac Studio" data-pic="icon:studio">장시간 분석 실행</p>
+  <p data-do="card" data-term="MacBook" data-pic="icon:laptop"></p>
+  <p data-do="card" data-term="Mac Studio" data-pic="icon:studio"></p>
   <p data-do="card" data-term="기기 추가" data-ex="SSH로 다른 컴퓨터 연결">hc machine add</p>
   <p data-do="card" data-term="원격 실행" data-ex="연결된 기기에서 에이전트 실행">hc run --on studio claude</p>
   <p data-do="card" data-term="에이전트 협업" data-ex="한 에이전트가 다른 에이전트에게 작업 지시">hc send &lt;세션&gt; "작업 지시"</p>
@@ -825,10 +825,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="more-03" data-cards data-scene="herdr_ex">
   <h2>Herdr 실행 예시</h2>
-  <p data-do="card" data-term="herdr" data-pic="logo:herdr.png" data-ex="herdr.dev">여러 에이전트를 함께 실행하는 터미널 도구</p>
   <p data-do="card" data-term="Claude Code (Opus)" data-ex="완료">신문 말뭉치 연어 분석</p>
-  <p data-do="card" data-term="Claude Code (Opus)" data-ex="응답 대기">연어 분석 결과 검토 후 승인 대기</p>
-  <p data-do="card" data-term="Claude Code (Fable)" data-ex="작업 중">연어 분석 코드 교차 검토</p>
+  <p data-do="card" data-term="Claude Code (Fable)" data-ex="응답 대기">연어 분석 검토 후 보고</p>
+  <p data-do="card" data-term="Claude Code (Opus)" data-ex="작업 중">연어 분석 코드 교차 검토</p>
   <p data-do="card" data-term="AGY (Carbon)" data-ex="작업 중">멀티모달 말뭉치 수집과 분석</p>
   <ul data-words hidden><li>에이전트 간 협업, 작업 상태 표시, 작업 결과 알림</li></ul>
 </section>
@@ -954,15 +953,14 @@ const SCENE = {
       + draw(1, '<path stroke="var(--orange)" stroke-width="4" stroke-dasharray="7 6" d="M600 176v42"/>')
       + at(44, 218, 1112, 206, 1, 'cell fill box', '')
       + draw(1, '<path stroke="var(--blue)" stroke-width="5" stroke-dasharray="10 8" d="M460 321H740"/>')
-      + [mac, stu].map((x, i) => at(150 + 520 * i, 246, 380, 150, i + 1, 'cell box paper', `<div class="row" style="justify-content:center;gap:18px;height:100%"><div class="ic" style="width:62px;height:62px">${x.i}</div><div style="text-align:left"><strong style="font-size:28px;display:block">${x.t}</strong><em style="font-size:19px">${x.d}</em></div></div>`)).join('')
+      + [mac, stu].map((x, i) => at(150 + 520 * i, 246, 380, 150, i + 1, 'cell box paper', `<div class="row" style="justify-content:center;gap:18px;height:100%"><div class="ic" style="width:62px;height:62px">${x.i}</div><strong style="font-size:30px">${x.t}</strong></div>`)).join('')
       + cmds.map((x, i) => at(44 + 382 * i, 456, 348, 266, i + 3, 'cell box', '')
         + at(68 + 382 * i, 480, 300, 0, i + 3, '', `<div style="text-align:center"><strong style="font-size:28px">${x.t}</strong><em style="display:block;margin-top:6px;font-size:19px">${x.e}</em></div>`)
         + at(68 + 382 * i, 582, 300, 114, i + 3, 'cell paper', `<div class="mono" style="font-size:17px;white-space:nowrap;color:var(--ink)">${x.d}</div>`)).join(''); },
-  herdr_ex: ([info, ...panes], w) => at(44, 108, 296, 480, 0, '', `<div class="tile" style="justify-content:center;height:100%;gap:16px"><div class="ic big" style="width:124px;height:124px;border-radius:26px;overflow:hidden">${info.i}</div><strong style="font-size:40px">${info.t}</strong><span style="font-size:21px;line-height:1.45;color:var(--sub)">${info.d}</span><em style="font-size:20px;color:var(--blue)">${info.e}</em></div>`)
-    + at(372, 66, 784, 536, 0, 'pane dark', `<div style="height:42px;padding:0 18px;display:flex;align-items:center;gap:9px;background:#2A2E32;border-bottom:1px solid #3A4046"><i style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></i><i style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></i><i style="width:12px;height:12px;border-radius:50%;background:#28C840"></i></div>`)
+  herdr_ex: (panes, w) => at(44, 48, 1112, 584, 0, 'pane dark', `<div style="height:46px;padding:0 20px;display:flex;align-items:center;gap:10px;background:#2A2E32;border-bottom:1px solid #3A4046"><i style="width:13px;height:13px;border-radius:50%;background:#FF5F57"></i><i style="width:13px;height:13px;border-radius:50%;background:#FEBC2E"></i><i style="width:13px;height:13px;border-radius:50%;background:#28C840"></i></div>`)
     + panes.map((x, i) => { const col = i % 2, row = i >> 1, badge = x.e === '완료' ? '#1E7F4F' : x.e === '응답 대기' ? '#E0703F' : '#226192';
-      return at(394 + col * 378, 128 + row * 232, 362, 214, i + 1, 'cell box', `<div style="width:100%;height:100%;padding:22px 24px;border-radius:16px;background:#22262B;border:1.5px solid #3A4046;display:flex;flex-direction:column;justify-content:space-between;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><strong style="font-size:22px;color:#E6E8EA">${x.t}</strong><span style="flex:none;padding:4px 12px;border-radius:99px;background:${badge};color:#fff;font-size:16px;font-weight:600">${x.e}</span></div><div class="mono" style="font-size:20px;line-height:1.45;color:#CBD3D9"><span style="color:var(--orange)">›</span> ${x.d}</div></div>`); }).join('')
-    + at(372, 636, 784, 0, 4, '', `<div style="text-align:center;font-size:23px;color:var(--sub)">${w[0]}</div>`),
+      return at(70 + col * 540, 118 + row * 252, 520, 232, i, 'cell box', `<div style="width:100%;height:100%;padding:26px 28px;border-radius:16px;background:#22262B;border:1.5px solid #3A4046;display:flex;flex-direction:column;justify-content:space-between;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong style="font-size:25px;color:#E6E8EA">${x.t}</strong><span style="flex:none;padding:5px 14px;border-radius:99px;background:${badge};color:#fff;font-size:17px;font-weight:600">${x.e}</span></div><div class="mono" style="font-size:22px;white-space:nowrap;color:#CBD3D9"><span style="color:var(--orange)">›</span> ${x.d}</div></div>`); }).join('')
+    + at(44, 666, 1112, 0, 3, '', `<div style="text-align:center;font-size:24px;color:var(--sub)">${w[0]}</div>`),
   prompts: (L) => { const h = Math.min(150, 690 / L.length); return L.map((x, i) => at(44, 36 + h * i, 1112, h - 16, i, 'pane', `<div class="ask"><strong>${x.t}</strong><q>${x.d}</q></div>`)).join(''); },
   docs: ([a, b, c], w) => at(44, 36, 1112, 688, 0, '', `<div style="height:100%;border:5px solid var(--blue);border-radius:30px;background:#E6EFF6;padding:26px 44px"><strong style="margin-right:22px">${a.t}</strong>${a.d}</div>`)
     + at(110, 156, 420, 350, 1, 'pane mono', '<div style="padding:22px 32px"><b style="font-size:32px">' + w[0] + '</b><br>' + w.slice(1, 3).filter(Boolean).join('<br>') + '<br><br>' + w[3] + '<br><span class="hot">' + w[4] + '</span></div>') + at(110, 536, 420, 0, 1, 'def', def(b))
