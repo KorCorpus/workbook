@@ -959,12 +959,11 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 <section id="col-cmp" data-stop="모델 비교" data-pic="icon:chart" data-cards data-scene="ocr_cmp">
-  <h2>OCR 모델 비교</h2>
-  <p data-do="card" data-term="Upstage Document Parse" data-ex="실습">한국어 문서, 표, 다단 레이아웃 | 유료 API (무료 크레딧) | 한국어 논문과 간행물 대량 추출</p>
-  <p data-do="card" data-term="Mistral OCR">다국어 PDF, 수식, 빠른 속도 | 유료 API (저렴한 단가) | 영어와 다국어 학술 PDF 대량 처리</p>
-  <p data-do="card" data-term="Claude, Gemini">문맥 이해, 손글씨, 비정형 이미지 | 기존 구독 또는 API | 소량 이미지나 복잡한 판독</p>
-  <p data-do="card" data-term="Docling, PaddleOCR">외부 전송 없음, 비용 무료 | 내 컴퓨터 설치 (GPU 권장) | 비공개 자료와 민감 문서 처리</p>
-  <ul data-words hidden><li>모델</li><li>강점</li><li>비용과 환경</li><li>추천 상황</li></ul>
+  <h2>Upstage OCR 모델 비교</h2>
+  <p data-do="card" data-term="Document OCR">글자와 위치 좌표 추출 | 단순 텍스트 추출이나 원문 좌표 대조</p>
+  <p data-do="card" data-term="Document Parse (Standard)" data-ex="실습">문단, 제목, 표, 각주 구조 추출 | 일반 논문과 간행물 대량 추출</p>
+  <p data-do="card" data-term="Document Parse (Enhanced)">복잡한 차트, 도표, 선 없는 표 해석 | 시각 자료가 많은 문서 정밀 추출</p>
+  <ul data-words hidden><li>모델</li><li>추출 범위</li><li>추천 상황</li></ul>
 </section>
 
 <section id="col-01" data-stop="API 키 준비" data-pic="icon:plug">
@@ -979,25 +978,22 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 <section id="col-02" data-stop="예시 PDF" data-pic="icon:doc">
   <h2>예시 PDF 다운로드</h2>
   <p data-do="type" data-shot="t:ocr0" data-at="14 156 1024 28" data-text="44 156 964 28" data-typed="t:ocr_dl" data-n="55"><q>Aside로 국립국어원 새국어생활 공개 PDF(29_0302.pdf)를 내려받고 쪽수를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>왜 국립국어원 공개 간행물을 쓰나요?</b>저작권 걱정 없이 실습할 수 있는 공개 자료입니다.<br>표, 각주, 세로 머리말이 들어 있어 OCR 연습에 알맞습니다.</aside>
-  <p data-do="look" data-shot="t:ocr_dl_run" data-at="26 180 1060 200">14쪽 PDF 저장 확인하기</p>
+  <aside><b>무엇을 확인하나요?</b>응답 문구는 매번 다르게 나올 수 있습니다.<br>PDF 파일이 저장되었는지와 전체 14쪽만 확인하세요.</aside>
 </section>
 
 <section id="col-03" data-stop="OCR 실행" data-pic="icon:loop">
   <h2>1쪽 테스트와 전체 실행</h2>
   <p data-do="type" data-shot="t:ocr0" data-at="14 156 891 28" data-text="44 156 831 28" data-typed="t:ocr_p1" data-n="50"><q>1쪽만 Upstage Document Parse로 테스트하고 소요 시간과 결과를 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>왜 1쪽만 먼저 실행하나요?</b>API는 쪽수만큼 비용이 발생합니다.<br>품질과 예상 시간을 확인한 뒤 전체를 실행하세요.</aside>
-  <p data-do="look" data-shot="t:ocr_p1_run" data-at="26 180 1060 220">1쪽 결과(2.29초, 전체 예상 약 31초) 확인하기</p>
+  <aside><b>왜 1쪽만 먼저 실행하나요?</b>응답 형식은 달라질 수 있습니다.<br>1쪽의 추출 품질과 예상 시간을 확인한 뒤 전체를 실행하세요.</aside>
   <p data-do="type" data-shot="t:ocr0" data-at="14 156 843 28" data-text="44 156 783 28" data-typed="t:ocr_all" data-n="43"><q>전체 14쪽을 1쪽씩 OCR 실행하고 원본 JSON과 호출 기록을 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <p data-do="look" data-shot="t:ocr_all_run" data-at="26 180 1060 260">14쪽 완료(30.8초)와 호출 기록 확인하기</p>
 </section>
 
 <section id="col-04" data-stop="교정과 정리" data-pic="icon:rules">
   <h2>원본 대조 교정과 정리</h2>
   <p data-do="type" data-shot="t:ocr0" data-at="14 156 795 28" data-text="44 156 735 28" data-typed="t:ocr_fix" data-n="37"><q>원본 이미지와 대조해 오인식을 교정하고 결과를 HTML로 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <aside><b>왜 원본과 대조하나요?</b>세로 머리말 ‘네넴띤’이 ‘비빔면’으로 잘못 읽히는 오인식이 생깁니다.<br>원본 JSON은 유지하고 교정본만 따로 저장하세요.</aside>
-  <p data-do="look" data-shot="ocr-diff" data-at="517 121 644 135">원본 이미지와 교정 내역 대조하기</p>
-  <p data-do="look" data-shot="ocr-result" data-at="28 80 1144 98">추출 결과 요약 확인하기</p>
+  <p data-do="look" data-shot="ocr-diff" data-at="517 121 644 135">[예시] 원본 이미지와 교정 내역 대조하기</p>
+  <p data-do="look" data-shot="ocr-result" data-at="28 80 1144 98">[예시] 추출 결과 요약 확인하기</p>
   <p data-do="type" data-shot="t:ocr0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:ocr_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
@@ -1186,11 +1182,11 @@ const SCENE = {
   ko: (L) => L.map((x, i) => at(44 + 378 * i, 120, 356, 520, i, 'cell box ' + (i === 1 ? 'only' : 'fill'), '')
     + at(68 + 378 * i, 164, 308, 0, i, '', `<div style="text-align:center"><strong style="font-size:34px;${i === 1 ? 'color:#B4552B' : ''}">${x.t}</strong><em style="display:block;margin-top:12px;font-size:20px;${i === 1 ? 'color:#B4552B' : ''}">${x.e}</em></div>`)
     + at(68 + 378 * i, 376, 308, 196, i, 'cell paper', i === 0 ? `<div class="mono" style="font-size:28px"><q>${x.d}</q></div>` : `<div style="padding:0 16px;font-size:24px;font-weight:600;color:var(--ink)">${x.d}</div>`)).join(''),
-  ocr_cmp: (L, w) => { const col = [292, 286, 236, 298], x = [44, 336, 622, 858];
-    return w.map((h, i) => at(x[i], 54, col[i] - 8, 66, 0, 'cell ink', `<strong style="font-size:22px;color:#fff">${h}</strong>`)).join('')
-      + L.map((r, row) => { const y = 136 + row * 146, cells = r.d.split(' | '), hot = r.e === '실습';
-        return at(x[0], y, col[0] - 8, 130, row, 'cell ' + (hot ? 'best' : 'fill'), `<div style="padding:0 16px;text-align:center"><strong style="font-size:23px;line-height:1.3;${hot ? 'color:#fff' : ''}">${r.t}</strong>${hot ? `<em style="display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:var(--orange);color:#fff;font-size:16px;font-weight:700">${r.e}</em>` : ''}</div>`)
-          + cells.map((c, ci) => at(x[ci + 1], y, col[ci + 1] - 8, 130, row, 'cell ' + (hot ? 'only' : 'paper'), `<div style="padding:0 18px;font-size:20px;line-height:1.45;font-weight:${hot ? 600 : 500};color:var(--ink)">${c}</div>`)).join(''); }).join(''); },
+  ocr_cmp: (L, w) => { const col = [340, 386, 386], x = [44, 384, 770];
+    return w.map((h, i) => at(x[i], 72, col[i] - 10, 68, 0, 'cell ink', `<strong style="font-size:23px;color:#fff">${h}</strong>`)).join('')
+      + L.map((r, row) => { const y = 160 + row * 176, cells = r.d.split(' | '), hot = r.e === '실습';
+        return at(x[0], y, col[0] - 10, 156, row, 'cell ' + (hot ? 'best' : 'fill'), `<div style="padding:0 20px;text-align:center"><strong style="font-size:25px;line-height:1.35;${hot ? 'color:#fff' : ''}">${r.t}</strong>${hot ? `<em style="display:inline-block;margin-top:10px;padding:4px 14px;border-radius:99px;background:var(--orange);color:#fff;font-size:17px;font-weight:700">${r.e}</em>` : ''}</div>`)
+          + cells.map((c, ci) => at(x[ci + 1], y, col[ci + 1] - 10, 156, row, 'cell ' + (hot ? 'only' : 'paper'), `<div style="padding:0 24px;font-size:22px;line-height:1.5;font-weight:${hot ? 600 : 500};color:var(--ink)">${c}</div>`)).join(''); }).join(''); },
   orch: ([head0, ...tools]) => at(44, 68, 1112, 624, 0, 'cell fill box', '')
     + at(80, 116, 1040, 0, 0, '', `<div style="text-align:center"><strong style="font-size:44px">${head0.t}</strong><em style="display:block;margin-top:14px;font-size:25px;color:var(--ink)">${head0.d}</em></div>`)
     + tools.map((x, i) => at(84 + 354 * i, 300, 324, 336, i + 1, 'cell box paper', `<div class="tile" style="gap:20px"><div class="ic big" style="width:116px;height:116px;border-radius:24px;overflow:hidden">${x.i}</div><strong style="font-size:36px">${x.t}</strong></div>`)).join(''),
