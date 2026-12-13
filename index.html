@@ -55,8 +55,8 @@ header { display:flex; align-items:center; gap:24px; min-height:62px; padding:12
 .scene .pane { background:#fff; border:3px solid var(--ink); border-radius:20px; overflow:hidden; } .scene .to { border:5px solid var(--orange); } .scene .dark { background:#16181A; color:#E6E8EA; } .scene .dark em { color:#A9B4BD; } .scene .bub { position:absolute; padding:12px 20px; border-radius:18px; background:#E6EFF6; } .scene .me { background:var(--blue); color:#fff; } .scene .cap { position:absolute; left:28px; right:28px; bottom:22px; }
 .vterm { display:flex; flex-direction:column; height:100%; background:#1E1E1E; color:#D4D4D4; }
 .vterm-bar { flex:none; height:44px; padding:0 22px; background:#252526; border-bottom:1px solid #333; display:flex; align-items:center; gap:24px; font-size:13px; font-weight:600; letter-spacing:.04em; color:#858585; } .vterm-bar .on { color:#E7E7E7; height:100%; display:flex; align-items:center; border-bottom:2px solid #3794FF; } .vterm-bar .rhs { margin-left:auto; display:flex; align-items:center; gap:8px; color:#CCCCCC; font-family:Menlo,Consolas,monospace; font-size:14px; letter-spacing:0; } .vterm-bar .dot { width:8px; height:8px; border-radius:50%; background:#28C840; }
-.vterm-body { flex:1; padding:14px 24px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; }
-.vterm-row { display:flex; flex-direction:column; gap:4px; padding:9px 16px; border-radius:9px; background:#252526; border:1px solid #3A3D41; } .vterm-row label { font-size:14px; font-weight:600; color:#9CDCFE; }
+.vterm-body { flex:1; padding:18px 26px 22px; display:flex; flex-direction:column; gap:20px; overflow-y:auto; }
+.vterm-row { position:relative; display:flex; flex-direction:column; gap:4px; padding:11px 18px; border-radius:9px; background:#252526; border:1px solid #3A3D41; } .vterm-row:not(:last-child)::after { content:""; position:absolute; left:24px; top:100%; height:20px; border-left:2px dashed #5C6570; } .vterm-row label { font-size:14px; font-weight:600; color:#9CDCFE; }
 .vterm-line { display:flex; align-items:baseline; gap:10px; font-family:Menlo,Consolas,"Apple SD Gothic Neo",monospace; font-size:17.5px; line-height:1.45; } .vterm-line i { font-style:normal; color:#E0703F; font-weight:700; flex:none; }
 .scene .vterm q { background:transparent !important; color:#E6E8EA; padding:0; line-height:1.55; white-space:pre-line; } .scene .vterm q b { white-space:pre-line !important; } .scene .vterm q.done { background:transparent !important; color:#7EE2A8; } .scene .vterm q a { background:#0E639C !important; color:#fff; font-family:"IBM Plex Sans KR",sans-serif; font-size:14px; padding:3px 10px; margin-left:10px; vertical-align:1px; } .scene .vterm q a:hover { background:#1177BB !important; }
 .scene .bar { height:70px; display:flex; align-items:center; gap:14px; padding:0 24px; border-bottom:2px solid var(--line); } .scene .bar > :first-child, .scene .bar > :first-child > * { width:40px; height:40px; } .scene .dark .bar { border-color:#3A4046; } .scene .cell { display:grid; place-items:center; border-radius:12px; background:#E6E9EB; } .scene .fill { background:#B9D2E4; } .scene .best { background:var(--blue); color:#fff; } .scene .only { border:4px solid var(--orange); background:#FFF6F1; color:#B4552B; font-size:34px; font-weight:600; } .scene strong:empty, .scene span:empty, .scene em:empty { display:none; } .scene .cell { text-align:center; } .scene .cell em { font-size:18px !important; } .scene .best em { color:#D6E5F0; } .scene .ask { display:flex; align-items:center; gap:28px; height:100%; padding:0 30px; } .scene .ask strong { flex:none; width:190px; font-size:27px; } .scene .box { border-radius:20px; } .scene .paper { background:#fff; } .scene .ink { background:#23282E; color:#fff; } .scene .on, .scene .on em { color:#fff; } .scene .on svg, .scene .best svg { stroke:#fff; } .scene .row { display:flex; align-items:center; gap:18px; } .scene .tile { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; } .scene .big, .scene .big > * { width:92px; height:92px; } .scene .only em { color:#B4552B; } .scene .key { display:flex; align-items:center; justify-content:space-between; padding:0 26px; background:#3A4148; color:#fff; } .scene .key .mono { font-size:27px; } .scene .hot { color:var(--orange); } .scene text { fill:var(--ink); stroke:none; font-size:26px; font-weight:600; text-anchor:middle; }
@@ -800,15 +800,15 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>프롬프트 예제</h2>
   <p data-do="card">이 작업의 목표는 [   ]이야.
 이 목표에 적합한 디렉토리 구조를 추천해 주고, 모든 수정 사항은 Git으로 관리해 줘.</p>
-  <p data-do="card">재현 가능성과 반증 가능성이 제일 중요해. 두 가지 원칙을 지키기 위해 정해야 할 규칙을 의논해 보자.</p>
   <p data-do="card">내 컴퓨터 사양 확인하고, 사양에 맞게 작업해 줘.</p>
+  <p data-do="card">재현 가능성과 반증 가능성이 제일 중요해. 두 가지 원칙을 지키기 위해 정해야 할 규칙을 의논해 보자.</p>
+  <p data-do="card">모든 임시 파일은 ‘.tmp’라는 확장자를 붙여 줘. 나중에 일괄 삭제할 거야.</p>
   <p data-do="card">중요한 결정은 선택지(AskUserQuestion)로 알려 줘.</p>
+  <p data-do="card">내가 수정되는 걸 실시간으로 볼 수 있게 HTML을 띄워서 작업해 줘.</p>
   <p data-do="card">전체 데이터 분석 전에 1%로 먼저 테스트하고, 예상 소요 시간 알려 줘.</p>
   <p data-do="card">데이터 분석이 끝나면, 간단한 대시보드와 함께 HTML로 보고해 줘.</p>
-  <p data-do="card">내가 수정되는 걸 실시간으로 볼 수 있게 HTML을 띄워서 작업해 줘.</p>
-  <p data-do="card">모든 임시 파일은 ‘.tmp’라는 확장자를 붙여 줘. 나중에 일괄 삭제할 거야.</p>
-  <p data-do="card">이번 세션에서 장기 메모리에 기록할 것, 스킬로 만들 것 추천해 줘.</p>
   <p data-do="card">고생했어. ‘작업 일지.md’에 기록해 줘. 그리고 ‘Claude.md’에는 다음 세션 때 ‘작업 일지.md’부터 읽으라고 적어 줘.</p>
+  <p data-do="card">이번 세션에서 장기 메모리에 기록할 것, 스킬로 만들 것 추천해 줘.</p>
 </section>
 
 </article>
