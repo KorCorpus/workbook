@@ -889,10 +889,11 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="kb-01" data-stop="지식 베이스" data-pic="icon:memory" data-cards data-scene="docs">
   <h2>지식 베이스의 개념</h2>
-  <p data-do="card" data-term="원자료" data-ex="원문/남길임(2019).pdf">논문 제목|〈신어의 빈도와 사용 추이〉;;역할|인용 대조와 근거 확인의 기준</p>
-  <p data-do="card" data-term="개념 문서" data-ex="개념/신어.md">정의|새로 생겨난 말;;유형|[[임시어]], [[정착 신어]];;관련 개념|[[단어 형성법]], [[차용어]];;인용|[[남길임(2019)]]</p>
-  <p data-do="card" data-term="논문 문서" data-ex="논문/남길임(2019).md">주제|2005~2009년 신어의 생존 추이;;핵심 결과|10년 생존 비율 27~33%;;연결 개념|[[신어]], [[임시어]]</p>
-  <ul data-words hidden><li>원문 PDF를 체계적인 개념 문서와 논문 문서로 정리해 연결하면 지식 그래프가 됩니다.</li></ul>
+  <p data-do="card" data-term="원문 (PDF)" data-ex="남길임, 안진산, 이수진(2025)">인용 대조용 원본</p>
+  <p data-do="card" data-term="논문 요약" data-ex="목적, 방법, 결과, 한계">[[남길임 외(2025)]]</p>
+  <p data-do="card" data-term="신어" data-ex="개념 문서 체계">정의|새로 만들어지거나 새로 들어온 말;;유형|[[임시어]] [[혼종어]];;관련 개념|[[사전 미등재어]] [[순화어]];;인용|[[남길임 외(2025)]]</p>
+  <p data-do="card" data-term="연결 개념">[[임시어]];;[[혼종어]];;[[사전 미등재어]]</p>
+  <p data-do="card" data-term="지식 그래프">문서들이 연결되어;;하나의 그래프 구조를 형성</p>
 </section>
 
 <section id="kb-02" data-pic="icon:graph" data-cards data-scene="graph">
@@ -984,9 +985,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <ul>
     <li data-cat="OCR" data-to="col-00" data-medal="🥇" data-short="Upstage OCR">Upstage API로 스캔 PDF 텍스트 추출하기</li>
     <li data-cat="API" data-to="yt-00" data-medal="🥈" data-short="Google YouTube Data API">Google YouTube Data API로 댓글과 메타데이터 수집하기</li>
-    <li data-cat="공공 API" data-to="pub-00" data-medal="🥉" data-short="공공데이터포털 Open API">공공데이터포털(data.go.kr) Open API로 공공 데이터 수집하기</li>
+    <li data-cat="공공 API" data-to="pub-00" data-medal="🥉" data-short="공공데이터포털 Open API">공공데이터포털 Open API로 공공 데이터 수집하기</li>
     <li data-cat="공공 API" data-to="law-00">국회 회의록과 국가법령정보 Open API로 텍스트 수집하기</li>
-    <li data-cat="위키 API" data-to="wiki-00">위키백과(Wikipedia) API로 개념 문서와 분류 수집하기</li>
+    <li data-cat="위키 API" data-to="wiki-00">위키백과 API로 개념 문서와 분류 수집하기</li>
     <li data-cat="고전 자료" data-to="cls-00">한국고전종합DB와 조선왕조실록 원문과 번역문 수집하기</li>
     <li data-cat="학술 서지" data-to="sch-00">KCI와 OpenAlex API로 학술 논문 서지와 초록 수집하기</li>
   </ul>
@@ -1449,12 +1450,22 @@ const SCENE = {
       + at(88, 412, 1024, 154, 1, '', `<div style="display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;text-align:left"><strong style="font-size:23px;color:${conn ? '#B4552B' : 'var(--blue)'}">${cmd.t}</strong>${isCmd ? `<div class="mono" style="font-size:19px;color:var(--ink)"><q>${cmd.d}</q></div>` : `<div style="font-size:22px;line-height:1.5;color:var(--ink);font-weight:500">${cmd.d}</div>`}</div>`)
       + at(44, 634, 1112, 0, 1, '', `<div style="display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--sub)"><a href="${w[0]}" target="_blank" rel="noopener" style="padding:8px 18px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:600">${w[0].replace(/^https?:\/\//, '')}</a><span>${w[1] ?? ''}</span></div>`); },
   prompts: (L) => at(44, 36, 1112, 688, 0, 'pane dark', `<div class="vterm"><div class="vterm-bar"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span class="rhs"><span class="dot"></span>claude</span></div><div class="vterm-body">${L.map((x, i) => `<div class="vterm-row" data-k="${i}">${x.t ? `<label>${x.t}</label>` : ''}<div class="vterm-line"><i>❯</i><q>${x.d}</q></div></div>`).join('')}</div></div>`),
-  docs: (L, w) => { const hi = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="hot">$&</span>'), x = [44, 384, 796], wd = [318, 390, 360];
-    return L.map((c, i) => { const hot = i === 1, rows = c.d.split(';;').map((r) => { const [k, v] = r.split('|'); return `<div style="padding:12px 0;border-bottom:1px solid #E4E8EC"><b style="display:block;font-size:15px;color:${hot ? 'var(--orange)' : 'var(--blue)'};margin-bottom:4px">${k}</b><span style="font-size:19px;color:var(--ink);line-height:1.45">${hi(v)}</span></div>`; }).join('');
-      return at(x[i], 48, wd[i], 572, i, 'cell box ' + (hot ? 'best' : 'fill'), '')
-        + at(x[i] + 20, 72, wd[i] - 40, 84, i, hot ? 'on' : '', `<div style="text-align:center"><strong style="font-size:30px">${c.t}</strong><em style="display:block;margin-top:6px;font-size:16px;opacity:.9">${c.e}</em></div>`)
-        + at(x[i] + 18, 170, wd[i] - 36, 428, i, 'cell paper', `<div style="width:100%;height:100%;padding:14px 22px;text-align:left;display:flex;flex-direction:column;justify-content:center">${rows}</div>`); }).join('')
-      + at(44, 652, 1112, 64, 2, 'cell only', `<div style="font-size:21px;font-weight:700;color:#B4552B">${w[0]}</div>`); },
+  docs: ([src, sum, hub, rel, gr]) => { const lk = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="mono" style="display:inline-block;padding:3px 10px;border-radius:7px;background:#FFF0E8;color:#B4552B;font-size:17px;font-weight:700;margin-right:6px">$&</span>');
+    return at(44, 54, 304, 290, 0, 'cell box', '')
+      + at(68, 96, 256, 0, 0, '', `<strong style="font-size:25px">${src.t}</strong>`)
+      + at(68, 176, 256, 128, 0, 'cell paper', `<div style="padding:16px 18px;text-align:left;width:100%;font-size:17px;line-height:1.55"><div style="font-weight:600;color:var(--ink)">${src.e}</div><div style="color:var(--sub);margin-top:4px">${src.d}</div></div>`)
+      + at(44, 412, 304, 290, 1, 'cell fill box', '')
+      + at(68, 454, 256, 0, 1, '', `<strong style="font-size:25px">${sum.t}</strong>`)
+      + at(68, 534, 256, 128, 1, 'cell paper', `<div style="padding:16px 18px;text-align:left;width:100%;font-size:17px;line-height:1.6"><div style="color:var(--ink);margin-bottom:8px">${sum.e}</div>${lk(sum.d)}</div>`)
+      + at(382, 54, 436, 648, 2, 'cell best box', '')
+      + at(406, 78, 388, 90, 2, 'on', `<div style="text-align:center"><em style="display:block;font-size:16px;opacity:.85">${hub.e}</em><strong style="font-size:38px">${hub.t}</strong></div>`)
+      + hub.d.split(';;').map((r, i) => { const [k, v] = r.split('|'); return at(406, 184 + i * 124, 388, 108, 2, 'cell paper', `<div style="padding:14px 22px;text-align:left;width:100%"><b style="display:block;font-size:15px;color:var(--blue);margin-bottom:6px">${k}</b><div style="font-size:19px;font-weight:600;color:var(--ink)">${lk(v)}</div></div>`); }).join('')
+      + at(852, 54, 304, 290, 3, 'cell fill box', '')
+      + at(876, 96, 256, 0, 3, '', `<strong style="font-size:25px">${rel.t}</strong>`)
+      + at(876, 162, 256, 152, 3, 'cell paper', `<div style="padding:12px 16px;width:100%;display:flex;flex-direction:column;gap:8px">${rel.d.split(';;').map((x) => `<div style="background:#FFF0E8;color:#B4552B;padding:5px 12px;border-radius:7px;font-size:17px;font-weight:700;text-align:left" class="mono">${x}</div>`).join('')}</div>`)
+      + at(852, 412, 304, 290, 4, 'cell only box', '')
+      + at(876, 454, 256, 0, 4, '', `<strong style="font-size:25px;color:#B4552B">${gr.t}</strong>`)
+      + at(876, 534, 256, 128, 4, 'cell paper', `<div style="padding:16px 18px;text-align:left;width:100%;font-size:17px;line-height:1.65;color:var(--ink)">${gr.d.replace(';;', '<br>')}</div>`); },
   graph: ([a, b, c], w) => { const N = [[360, 380, 76], [600, 250, 58], [150, 220, 54], [170, 570, 54], [570, 580, 64], [390, 120, 48]].map((n, i) => [...n, w[i]]), E = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 4], [2, 5], [1, 5]];
     const line = ([p, q], s) => `<path d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}" style="stroke:${s ? 'var(--orange);stroke-width:10' : '#8FA6B8;stroke-width:4'}"/>`, ball = ([x, y, R, s], on) => `<circle cx="${x}" cy="${y}" r="${R}" stroke-width="4" fill="${on ? 'var(--blue)' : '#fff'}"/><text x="${x}" y="${y + (s.length > 4 ? 7 : 9)}" ${on ? 'style="fill:#fff;font-size:32px"' : s.length > 4 ? 'style="font-size:21px"' : ''}>${s}</text>`;
     return draw(2, E.map((e) => line(e)).join('')) + draw(1, line([0, 1], true) + ball(N[1])) + draw(2, N.slice(2).map((n) => ball(n)).join('')) + draw(0, ball(N[0], true))
