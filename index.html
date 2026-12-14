@@ -1017,6 +1017,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="열린국회정보 Open API" data-to="law-00">국회 회의록 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="국가법령정보 Open API" data-to="law2-00">국가 법령 정보 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="위키백과 API" data-to="wiki-00">개념 문서 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="위키문헌 API" data-to="ws-00">근현대 문학·문헌 전문 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="KCI Open API" data-to="sch-00">학술 논문 서지 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="KMDB Open API" data-to="kmdb-00">한국 영화 정보 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="TMDB API" data-to="tmdb-00">영화 리뷰와 평점 수집</li>
@@ -1234,6 +1235,34 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 <section id="wiki-03" data-stop="결과와 정리" data-pic="icon:chart">
   <h2>수집 결과 확인과 정리</h2>
   <p data-do="look" data-shot="wiki-result" data-at="28 80 1144 98">[예시] 수집 문서와 개정 번호 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="위키문헌 API" data-group="데이터 수집">
+
+<section id="ws-00" data-list>
+  <h2>위키문헌 API 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="ws-01" data-stop="1편 테스트" data-pic="icon:search">
+  <h2>위키문헌 작품 1편 테스트 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 952 28" data-text="44 156 892 28" data-typed="t:ws_t1" data-n="45"><q>한국어 위키문헌 API로 저작권 만료 작품 1편의 전문을 테스트 수집해 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:ws_t1_run" data-at="14 202 1150 92">[예시] 작품 1편 전문 확인하기</p>
+  <aside><b>저작권과 API 키</b>저작권이 만료된 한국 근현대 문학·사료의 전문을 API 키 없이 바로 수집할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="ws-02" data-stop="작품 일괄 수집" data-pic="icon:loop">
+  <h2>분류별 작품 전문 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1157 28" data-text="44 156 1097 28" data-typed="t:ws_all" data-n="57"><q>한국어 위키문헌에서 근현대 문학 분류 작품 50편의 전문과 출처를 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:ws_all_run" data-at="14 202 1150 92">[예시] 50편 전문 수집 완료 확인하기</p>
+  <aside><b>참고</b>원문 표기와 개정 번호(revid)를 함께 저장하면 원전 대조가 쉽습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="ws-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="ws-result" data-at="28 80 1144 98">[예시] 위키문헌 전문 수집 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
