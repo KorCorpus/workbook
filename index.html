@@ -892,8 +892,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>지식 베이스의 개념</h2>
   <p data-do="card" data-term="원문 (PDF)" data-ex="남길임 외(2025)">인용 대조용 원본</p>
   <p data-do="card" data-term="논문 요약" data-ex="목적, 방법, 결과, 한계">[[남길임 외(2025)]]</p>
-  <p data-do="card" data-term="신어" data-ex="개념 문서 체계">정의|새로 만들어지거나 새로 들어온 말;;유형|[[임시어]] [[혼종어]];;관련 개념|[[사전 미등재어]] [[순화어]];;인용|[[남길임 외(2025)]]</p>
-  <p data-do="card" data-term="연결 개념">[[임시어]];;[[혼종어]];;[[사전 미등재어]]</p>
+  <p data-do="card" data-term="신어" data-ex="개념 문서 체계">정의|『언어』 새로 생긴 말. 또는 새로 귀화한 외래어.≒새말, 신조어.;;유형|[[임시어]] [[정착어]];;관련 개념|[[사전 미등재어]] [[순화어]];;인용|[[남길임 외(2025)]]</p>
+  <p data-do="card" data-term="연결 개념">[[임시어]];;[[정착어]];;[[사전 미등재어]]</p>
   <p data-do="card" data-term="지식 그래프">문서들이 연결되어;;하나의 그래프 구조를 형성</p>
 </section>
 
@@ -984,13 +984,13 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="문헌 PDF" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출하기</li>
-    <li data-cat="유튜브 댓글" data-to="yt-00">Google YouTube Data API로 댓글과 메타데이터 수집하기</li>
-    <li data-cat="공공 데이터" data-to="pub-00">공공데이터포털 Open API로 공공 데이터 수집하기</li>
-    <li data-cat="법령과 회의록" data-to="law-00">국회 회의록과 국가법령정보 Open API로 텍스트 수집하기</li>
-    <li data-cat="백과사전" data-to="wiki-00">위키백과 API로 개념 문서와 분류 수집하기</li>
-    <li data-cat="고전 문헌" data-to="cls-00">한국고전종합DB와 조선왕조실록 원문과 번역문 수집하기</li>
-    <li data-cat="학술 서지" data-to="sch-00">KCI와 OpenAlex API로 학술 논문 서지와 초록 수집하기</li>
+    <li data-cat="텍스트·이미지" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출하기</li>
+    <li data-cat="텍스트" data-to="yt-00">Google YouTube Data API로 댓글과 메타데이터 수집하기</li>
+    <li data-cat="텍스트" data-to="pub-00">공공데이터포털 Open API로 공공 데이터 수집하기</li>
+    <li data-cat="텍스트" data-to="law-00">국회 회의록과 국가법령정보 Open API로 텍스트 수집하기</li>
+    <li data-cat="텍스트" data-to="wiki-00">위키백과 API로 개념 문서와 분류 수집하기</li>
+    <li data-cat="텍스트·이미지" data-to="cls-00">한국고전종합DB와 조선왕조실록 원문과 번역문 수집하기</li>
+    <li data-cat="텍스트" data-to="sch-00">KCI와 OpenAlex API로 학술 논문 서지와 초록 수집하기</li>
   </ul>
 </section>
 </article>
@@ -1451,22 +1451,22 @@ const SCENE = {
       + at(88, 412, 1024, 154, 1, '', `<div style="display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;text-align:left"><strong style="font-size:23px;color:${conn ? '#B4552B' : 'var(--blue)'}">${cmd.t}</strong>${isCmd ? `<div class="mono" style="font-size:19px;color:var(--ink)"><q>${cmd.d}</q></div>` : `<div style="font-size:22px;line-height:1.5;color:var(--ink);font-weight:500">${cmd.d}</div>`}</div>`)
       + at(44, 634, 1112, 0, 1, '', `<div style="display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--sub)"><a href="${w[0]}" target="_blank" rel="noopener" style="padding:8px 18px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:600">${w[0].replace(/^https?:\/\//, '')}</a><span>${w[1] ?? ''}</span></div>`); },
   prompts: (L) => at(44, 36, 1112, 688, 0, 'pane dark', `<div class="vterm"><div class="vterm-bar"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span class="rhs"><span class="dot"></span>claude</span></div><div class="vterm-body">${L.map((x, i) => `<div class="vterm-row" data-k="${i}">${x.t ? `<label>${x.t}</label>` : ''}<div class="vterm-line"><i>❯</i><q>${x.d}</q></div></div>`).join('')}</div></div>`),
-  docs: ([src, sum, hub, rel, gr]) => { const lk = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="mono" style="display:inline-block;padding:3px 10px;border-radius:7px;background:#FFF0E8;color:#B4552B;font-size:17px;font-weight:700;margin-right:6px">$&</span>');
-    return at(44, 54, 304, 290, 0, 'cell box', '')
-      + at(68, 96, 256, 0, 0, '', `<strong style="font-size:25px">${src.t}</strong>`)
-      + at(68, 176, 256, 128, 0, 'cell paper', `<div style="padding:16px 18px;text-align:left;width:100%;font-size:17px;line-height:1.55"><div style="font-weight:600;color:var(--ink)">${src.e}</div><div style="color:var(--sub);margin-top:4px">${src.d}</div></div>`)
-      + at(44, 412, 304, 290, 1, 'cell fill box', '')
-      + at(68, 454, 256, 0, 1, '', `<strong style="font-size:25px">${sum.t}</strong>`)
-      + at(68, 534, 256, 128, 1, 'cell paper', `<div style="padding:16px 18px;text-align:left;width:100%;font-size:17px;line-height:1.6"><div style="color:var(--ink);margin-bottom:8px">${sum.e}</div>${lk(sum.d)}</div>`)
-      + at(382, 54, 436, 648, 2, 'cell best box', '')
-      + at(406, 78, 388, 90, 2, 'on', `<div style="text-align:center"><em style="display:block;font-size:16px;opacity:.85">${hub.e}</em><strong style="font-size:38px">${hub.t}</strong></div>`)
-      + hub.d.split(';;').map((r, i) => { const [k, v] = r.split('|'); return at(406, 184 + i * 124, 388, 108, 2, 'cell paper', `<div style="padding:14px 22px;text-align:left;width:100%"><b style="display:block;font-size:15px;color:var(--blue);margin-bottom:6px">${k}</b><div style="font-size:19px;font-weight:600;color:var(--ink)">${lk(v)}</div></div>`); }).join('')
-      + at(852, 54, 304, 290, 3, 'cell fill box', '')
-      + at(876, 96, 256, 0, 3, '', `<strong style="font-size:25px">${rel.t}</strong>`)
-      + at(876, 162, 256, 152, 3, 'cell paper', `<div style="padding:12px 16px;width:100%;display:flex;flex-direction:column;gap:8px">${rel.d.split(';;').map((x) => `<div style="background:#FFF0E8;color:#B4552B;padding:5px 12px;border-radius:7px;font-size:17px;font-weight:700;text-align:left" class="mono">${x}</div>`).join('')}</div>`)
-      + at(852, 412, 304, 290, 4, 'cell only box', '')
-      + at(876, 454, 256, 0, 4, '', `<strong style="font-size:25px;color:#B4552B">${gr.t}</strong>`)
-      + at(876, 534, 256, 128, 4, 'cell paper', `<div style="padding:16px 18px;text-align:left;width:100%;font-size:17px;line-height:1.65;color:var(--ink)">${gr.d.replace(';;', '<br>')}</div>`); },
+  docs: ([src, sum, hub, rel, gr]) => { const lk = (s) => s.replace(/\[\[[^\]]+\]\]/g, '<span class="mono" style="display:inline-block;padding:4px 12px;border-radius:8px;background:#FFF0E8;color:#B4552B;font-size:20px;font-weight:700;margin:0 4px">$&</span>');
+    return at(32, 36, 316, 326, 0, 'cell box', '')
+      + at(52, 66, 276, 46, 0, '', `<div style="text-align:center"><strong style="font-size:29px">${src.t}</strong></div>`)
+      + at(52, 134, 276, 200, 0, 'cell paper', `<div style="padding:18px;text-align:center;width:100%"><div style="font-size:23px;font-weight:700;color:var(--ink)">${src.e}</div><div style="font-size:20px;color:var(--sub);margin-top:10px">${src.d}</div></div>`)
+      + at(32, 398, 316, 326, 1, 'cell fill box', '')
+      + at(52, 428, 276, 46, 1, '', `<div style="text-align:center"><strong style="font-size:29px">${sum.t}</strong></div>`)
+      + at(52, 496, 276, 200, 1, 'cell paper', `<div style="padding:18px;text-align:center;width:100%"><div style="font-size:20px;color:var(--ink);margin-bottom:14px">${sum.e}</div>${lk(sum.d)}</div>`)
+      + at(372, 36, 456, 688, 2, 'cell best box', '')
+      + at(394, 56, 412, 86, 2, 'on', `<div style="text-align:center"><em style="display:block;font-size:18px;opacity:.9">${hub.e}</em><strong style="font-size:42px">${hub.t}</strong></div>`)
+      + hub.d.split(';;').map((r, i) => { const [k, v] = r.split('|'), hs = [142, 114, 114, 114], ys = [158, 314, 442, 570]; return at(394, ys[i], 412, hs[i], 2, 'cell paper', `<div style="padding:12px 18px;text-align:center;width:100%"><b style="display:block;font-size:17px;color:var(--blue);margin-bottom:6px">${k}</b><div style="font-size:${i === 0 ? 19 : 21}px;font-weight:600;color:var(--ink);line-height:1.45">${lk(v)}</div></div>`); }).join('')
+      + at(852, 36, 316, 326, 3, 'cell fill box', '')
+      + at(872, 66, 276, 46, 3, '', `<div style="text-align:center"><strong style="font-size:29px">${rel.t}</strong></div>`)
+      + at(872, 134, 276, 200, 3, 'cell paper', `<div style="padding:14px 18px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px">${rel.d.split(';;').map((x) => `<div style="width:100%;background:#FFF0E8;color:#B4552B;padding:7px 12px;border-radius:8px;font-size:20px;font-weight:700;text-align:center" class="mono">${x}</div>`).join('')}</div>`)
+      + at(852, 398, 316, 326, 4, 'cell only box', '')
+      + at(872, 428, 276, 46, 4, '', `<div style="text-align:center"><strong style="font-size:29px;color:#B4552B">${gr.t}</strong></div>`)
+      + at(872, 496, 276, 200, 4, 'cell paper', `<div style="padding:18px;text-align:center;width:100%;font-size:21px;font-weight:600;line-height:1.65;color:var(--ink)">${gr.d.replace(';;', '<br>')}</div>`); },
   graph: ([a, b, c], w) => { const N = [[360, 380, 76], [600, 250, 58], [150, 220, 54], [170, 570, 54], [570, 580, 64], [390, 120, 48]].map((n, i) => [...n, w[i]]), E = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 4], [2, 5], [1, 5]];
     const line = ([p, q], s) => `<path d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}" style="stroke:${s ? 'var(--orange);stroke-width:10' : '#8FA6B8;stroke-width:4'}"/>`, ball = ([x, y, R, s], on) => `<circle cx="${x}" cy="${y}" r="${R}" stroke-width="4" fill="${on ? 'var(--blue)' : '#fff'}"/><text x="${x}" y="${y + (s.length > 4 ? 7 : 9)}" ${on ? 'style="fill:#fff;font-size:32px"' : s.length > 4 ? 'style="font-size:21px"' : ''}>${s}</text>`;
     return draw(2, E.map((e) => line(e)).join('')) + draw(1, line([0, 1], true) + ball(N[1])) + draw(2, N.slice(2).map((n) => ball(n)).join('')) + draw(0, ball(N[0], true))
@@ -1519,7 +1519,7 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
     const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal);
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
     const rows = lis.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td><td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join('');
-    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><table><thead><tr><th class="c" style="width:96px">연번</th><th class="c" style="width:150px">분류</th><th>내용</th><th class="c" style="width:170px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`;
+    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><table><thead><tr><th class="c" style="width:96px">연번</th><th class="c" style="width:168px">데이터 유형</th><th>내용</th><th class="c" style="width:170px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`;
   } else if ('cover' in s.dataset) {
     const parts = open.filter((a) => a.dataset.group === part.dataset.group && !('head' in a.dataset));
     box.className = 'part'; box.innerHTML = `<div><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><div class="rows${(s.querySelectorAll('li').length || own.length) > 4 ? ' many' : ''}">${listed || ( part.dataset.group ? parts.map((a) => item(a.children[0], [a.dataset.title, a.dataset.sub])).join('') : own.map((e) => item(e, name(e))).join(''))}</div>`;
