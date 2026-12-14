@@ -36,6 +36,12 @@ nav a { display:flex; align-items:center; gap:10px; min-height:40px; padding:6px
 nav h1 a { min-height:54px; border:2px solid var(--ink); font:inherit; } nav h1 img { width:32px; flex:none; }
 nav .part-nav { --c:var(--blue); margin-bottom:6px; padding:4px; border-radius:var(--r-md); } nav .part-nav.on { background:color-mix(in srgb,var(--c) 13%,#fff); }
 nav .head { font-weight:700; } nav .head i { flex:none; width:28px; height:28px; display:grid; place-items:center; border-radius:8px; background:var(--c); color:#fff; font-style:normal; font-size:16px; }
+nav .fold-btn { flex:none; margin-left:auto; width:26px; height:26px; padding:0; border:0; border-radius:6px; background:transparent; color:var(--sub); display:grid; place-items:center; }
+nav .fold-btn:hover { background:color-mix(in srgb,var(--ink) 10%,transparent); color:var(--ink); }
+nav .head[aria-current] .fold-btn { color:rgba(255,255,255,.85); } nav .head[aria-current] .fold-btn:hover { background:rgba(255,255,255,.18); color:#fff; }
+nav .fold-btn svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s; }
+nav .part-nav.fold .fold-btn svg { transform:rotate(-90deg); }
+nav .part-nav.fold .sub { display:none; }
 nav .sub { min-height:36px; margin:2px 0 0 38px; font-size:16px; }
 nav a:hover { background:color-mix(in srgb,var(--c,var(--ink)) 12%,#fff); } nav .on a:hover { background:#fff; }
 nav a[aria-current], nav .on a[aria-current]:hover { background:var(--c,var(--ink)); color:#fff; } nav .head[aria-current] i { background:#fff; color:var(--c); }
@@ -1405,11 +1411,20 @@ function show(next, prev) {
   const open = arts.filter((a) => !OS.includes(a.dataset.tab) || a.dataset.tab === tab), listed = open.filter((a) => !('home' in a.dataset));   // 이전/다음은 고른 운영 체제만 지난다
   path = acts.filter((a) => open.includes(a.s.parentElement)); document.body.classList.toggle('at-home', 'home' in s.dataset);
   $('#title').innerHTML = 'cover' in s.dataset || 'home' in s.dataset ? '' : s.querySelector('h2').innerHTML;
-  const box = []; $('nav h1 a').toggleAttribute('aria-current', 'home' in s.dataset);   // 왼쪽 목차: 번호 색은 하나로 쓴다
+  const box = [], folded = (() => { try { return new Set(JSON.parse(keep('fold') ?? '[]')); } catch { return new Set(); } })(); $('nav h1 a').toggleAttribute('aria-current', 'home' in s.dataset);   // 왼쪽 목차: 번호 색은 하나로 쓴다
   for (const a of listed.filter((a, i) => listed.findIndex((b) => b.dataset.title === a.dataset.title) === i)) {
     const {title, group: g} = a.dataset, e = link(a.children[0], title, title === part.dataset.title), no = a.children[0].dataset.cover; e.className = no ? 'head' : 'sub';
-    if (no) { const d = document.createElement('div'), i = document.createElement('i'); d.className = 'part-nav'; i.textContent = no; e.prepend(i); box.push(d); d.classList.toggle('on', title === part.dataset.title || !!g && g === part.dataset.group); }
+    if (no) { const d = document.createElement('div'), i = document.createElement('i'); d.className = 'part-nav'; d.dataset.no = no; i.textContent = no; e.prepend(i); box.push(d); d.classList.toggle('on', title === part.dataset.title || !!g && g === part.dataset.group); }
     box.at(-1).append(e);
+  }
+  for (const d of box) {
+    if (!d.querySelector('.sub')) continue;
+    const no = d.dataset.no, hd = d.querySelector('.head'), isFold = folded.has(no) && !d.classList.contains('on');
+    d.classList.toggle('fold', isFold);
+    const btn = Object.assign(document.createElement('button'), {type: 'button', className: 'fold-btn', innerHTML: '<svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>'});
+    btn.setAttribute('aria-expanded', String(!isFold)); btn.setAttribute('aria-label', isFold ? '하위 목차 펼치기' : '하위 목차 접기');
+    btn.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); const f = d.classList.toggle('fold'); btn.setAttribute('aria-expanded', String(!f)); btn.setAttribute('aria-label', f ? '하위 목차 펼치기' : '하위 목차 접기'); if (f) folded.add(no); else folded.delete(no); keep('fold', JSON.stringify([...folded])); };
+    hd.append(btn);
   }
   const trackable = open.flatMap((a) => steps(a)).filter((e) => !('empty' in e.dataset)), readAll = seen(), doneAll = trackable.filter((e) => readAll.has(e.id)).length, pct = trackable.length ? Math.round(doneAll / trackable.length * 100) : 0;
   const prog = document.createElement('div'); prog.className = 'nav-prog';
