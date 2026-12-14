@@ -179,6 +179,7 @@ header:has(+ #order:not(:empty)) { border-radius:var(--r-md) var(--r-md) 0 0; bo
 :is(#say,#order,.scene) q { quotes:none; cursor:copy; padding:3px 4px 4px 9px; border-radius:8px; background:#DCE9F3; box-decoration-break:clone; -webkit-box-decoration-break:clone; line-height:1.75; }
 :is(#say,#order,.scene) q b { font-weight:inherit; white-space:nowrap; } :is(#say,#order,.scene) q a { display:inline-block; margin-left:8px; padding:4px 9px; border-radius:6px; background:var(--blue); color:#fff; font-size:.66em; vertical-align:.12em; }
 :is(#say,#order,.scene) q.done { background:#CDEBDB; } :is(#say,#order,.scene) q.done a { background:var(--ok); } :is(#say,#order,.scene) q a:hover { background:#174A70; } :is(#say,#order,.scene) q a:active { transform:scale(.92); }
+:is(#say,#order,.scene) q.url { cursor:pointer; } :is(#say,#order,.scene) q.url a { display:inline-flex; align-items:center; gap:4px; text-decoration:none; } :is(#say,#order,.scene) q.url a svg { width:.95em; height:.95em; stroke:currentColor; fill:none; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; }
 #say small[data-when] { margin:0 0 6px 50px; font-size:17px; color:var(--blue); font-weight:600; } #say small { display:block; margin:8px 0 0 50px; font-size:16px; color:var(--sub); white-space:pre-wrap; } #say .short { margin:8px 0 0 50px; font-size:16px; color:var(--sub); display:flex; align-items:center; gap:8px; }
 kbd { display:inline-block; font:inherit; font-size:.86em; line-height:1.3; padding:3px 11px; border:2px solid var(--ink); border-bottom-width:5px; border-radius:8px; background:#fff; color:var(--ink); white-space:nowrap; }
 #pace { position:relative; display:inline-block; } #speeds { position:absolute; left:0; bottom:calc(100% + 8px); z-index:5; display:grid; width:100%; padding:6px; border:2px solid var(--ink); border-radius:var(--r-sm); background:#fff; } #speeds[hidden] { display:none; }
@@ -2434,9 +2435,22 @@ function start(prev) {
   T.end = Math.max((T.key < 99 ? T.key : T.typed) + .8, $('#guide').hidden ? 0 : T.there + 1.3); t = 0;
   fill($('#was'), go ? prev.end : a.shot ?? ''); fill($('#now'), a.shot ?? ''); fill($('#typed'), a.typed ?? ''); fill($('#then'), a.then ?? '');
 }
-function copyable(root) {   // q를 누르면 복사한다
+const URL_Q = /^(?:https?:\/\/)?(?:obsidian\.md|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|kr|dev|ai|io|net|co|go|edu|gov))(?:\/[^\s]*)?$/i;
+function copyable(root) {   // q가 URL이면 새 탭으로 열고, 그 외에는 누르면 복사한다
   for (const q of root.querySelectorAll('q')) {
-    const text = q.textContent, b = Object.assign(document.createElement('a'), {textContent: '복사', tabIndex: 0, role: 'button'}), lines = text.split('\n').map((ln) => ln.split(' ').map((x) => Object.assign(document.createElement('b'), {textContent: x})));
+    const text = q.textContent.trim(), isUrl = URL_Q.test(text);
+    const lines = text.split('\n').map((ln) => ln.split(' ').map((x) => Object.assign(document.createElement('b'), {textContent: x})));
+    if (isUrl) {
+      const href = /^https?:\/\//i.test(text) ? text : 'https://' + text;
+      const b = Object.assign(document.createElement('a'), {href, target: '_blank', rel: 'noopener'});
+      b.innerHTML = '열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg>';
+      q.classList.add('url'); lines.at(-1).at(-1).append(b);
+      q.replaceChildren(...lines.flatMap((w, r) => [...(r ? [document.createElement('br')] : []), ...w.flatMap((x, i) => i ? [' ', x] : [x])]));
+      b.onclick = (e) => e.stopPropagation();
+      q.onclick = (e) => { if (e.target.closest('a') === b) return; e.stopPropagation(); b.click(); };
+      continue;
+    }
+    const b = Object.assign(document.createElement('a'), {textContent: '복사', tabIndex: 0, role: 'button'});
     lines.at(-1).at(-1).append(b); q.replaceChildren(...lines.flatMap((w, r) => [...(r ? [document.createElement('br')] : []), ...w.flatMap((x, i) => i ? [' ', x] : [x])])); if (q.nextSibling) { const s = q.nextSibling.textContent, m = s.match(/^[을를]/); if (m) { q.nextSibling.textContent = s.slice(1); const g = document.createElement('b'); g.style.cssText = 'font-weight:inherit;white-space:nowrap'; q.after(m[0]); } }
     const copy = async () => { try { await navigator.clipboard.writeText(text); toast('복사 완료!'); } catch { const s = document.createRange(); s.setStart(q, 0); s.setEndBefore(b); getSelection().removeAllRanges(); getSelection().addRange(s); toast(/Mac/.test(navigator.platform) ? 'Cmd+C를 눌러 복사' : 'Ctrl+C를 눌러 복사', false); } q.classList.add('done'); setTimeout(() => q.classList.remove('done'), 1600); };
     q.onclick = (e) => { e.stopPropagation(); copy(); }; b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); copy(); } };
