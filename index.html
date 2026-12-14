@@ -1456,7 +1456,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 가공</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="점검" data-tool="Python · DuckDB" data-to="prep1-00">결측값과 중복 확인</li>
+    <li data-cat="점검" data-tool="Python" data-to="prep1-00">결측값과 중복 확인</li>
     <li data-cat="정제" data-tool="Python" data-to="prep2-00">데이터 정제</li>
     <li data-cat="형태소" data-tool="Kiwi" data-to="prep3-00">형태소 분석</li>
     <li data-cat="형태소" data-tool="Kiwi" data-to="prep4-00">사용자 사전 등록과 형태소 재분석</li>
@@ -1474,7 +1474,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="prep1-01" data-stop="품질 점검" data-pic="icon:search">
   <h2>결측값·중복·인코딩 현황 점검</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1012 28" data-text="44 156 952 28" data-typed="t:p1_scan" data-n="47"><q>수집한 데이터에서 결측값, 인코딩 깨짐, 중복 문서, 날짜 누락을 점검해 요약해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1108 28" data-text="44 156 1048 28" data-typed="t:p1_scan" data-n="56"><q>수집한 CSV·Excel 파일에서 결측값, 인코딩 깨짐, 중복 문서, 날짜 누락을 점검해 요약해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:p1_scan_run" data-at="14 202 1150 92">[예시] 품질 점검 결과 확인하기</p>
   <aside><b>왜 점검부터 하나요?</b>빈 문서나 중복 기사가 섞인 채 분석하면 빈도와 통계가 왜곡됩니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
@@ -1536,8 +1536,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 <section id="prep3-02" data-stop="전체 분석" data-pic="icon:loop">
-  <h2>전체 형태소 분석과 Parquet 저장</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1060 28" data-text="44 156 1000 28" data-typed="t:p3_all" data-n="53"><q>전체 정제본을 Kiwi로 형태소 분석해 문서별 형태소 열을 추가한 Parquet으로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <h2>전체 형태소 분석과 CSV 저장</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 988 28" data-text="44 156 928 28" data-typed="t:p3_all" data-n="48"><q>전체 정제본을 Kiwi로 형태소 분석해 문서별 형태소 열을 추가한 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:p3_all_run" data-at="14 202 1150 92">[예시] 전체 분석과 저장 확인하기</p>
   <aside><b>참고</b>원본·정제본·형태소 열을 함께 저장하면 이후 분석 도구와 바로 연동됩니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
