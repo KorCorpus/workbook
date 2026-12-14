@@ -983,7 +983,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
   <ul>
     <li data-cat="OCR" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출하기</li>
-    <li data-cat="API" data-to="yt-00">YouTube Data API로 댓글과 메타데이터 수집하기</li>
+    <li data-cat="API" data-to="yt-00">Google YouTube Data API로 댓글과 메타데이터 수집하기</li>
     <li data-cat="[분류]">[사례 3 내용]</li>
     <li data-cat="[분류]">[사례 4 내용]</li>
     <li data-cat="[분류]">[사례 5 내용]</li>
@@ -1041,25 +1041,25 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 </article>
-<article data-title="YouTube Data API" data-group="데이터 수집">
+<article data-title="Google YouTube Data API" data-group="데이터 수집">
 
 <section id="yt-00" data-list>
-  <h2>YouTube Data API 실습<span>전체 목록</span></h2>
+  <h2>Google YouTube Data API 실습<span>전체 목록</span></h2>
   <p data-do="menu"></p>
 </section>
 
 <section id="yt-01" data-stop="API 키 준비" data-pic="icon:plug">
-  <h2>YouTube API 키 발급과 저장</h2>
-  <p data-do="click" data-shot="yt-gcloud" data-at="969 90 191 36"><q>console.cloud.google.com</q>에서 ‘YouTube Data API v3’ 사용 설정 후 <i class="ui btn">+ CREATE CREDENTIALS</i> 클릭</p>
+  <h2>Google YouTube Data API 키 발급과 저장</h2>
+  <p data-do="click" data-shot="yt-gcloud" data-at="969 90 191 36"><q>console.cloud.google.com</q>에서 ‘Google YouTube Data API v3’ 사용 설정 후 <i class="ui btn">+ CREATE CREDENTIALS</i> 클릭</p>
   <p data-do="click" data-shot="yt-gcloud" data-at="1057 283 56 29">발급된 API 키 옆 <i class="ui btn">Copy</i> 클릭</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1157 28" data-text="44 156 1097 28" data-typed="t:yt_env" data-n="67"><q>프로젝트 루트 폴더에 .env 파일을 만들어 YOUTUBE_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>할당량은 얼마인가요?</b>YouTube Data API v3는 하루 10,000 unit까지 무료입니다.<br>API 키는 반드시 ‘.gitignore’에 등록해 외부 유출을 막으세요.</aside>
+  <aside><b>할당량은 얼마인가요?</b>Google YouTube Data API v3는 하루 10,000 unit까지 무료입니다.<br>API 키는 반드시 ‘.gitignore’에 등록해 외부 유출을 막으세요.</aside>
   <p data-do="look" data-shot="yt-env-edit" data-at="286 90 914 31">VS Code에서 ‘.env’에 ‘YOUTUBE_API_KEY=’와 키를 붙여넣기 후 저장</p>
 </section>
 
 <section id="yt-02" data-stop="영상 선정" data-pic="icon:search">
   <h2>대상 영상 목록 수집</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:yt_vid" data-n="59"><q>YouTube Data API로 국립국어원 채널 최근 영상 5개의 제목, 게시일, 영상 ID를 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1169 28" data-text="44 156 1109 28" data-typed="t:yt_vid" data-n="66"><q>Google YouTube Data API로 국립국어원 채널 최근 영상 5개의 제목, 게시일, 영상 ID를 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:yt_vid_run" data-at="14 202 1150 132">[예시] 영상 목록 5건과 수집 조건 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.<br>검색어, 채널, 기간 같은 수집 조건도 메타데이터로 함께 남기세요.</aside>
 </section>
