@@ -1450,10 +1450,185 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 </article>
-<article data-title="데이터 가공">
-<section id="part-5" data-cover="5" data-table data-soon="준비 중...">
+<article data-title="데이터 가공" data-group="데이터 가공" data-head>
+<section id="part-5" data-cover="5" data-table data-col2="단계">
   <h2>데이터 가공</h2>
   <p data-do="menu"></p>
+  <ul>
+    <li data-cat="점검" data-tool="Python · DuckDB" data-to="prep1-00">결측값과 중복 확인</li>
+    <li data-cat="정제" data-tool="Python" data-to="prep2-00">데이터 정제</li>
+    <li data-cat="형태소" data-tool="Kiwi" data-to="prep3-00">형태소 분석</li>
+    <li data-cat="형태소" data-tool="Kiwi" data-to="prep4-00">사용자 사전 등록과 형태소 재분석</li>
+    <li data-cat="주석" data-tool="korean-corpus-tools" data-to="prep5-00">LLM 보조 주석</li>
+    <li data-cat="구조화" data-tool="Obsidian · Graphify" data-to="prep6-00">지식 그래프 구축</li>
+  </ul>
+</section>
+</article>
+<article data-title="결측값과 중복 확인" data-group="데이터 가공">
+
+<section id="prep1-00" data-list>
+  <h2>결측값과 중복 확인<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="prep1-01" data-stop="품질 점검" data-pic="icon:search">
+  <h2>결측값·중복·인코딩 현황 점검</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1012 28" data-text="44 156 952 28" data-typed="t:p1_scan" data-n="47"><q>수집한 데이터에서 결측값, 인코딩 깨짐, 중복 문서, 날짜 누락을 점검해 요약해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p1_scan_run" data-at="14 202 1150 92">[예시] 품질 점검 결과 확인하기</p>
+  <aside><b>왜 점검부터 하나요?</b>빈 문서나 중복 기사가 섞인 채 분석하면 빈도와 통계가 왜곡됩니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep1-02" data-stop="이상치 분리" data-pic="icon:rules">
+  <h2>원본 보존과 이상 데이터 분리</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:p1_fix" data-n="46"><q>원본은 유지하고, 결측·중복 행을 분리해 점검 로그와 정제 대상 목록을 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p1_fix_run" data-at="14 202 1150 92">[예시] 분리 결과와 로그 확인하기</p>
+  <aside><b>참고</b>원본은 절대 수정하지 않고, 제외한 문서 ID와 사유를 로그로 남깁니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep1-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>점검 요약 확인과 정리</h2>
+  <p data-do="look" data-shot="prep1-result" data-at="28 80 1144 98">[예시] 결측값과 중복 점검 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="데이터 정제" data-group="데이터 가공">
+
+<section id="prep2-00" data-list>
+  <h2>데이터 정제<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="prep2-01" data-stop="1% 표본 테스트" data-pic="icon:rules">
+  <h2>1% 표본으로 정제 규칙 검증</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:p2_t1" data-n="53"><q>1% 표본으로 HTML 태그, 언론사 꼬리말, 불필요한 기호를 제거하고 정제 전후를 대조해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p2_t1_run" data-at="14 202 1150 92">[예시] 표본 정제 전후 대조 확인하기</p>
+  <aside><b>왜 1%로 먼저 확인하나요?</b>정규식 실수로 본문이 잘리는 문제를 전체 실행 전에 막기 위해서입니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep2-02" data-stop="전체 정제" data-pic="icon:loop">
+  <h2>전체 적용과 규칙 기록</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:p2_all" data-n="45"><q>확정한 정제 규칙을 전체 데이터에 적용하고 원본·정제본 차이를 기록해 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p2_all_run" data-at="14 202 1150 92">[예시] 전체 정제 완료 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep2-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>정제 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="prep2-result" data-at="28 80 1144 98">[예시] 데이터 정제 전후 대조 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="형태소 분석" data-group="데이터 가공">
+
+<section id="prep3-00" data-list>
+  <h2>형태소 분석<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="prep3-01" data-stop="1% 표본 테스트" data-pic="icon:search">
+  <h2>Kiwi로 어절·형태소·기본형 비교</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 988 28" data-text="44 156 928 28" data-typed="t:p3_t1" data-n="48"><q>Kiwi로 1% 표본을 형태소 분석해 어절·형태소·기본형 단위 결과를 비교해 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p3_t1_run" data-at="14 202 1150 92">[예시] 단위별 분석 결과 확인하기</p>
+  <aside><b>왜 형태소 분석이 필요한가요?</b>한국어는 조사·어미가 붙어 어절만으로는 같은 단어를 하나로 묶기 어렵습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep3-02" data-stop="전체 분석" data-pic="icon:loop">
+  <h2>전체 형태소 분석과 Parquet 저장</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1060 28" data-text="44 156 1000 28" data-typed="t:p3_all" data-n="53"><q>전체 정제본을 Kiwi로 형태소 분석해 문서별 형태소 열을 추가한 Parquet으로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p3_all_run" data-at="14 202 1150 92">[예시] 전체 분석과 저장 확인하기</p>
+  <aside><b>참고</b>원본·정제본·형태소 열을 함께 저장하면 이후 분석 도구와 바로 연동됩니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep3-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>형태소 분석 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="prep3-result" data-at="28 80 1144 98">[예시] Kiwi 형태소 분석 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="사용자 사전 등록과 형태소 재분석" data-group="데이터 가공">
+
+<section id="prep4-00" data-list>
+  <h2>사용자 사전 등록과 형태소 재분석<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="prep4-01" data-stop="오분석 탐색" data-pic="icon:search">
+  <h2>쪼개진 신어·고유명사 오분석 탐색</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:p4_find" data-n="46"><q>형태소 분석 결과에서 쪼개진 신어, 고유명사, 복합어 오분석 후보를 찾아 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p4_find_run" data-at="14 202 1150 92">[예시] 오분석 후보 목록 확인하기</p>
+  <aside><b>왜 사용자 사전이 필요한가요?</b>신어·전문용어가 여러 조각으로 쪼개지면 빈도와 연어 분석 결과가 어긋납니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep4-02" data-stop="사전 등록·재분석" data-pic="icon:loop">
+  <h2>사용자 사전 등록 후 전체 재분석</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1108 28" data-text="44 156 1048 28" data-typed="t:p4_re" data-n="52"><q>확정한 어휘를 Kiwi 사용자 사전에 등록하고 전체 말뭉치를 재분석해 전후 차이를 비교해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p4_re_run" data-at="14 202 1150 92">[예시] 재분석과 전후 비교 확인하기</p>
+  <aside><b>참고</b>사용자 사전 파일(user_dict.tsv)을 Git으로 관리해야 분석을 재현할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep4-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>재분석 대조 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="prep4-result" data-at="28 80 1144 98">[예시] 사용자 사전 등록 및 재분석 대조 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="LLM 보조 주석" data-group="데이터 가공">
+
+<section id="prep5-00" data-list>
+  <h2>LLM 보조 주석<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="prep5-01" data-stop="명세와 표본 시험" data-pic="icon:rules">
+  <h2>주석 명세 작성과 용례 반복 시험</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:p5_pilot" data-n="61"><q>korean-corpus-tools로 주석 명세를 세우고 용례 20건에 LLM 보조 주석을 두 번 시험해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p5_pilot_run" data-at="14 202 1150 92">[예시] 파일럿 반복 판정과 공백 확인하기</p>
+  <aside><b>‘조항 없음’은 왜 중요한가요?</b>LLM이 명세에 없는 사례를 억지로 분류하지 않고 공백으로 드러내야 기준을 보완할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep5-02" data-stop="일치도 검증" data-pic="icon:loop">
+  <h2>사람의 독립 판정과 일치도 계산</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1072 28" data-text="44 156 1012 28" data-typed="t:p5_iaa" data-n="51"><q>사람의 독립 판정과 LLM 주석 결과를 대조해 일치도와 명세 공백(조항 없음)을 계산해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p5_iaa_run" data-at="14 202 1150 92">[예시] 일치도(Cohen’s κ)와 불일치 확인하기</p>
+  <aside><b>왜 사람의 독립 판정을 보호하나요?</b>‘korean-corpus-tools’의 Hook이 사람 판정 전에 LLM 답이 보이지 않게 막아 편향을 줄입니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep5-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>주석 검증 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="prep5-result" data-at="28 80 1144 98">[예시] LLM 보조 주석 및 일치도 검증 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="지식 그래프 구축" data-group="데이터 가공">
+
+<section id="prep6-00" data-list>
+  <h2>지식 그래프 구축<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="prep6-01" data-stop="개체·관계 추출" data-pic="icon:doc">
+  <h2>개체·개념 추출과 마크다운 문서화</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1072 28" data-text="44 156 1012 28" data-typed="t:p6_ext" data-n="53"><q>가공한 말뭉치에서 핵심 개체, 개념, 관계를 추출해 Obsidian 마크다운 문서로 정리해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p6_ext_run" data-at="14 202 1150 92">[예시] 개체·관계 문서 생성 확인하기</p>
+  <aside><b>참고</b>각 노드 문서에 원문 출처와 문서 ID를 함께 남겨 근거를 추적할 수 있게 합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep6-02" data-stop="그래프 생성" data-pic="icon:graph">
+  <h2>Graphify로 지식 그래프 생성</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 193 28" data-text="44 156 133 28" data-typed="t:p6_graph" data-n="11"><q>/graphify .</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:p6_graph_run" data-at="14 202 1150 92">[예시] 노드·엣지·군집 탐지 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="prep6-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>지식 그래프 요약 확인과 정리</h2>
+  <p data-do="look" data-shot="prep6-result" data-at="28 80 1144 98">[예시] 지식 그래프 구축 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
 </article>
@@ -1749,7 +1924,8 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
   if ('table' in s.dataset) {
     const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal), hasTool = lis.some((e) => e.dataset.tool);
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
-    const mkTbl = (arr) => { const rows = arr.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join(''); return `<table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">데이터 유형</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`; };
+    const col2 = s.dataset.col2 ?? '데이터 유형';
+    const mkTbl = (arr) => { const rows = arr.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join(''); return `<table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">${col2}</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`; };
     const secs = [...new Set(lis.map((e) => e.dataset.sec).filter(Boolean))];
     const body = !lis.length ? `<div class="soon-box">${s.dataset.soon ?? '준비 중...'}</div>` : secs.length ? secs.map((g, gi) => `<h3${gi ? ' class="sub2"' : ''}>${g}</h3>${mkTbl(lis.filter((e) => e.dataset.sec === g))}`).join('') : mkTbl(lis);
     box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div>${body}`;
