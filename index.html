@@ -1018,6 +1018,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="국가법령정보 Open API" data-to="law2-00">국가 법령 정보 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="위키백과 API" data-to="wiki-00">개념 문서 수집</li>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="KCI Open API" data-to="sch-00">학술 논문 서지 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="KMDB Open API" data-to="kmdb-00">한국 영화 정보 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="TMDB API" data-to="tmdb-00">영화 리뷰와 평점 수집</li>
     <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="Upstage API" data-to="col-00">OCR</li>
     <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
   </ul>
@@ -1351,6 +1353,70 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 <section id="aihub-03" data-stop="결과와 정리" data-pic="icon:chart">
   <h2>수집 결과 확인과 정리</h2>
   <p data-do="look" data-shot="aihub-result" data-at="28 80 1144 98">[예시] AI Hub 데이터셋 구성 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="KMDB Open API" data-group="데이터 수집">
+
+<section id="kmdb-00" data-list>
+  <h2>KMDB Open API 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="kmdb-01" data-stop="API 키 준비" data-pic="icon:plug">
+  <h2>KMDB 인증키 발급과 저장</h2>
+  <p data-do="click" data-shot="kmdb-portal" data-at="1044 100 108 43">웹에서 <q>kmdb.or.kr</q> 회원 가입 후 고객서비스 &gt; 오픈API안내에서 <i class="ui btn">인증키 신청</i> 클릭</p>
+  <aside><b>신청 절차(웹에서 직접 진행)</b>활용 목적을 입력해 신청합니다.<br>관리자 승인(1~2일 소요) 후 마이페이지에서 인증키를 확인할 수 있습니다.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1120 28" data-text="44 156 1060 28" data-typed="t:kmdb_env" data-n="64"><q>프로젝트 루트 폴더에 .env 파일을 만들어 KMDB_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>인증키는 직접 붙여넣기</b>발급받은 인증키는 웹에서 복사해 ‘.env’ 파일의 ‘KMDB_API_KEY=’ 뒤에 직접 붙여넣고 저장합니다.</aside>
+</section>
+
+<section id="kmdb-02" data-stop="테스트와 수집" data-pic="icon:loop">
+  <h2>10편 테스트 후 조건별 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1108 28" data-text="44 156 1048 28" data-typed="t:kmdb_t1" data-n="59"><q>KMDB Open API로 최근 한국 영화 10편의 제목, 감독, 장르, 줄거리를 테스트 수집해 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:kmdb_t1_run" data-at="14 202 1150 92">[예시] 테스트 수집 응답 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1036 28" data-text="44 156 976 28" data-typed="t:kmdb_all" data-n="56"><q>2020~2026년 개봉 한국 영화 200편의 줄거리와 키워드를 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:kmdb_all_run" data-at="14 202 1150 92">[예시] 전체 수집 결과 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="kmdb-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="kmdb-result" data-at="28 80 1144 98">[예시] 한국 영화 정보 수집 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="TMDB API" data-group="데이터 수집">
+
+<section id="tmdb-00" data-list>
+  <h2>TMDB API 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="tmdb-01" data-stop="API 키 준비" data-pic="icon:plug">
+  <h2>TMDB API 키 발급과 저장</h2>
+  <p data-do="click" data-shot="tmdb-portal" data-at="1044 100 108 43">웹에서 <q>themoviedb.org</q> 로그인 후 설정 &gt; API에서 <i class="ui btn">API 키 요청</i> 클릭</p>
+  <aside><b>신청 절차(웹에서 직접 진행)</b>회원 가입 후 API 메뉴에서 ‘Developer’를 선택해 무료 API 키와 읽기 토큰을 발급받습니다.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1120 28" data-text="44 156 1060 28" data-typed="t:tmdb_env" data-n="64"><q>프로젝트 루트 폴더에 .env 파일을 만들어 TMDB_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>API 키는 직접 붙여넣기</b>발급받은 키를 ‘.env’ 파일의 ‘TMDB_API_KEY=’ 뒤에 직접 붙여넣고 저장합니다.</aside>
+</section>
+
+<section id="tmdb-02" data-stop="테스트와 수집" data-pic="icon:loop">
+  <h2>1편 테스트 후 리뷰·평점 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1012 28" data-text="44 156 952 28" data-typed="t:tmdb_t1" data-n="51"><q>TMDB API로 영화 1편의 한국어 줄거리, 평점, 사용자 리뷰를 테스트 수집해 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:tmdb_t1_run" data-at="14 202 1150 92">[예시] 테스트 수집 응답 확인하기</p>
+  <aside><b>한국어 리뷰가 비어 있을 수 있나요?</b>네. 한국어 리뷰가 적은 영화는 언어 필터를 빼고 전체 리뷰를 받아 ‘iso_639_1’ 필드로 분류할 수 있습니다.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 928 28" data-text="44 156 868 28" data-typed="t:tmdb_all" data-n="47"><q>선정한 영화 30편의 메타데이터, 평점, 리뷰를 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:tmdb_all_run" data-at="14 202 1150 92">[예시] 전체 수집 결과 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="tmdb-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="tmdb-result" data-at="28 80 1144 98">[예시] 영화 리뷰·평점 수집 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
