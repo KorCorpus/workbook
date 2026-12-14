@@ -145,6 +145,9 @@ header:has(+ #order:not(:empty)) { border-radius:var(--r-md) var(--r-md) 0 0; bo
 .part > .rows { padding:50px 60px 50px 20px; justify-content:center; gap:12px; } .rows a { display:flex; align-items:baseline; gap:20px; padding:26px 30px; font-size:34px; } .rows a span { margin-left:auto; font-size:24px; } .rows.many { gap:10px; } .rows.many > * { padding:11px 24px; font-size:26px; } .rows.many span { font-size:21px; } .soon { display:flex; align-items:baseline; gap:20px; border:3px dashed #77818A; border-radius:var(--r-md); color:#E6E8EA; } .soon b { font-weight:600; } .soon span { margin-left:auto; color:#B9C0C6; } .soon em { font-style:normal; font-size:17px; padding:3px 10px; border-radius:var(--r-pill); background:#414950; color:#E6E8EA; }
 .part-tbl { padding:24px 32px 28px; display:flex; flex-direction:column; gap:18px; }
 .part-tbl .head { flex:none; height:84px; padding:0 28px; border-radius:var(--r-lg); background:var(--ink); color:#fff; display:flex; align-items:center; gap:18px; } .part-tbl .head i { font-style:normal; font-size:48px; line-height:1; font-weight:700; color:var(--orange); } .part-tbl .head strong { font-size:32px; font-weight:700; } .part-tbl .head img { width:54px; margin-left:auto; }
+.part-tbl h3 { margin:6px 0 -8px; font-size:19px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px; }
+.part-tbl h3::before { content:""; width:6px; height:18px; border-radius:3px; background:var(--blue); }
+.part-tbl h3.sub2::before { background:var(--orange); }
 .part-tbl table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:2px solid var(--ink); border-radius:var(--r-md); overflow:hidden; }
 .part-tbl th { padding:13px 14px; background:var(--ink); color:#fff; font-size:15px; font-weight:700; text-align:center; white-space:nowrap; } .part-tbl td { padding:13px 14px; font-size:16px; border-top:1px solid #E2E6EA; vertical-align:middle; text-align:center; } .part-tbl td.c { white-space:nowrap; } .part-tbl tbody tr:nth-child(even) td { background:var(--surface); } .part-tbl tbody tr:hover td { background:var(--orange-bg); } .part-tbl .c { text-align:center; } .part-tbl .no { font-weight:700; color:var(--blue); font-variant-numeric:tabular-nums; }
 #cards .part-tbl .go { display:inline-grid; place-items:center; width:96px; height:36px; border:2px solid var(--ink); border-radius:var(--r-sm); background:#fff; color:var(--ink); font-size:14px; font-weight:600; } #cards .part-tbl .go:hover { border-color:var(--orange); background:var(--orange); color:#fff; } .part-tbl .wait { display:inline-grid; place-items:center; width:96px; height:36px; border:2px dashed #B9C3CB; border-radius:var(--r-sm); color:var(--sub); font-size:14px; font-weight:600; }
@@ -986,16 +989,16 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="텍스트·이미지" data-tool="Upstage API" data-to="col-00">OCR</li>
-    <li data-cat="텍스트" data-tool="Google YouTube Data API" data-to="yt-00">댓글 수집</li>
-    <li data-cat="텍스트" data-tool="공공데이터포털 Open API" data-to="pub-00">공공 데이터 수집</li>
-    <li data-cat="텍스트" data-tool="열린국회정보 Open API" data-to="law-00">국회 회의록 수집</li>
-    <li data-cat="텍스트" data-tool="국가법령정보 Open API" data-to="law2-00">국가 법령 정보 수집</li>
-    <li data-cat="텍스트" data-tool="위키백과 API" data-to="wiki-00">개념 문서 수집</li>
-    <li data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
-    <li data-cat="텍스트" data-tool="KCI Open API" data-to="sch-00">학술 논문 서지 수집</li>
-    <li data-cat="멀티모달" data-tool="모두의 말뭉치 Open API" data-to="modu-00">모두의 말뭉치 수집</li>
-    <li data-cat="멀티모달" data-tool="AI Hub CLI" data-to="aihub-00">AI 학습용 데이터 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="Google YouTube Data API" data-to="yt-00">댓글 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="공공데이터포털 Open API" data-to="pub-00">공공 데이터 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="열린국회정보 Open API" data-to="law-00">국회 회의록 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="국가법령정보 Open API" data-to="law2-00">국가 법령 정보 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="위키백과 API" data-to="wiki-00">개념 문서 수집</li>
+    <li data-sec="현대 자료" data-cat="텍스트" data-tool="KCI Open API" data-to="sch-00">학술 논문 서지 수집</li>
+    <li data-sec="현대 자료" data-cat="멀티모달" data-tool="모두의 말뭉치 Open API" data-to="modu-00">모두의 말뭉치 수집</li>
+    <li data-sec="현대 자료" data-cat="멀티모달" data-tool="AI Hub CLI" data-to="aihub-00">AI 학습용 데이터 수집</li>
+    <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
+    <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="Upstage API" data-to="col-00">OCR</li>
   </ul>
 </section>
 </article>
@@ -1618,8 +1621,10 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
   if ('table' in s.dataset) {
     const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal), hasTool = lis.some((e) => e.dataset.tool);
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
-    const rows = lis.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join('');
-    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">데이터 유형</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const mkTbl = (arr) => { const rows = arr.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join(''); return `<table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">데이터 유형</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`; };
+    const secs = [...new Set(lis.map((e) => e.dataset.sec).filter(Boolean))];
+    const body = secs.length ? secs.map((g, gi) => `<h3${gi ? ' class="sub2"' : ''}>${g}</h3>${mkTbl(lis.filter((e) => e.dataset.sec === g))}`).join('') : mkTbl(lis);
+    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div>${body}`;
   } else if ('cover' in s.dataset) {
     const parts = open.filter((a) => a.dataset.group === part.dataset.group && !('head' in a.dataset));
     box.className = 'part'; box.innerHTML = `<div><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><div class="rows${(s.querySelectorAll('li').length || own.length) > 4 ? ' many' : ''}">${listed || ( part.dataset.group ? parts.map((a) => item(a.children[0], [a.dataset.title, a.dataset.sub])).join('') : own.map((e) => item(e, name(e))).join(''))}</div>`;
