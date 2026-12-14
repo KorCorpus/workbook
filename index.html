@@ -1634,20 +1634,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 </article>
 <article data-title="데이터 분석" data-group="데이터 분석" data-head>
-<section id="part-6" data-cover="6" data-table data-col2="유형">
+<section id="part-6" data-cover="6" data-table data-col2="분석 유형">
   <h2>데이터 분석</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-sec="말뭉치언어학 기반 분석" data-cat="빈도·용례" data-tool="korean-corpus-tools" data-to="an1-00">빈도와 용례(KWIC) 분석</li>
-    <li data-sec="말뭉치언어학 기반 분석" data-cat="패턴·연어" data-tool="korean-corpus-tools" data-to="an2-00">패턴과 연어 네트워크 분석</li>
-    <li data-sec="말뭉치언어학 기반 분석" data-cat="핵심어·추이" data-tool="korean-corpus-tools" data-to="an3-00">핵심어와 시계열 추이 분석</li>
-    <li data-sec="말뭉치언어학 기반 분석" data-cat="사전 대조" data-tool="Corpus Lab · Python" data-to="an4-00">표준국어대사전·우리말샘 대조 분석</li>
-    <li data-sec="자연언어처리 기반 분석" data-cat="텍스트마이닝" data-tool="Python · BERTopic" data-to="an5-00">TF-IDF와 토픽 모델링</li>
-    <li data-sec="자연언어처리 기반 분석" data-cat="임베딩" data-tool="Hugging Face · Python" data-to="an6-00">워드·문장 임베딩과 의미 공간 분석</li>
-    <li data-sec="자연언어처리 기반 분석" data-cat="모델 추론" data-tool="Hugging Face" data-to="an7-00">파인튜닝 모델로 감성·개체명·분류 분석</li>
-    <li data-sec="AI 기반 분석" data-cat="질적·담화" data-tool="Claude Code · korean-corpus-tools" data-to="an8-00">LLM 기반 담화·화용·프레임 분석</li>
-    <li data-sec="AI 기반 분석" data-cat="반증·검토" data-tool="korean-corpus-tools" data-to="an9-00">대안 설명과 민감도 에이전트 검토</li>
-    <li data-sec="AI 기반 분석" data-cat="종합 보고" data-tool="Claude Code · HTML" data-to="an10-00">통합 분석 시각화 대시보드</li>
+    <li data-cat="말뭉치언어학 기반 분석" data-tool="korean-corpus-tools" data-to="an1-00">빈도와 용례(KWIC) 분석</li>
+    <li data-cat="말뭉치언어학 기반 분석" data-tool="korean-corpus-tools" data-to="an2-00">패턴과 연어 네트워크 분석</li>
+    <li data-cat="말뭉치언어학 기반 분석" data-tool="korean-corpus-tools" data-to="an3-00">핵심어와 시계열 추이 분석</li>
+    <li data-cat="말뭉치언어학 기반 분석" data-tool="Corpus Lab · Python" data-to="an4-00">표준국어대사전·우리말샘 대조 분석</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Python · BERTopic" data-to="an5-00">TF-IDF와 토픽 모델링</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face · Python" data-to="an6-00">워드·문장 임베딩과 의미 공간 분석</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7-00">파인튜닝 모델 감성·태도 분석</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7b-00">파인튜닝 모델 개체명 인식(NER)</li>
+    <li data-cat="AI 기반 분석" data-tool="Claude Code · korean-corpus-tools" data-to="an8-00">LLM 기반 담화·화용·프레임 분석</li>
+    <li data-cat="AI 기반 분석" data-tool="korean-corpus-tools" data-to="an9-00">대안 설명과 민감도 에이전트 검토</li>
+    <li data-cat="AI 기반 분석" data-tool="Claude Code · HTML" data-to="an10-00">통합 분석 시각화 대시보드</li>
   </ul>
 </section>
 </article>
@@ -1658,21 +1659,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an1-01" data-stop="빈도와 분산" data-pic="icon:chart">
+<section id="an1-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>기본형 빈도와 분산(DP) 계산</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 952 28" data-text="44 156 892 28" data-typed="t:a1_freq" data-n="54"><q>korean-corpus-tools로 기본형·내용어 빈도 상위 50개와 분산(DP)을 계산해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a1_freq_run" data-at="14 202 1150 92">[예시] 빈도·분산 계산 결과 확인하기</p>
   <aside><b>왜 MCP 도구로 집계하나요?</b>‘korean-corpus-tools’가 검증된 공식으로 집계하고 실행 조건을 자동 기록해 재현성을 보장합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an1-02" data-stop="용례(KWIC)" data-pic="icon:search">
+<section id="an1-02" data-stop="분석 방법" data-pic="icon:search">
   <h2>조건별 용례(KWIC) 추출과 정렬</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 988 28" data-text="44 156 928 28" data-typed="t:a1_kwic" data-n="50"><q>상위 핵심어의 좌우 5어절 용례(KWIC)를 추출해 L1·R1 기준으로 정렬해 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a1_kwic_run" data-at="14 202 1150 92">[예시] 용례 추출과 저장 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an1-03" data-stop="결과와 정리" data-pic="icon:doc">
+<section id="an1-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>빈도·용례 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an1-result" data-at="28 80 1144 98">[예시] 빈도와 용례(KWIC) 분석 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1686,21 +1687,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an2-01" data-stop="패턴 추출" data-pic="icon:search">
+<section id="an2-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>N-gram과 품사 연쇄(POS-gram) 추출</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 940 28" data-text="44 156 880 28" data-typed="t:a2_pat" data-n="58"><q>korean-corpus-tools로 N-gram과 품사 연쇄(POS-gram) 상위 패턴을 추출해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a2_pat_run" data-at="14 202 1150 92">[예시] 상위 패턴과 엔트로피 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an2-02" data-stop="연어와 네트워크" data-pic="icon:graph">
+<section id="an2-02" data-stop="분석 방법" data-pic="icon:graph">
   <h2>원 논문 공식 연어와 네트워크 생성</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1048 28" data-text="44 156 988 28" data-typed="t:a2_col" data-n="58"><q>창 ±5, 최소 빈도 5 조건으로 연어(logDice·MI·LL)와 1·2차 연어 네트워크를 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a2_col_run" data-at="14 202 1150 92">[예시] 연어 지표와 네트워크 저장 확인하기</p>
   <aside><b>왜 공식을 명세하나요?</b>도구마다 연어 공식이 달라 Evert(2008) 기준과 창 크기를 명시해야 재현됩니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an2-03" data-stop="결과와 정리" data-pic="icon:chart">
+<section id="an2-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>연어 분석 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an2-result" data-at="28 80 1144 98">[예시] 패턴과 연어 네트워크 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1714,21 +1715,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an3-01" data-stop="핵심어 검증" data-pic="icon:search">
+<section id="an3-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>핵심어(LogRatio·LL) 추출과 분할 검증</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1024 28" data-text="44 156 964 28" data-typed="t:a3_key" data-n="60"><q>korean-corpus-tools로 비교 말뭉치 대비 핵심어(LogRatio·LL)를 추출하고 검증해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a3_key_run" data-at="14 202 1150 92">[예시] 핵심어 분할 검증 결과 확인하기</p>
   <aside><b>왜 분할 검증을 하나요?</b>무작위로 나눈 자료에서도 우연히 핵심어가 나오므로 검증 분할에서 재확인해야 합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an3-02" data-stop="시계열 추이" data-pic="icon:chart">
+<section id="an3-02" data-stop="분석 방법" data-pic="icon:loop">
   <h2>정규화 빈도(pmw)와 신뢰구간 추이</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 952 28" data-text="44 156 892 28" data-typed="t:a3_ts" data-n="45"><q>핵심어의 연도별 정규화 빈도(pmw) 추이를 다중 조건 민감도와 함께 계산해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a3_ts_run" data-at="14 202 1150 92">[예시] 시계열 추이와 작은 구간 경고 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an3-03" data-stop="결과와 정리" data-pic="icon:doc">
+<section id="an3-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>핵심어·시계열 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an3-result" data-at="28 80 1144 98">[예시] 핵심어와 시계열 추이 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1742,21 +1743,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an4-01" data-stop="사전 대조" data-pic="icon:search">
+<section id="an4-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>표제어 정규형·품사 기준 해시 조인 대조</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 940 28" data-text="44 156 880 28" data-typed="t:a4_dict" data-n="41"><q>가공한 말뭉치의 기본형·품사를 표준국어대사전·우리말샘 표제어와 대조해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a4_dict_run" data-at="14 202 1150 92">[예시] 사전 등재 비율 확인하기</p>
   <aside><b>참고</b>국립국어원에서 내려받은 사전(JSON·XML)과 Kiwi 기본형·품사를 정규화해 대조합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an4-02" data-stop="미등재어 정리" data-pic="icon:doc">
+<section id="an4-02" data-stop="분석 방법" data-pic="icon:doc">
   <h2>미등재어 후보와 대표 용례 추출</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 916 28" data-text="44 156 856 28" data-typed="t:a4_out" data-n="41"><q>미등재어 후보와 품사별 분포를 표로 정리하고 대표 용례를 함께 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a4_out_run" data-at="14 202 1150 92">[예시] 미등재어 분류표 저장 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an4-03" data-stop="결과와 정리" data-pic="icon:chart">
+<section id="an4-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>사전 대조 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an4-result" data-at="28 80 1144 98">[예시] 사전 대조 분석 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1770,21 +1771,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an5-01" data-stop="TF-IDF" data-pic="icon:chart">
+<section id="an5-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>문서-단어 행렬과 시기별 TF-IDF 추출</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1024 28" data-text="44 156 964 28" data-typed="t:a5_tfidf" data-n="49"><q>정제된 말뭉치에서 시기별 TF-IDF 상위 어휘를 추출하고 문서-단어 행렬을 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a5_tfidf_run" data-at="14 202 1150 92">[예시] TF-IDF 상위 어휘 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an5-02" data-stop="토픽 모델링" data-pic="icon:loop">
+<section id="an5-02" data-stop="분석 방법" data-pic="icon:loop">
   <h2>BERTopic 문서 군집과 시기별 추이</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 904 28" data-text="44 156 844 28" data-typed="t:a5_topic" data-n="44"><q>BERTopic으로 문서 토픽을 군집화하고 시기별 토픽 비중 변화를 계산해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a5_topic_run" data-at="14 202 1150 92">[예시] 토픽 군집과 추이 확인하기</p>
   <aside><b>해석 시 주의</b>토픽 번호는 자동 묶음이므로 반드시 토픽별 대표 문서 원문을 읽어 이름을 붙이세요.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an5-03" data-stop="결과와 정리" data-pic="icon:doc">
+<section id="an5-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>텍스트마이닝 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an5-result" data-at="28 80 1144 98">[예시] 텍스트마이닝 · 토픽 모델링 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1798,51 +1799,79 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an6-01" data-stop="1% 표본 임베딩" data-pic="icon:chip">
+<section id="an6-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>한국어 임베딩 모델로 표본 벡터화</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 964 28" data-text="44 156 904 28" data-typed="t:a6_emb" data-n="50"><q>Hugging Face 한국어 임베딩 모델로 1% 표본을 벡터화해 유사 어휘를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a6_emb_run" data-at="14 202 1150 92">[예시] 표본 임베딩과 유사 어휘 확인하기</p>
   <aside><b>왜 1% 표본부터 돌리나요?</b>임베딩 모델은 메모리와 시간이 많이 들므로 표본으로 예상 소요 시간을 먼저 확인합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an6-02" data-stop="의미 이동·시각화" data-pic="icon:graph">
+<section id="an6-02" data-stop="분석 방법" data-pic="icon:graph">
   <h2>시기별 의미 이동과 2차원 의미 공간</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1012 28" data-text="44 156 952 28" data-typed="t:a6_shift" data-n="46"><q>전체 말뭉치에 임베딩을 적용해 시기별 의미 이동과 2차원 의미 공간을 시각화해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a6_shift_run" data-at="14 202 1150 92">[예시] 의미 이동과 UMAP 시각화 저장 확인하기</p>
   <aside><b>참고</b>모델 버전과 랜덤 시드를 고정해야 같은 의미 공간이 재현됩니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an6-03" data-stop="결과와 정리" data-pic="icon:chart">
+<section id="an6-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>임베딩 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an6-result" data-at="28 80 1144 98">[예시] 워드·문장 임베딩과 의미 공간 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
 </article>
-<article data-title="파인튜닝 모델로 감성·개체명·분류 분석" data-group="데이터 분석">
+<article data-title="파인튜닝 모델 감성·태도 분석" data-group="데이터 분석">
 
 <section id="an7-00" data-list>
-  <h2>파인튜닝 모델로 감성·개체명·분류 분석<span>전체 목록</span></h2>
+  <h2>파인튜닝 모델 감성·태도 분석<span>전체 목록</span></h2>
   <p data-do="menu"></p>
 </section>
 
-<section id="an7-01" data-stop="모델 탐색" data-pic="icon:search">
-  <h2>Hugging Face 파인튜닝 모델 선정</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1144 28" data-text="44 156 1084 28" data-typed="t:a7_pick" data-n="57"><q>Hugging Face에서 한국어 감성·개체명 파인튜닝 모델을 찾아 모델 카드와 라이선스를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+<section id="an7-01" data-stop="분석 목적" data-pic="icon:target">
+  <h2>감성 분석 모델 선정과 재현 조건 명세</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1120 28" data-text="44 156 1060 28" data-typed="t:a7_pick" data-n="56"><q>Hugging Face에서 한국어 감성 분석 파인튜닝 모델을 찾아 모델 카드와 라이선스를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a7_pick_run" data-at="14 202 1150 92">[예시] 모델 카드와 라이선스 확인하기</p>
-  <aside><b>모델을 고를 때 볼 것</b>학습 데이터 도메인(뉴스·리뷰 등)이 내 말뭉치와 맞는지, 라이선스에 제한이 없는지 먼저 확인합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+  <aside><b>재현과 반증 기준</b>모델 저장소 ID·커밋 해시·학습 도메인을 먼저 기록해야 결과를 재현하고 편향을 의심할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an7-02" data-stop="추론과 표본 검증" data-pic="icon:loop">
-  <h2>전체 추론과 사람 표본 교차 검증</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1132 28" data-text="44 156 1072 28" data-typed="t:a7_infer" data-n="52"><q>선택한 파인튜닝 모델로 전체 말뭉치를 추론하고 사람 표본 30건과 대조해 정확도를 검증해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <p data-do="look" data-shot="t:a7_infer_run" data-at="14 202 1150 92">[예시] 추론 결과와 표본 정확도 확인하기</p>
-  <aside><b>왜 사람 표본과 대조하나요?</b>파인튜닝 모델도 반어법·신어·도메인 차이에서 오분류가 생기므로 정확도를 직접 확인해야 합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+<section id="an7-02" data-stop="분석 방법" data-pic="icon:loop">
+  <h2>전체 추론, 사람 표본 대조 및 시각화 검토</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1144 28" data-text="44 156 1084 28" data-typed="t:a7_infer" data-n="53"><q>선택한 감성 모델로 전체 말뭉치를 추론하고 사람 표본 30건 대조와 시기별 시각화를 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7_infer_run" data-at="14 202 1150 92">[예시] 추론 검증과 시각화 저장 확인하기</p>
+  <aside><b>왜 시각화하며 검토하나요?</b>시기별 감성 분포를 차트로 띄워 보면 반어법·도메인 편향에 의한 이상치를 바로 포착할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an7-03" data-stop="결과와 정리" data-pic="icon:chart">
-  <h2>모델 추론 결과 확인과 정리</h2>
+<section id="an7-03" data-stop="분석 결과" data-pic="icon:chart">
+  <h2>감성 분석 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an7-result" data-at="28 80 1144 98">[예시] 파인튜닝 모델 추론 및 검증 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="파인튜닝 모델 개체명 인식(NER)" data-group="데이터 분석">
+
+<section id="an7b-00" data-list>
+  <h2>파인튜닝 모델 개체명 인식(NER)<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="an7b-01" data-stop="분석 목적" data-pic="icon:target">
+  <h2>개체명 태그 체계 선정과 모델 확인</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1170 28" data-text="44 156 1136 28" data-typed="t:a7b_pick" data-n="62"><q>Hugging Face에서 한국어 개체명 인식(NER) 파인튜닝 모델을 찾아 태그 체계와 라이선스를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7b_pick_run" data-at="14 202 1150 92">[예시] NER 모델과 태그 체계 확인하기</p>
+  <aside><b>재현 기준</b>인명(PS)·기관(OG)·지명(LC) 등 태그 체계와 모델 버전을 먼저 고정합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7b-02" data-stop="분석 방법" data-pic="icon:loop">
+  <h2>개체명 추출, 표본 검증 및 분포 시각화</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1144 28" data-text="44 156 1084 28" data-typed="t:a7b_infer" data-n="55"><q>선택한 NER 모델로 인명·기관·지명을 추출하고 사람 표본 30건 대조와 빈도 시각화를 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7b_infer_run" data-at="14 202 1150 92">[예시] 개체명 추출과 표본 F1 확인하기</p>
+  <aside><b>반증과 시각화 검토</b>상위 개체 분포를 시각화해 오인식된 고유명사를 찾아내고 사람 표본으로 정밀도를 검증합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7b-03" data-stop="분석 결과" data-pic="icon:chart">
+  <h2>개체명 인식 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="an7b-result" data-at="28 80 1144 98">[예시] 개체명 인식(NER) 추론 및 검증 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
@@ -1854,21 +1883,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an8-01" data-stop="담화 분석" data-pic="icon:chat">
+<section id="an8-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>명세 기반 담화 프레임·화용 태도 분석</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1060 28" data-text="44 156 1000 28" data-typed="t:a8_disc" data-n="58"><q>korean-corpus-tools로 용례 100건의 담화 프레임과 화용 태도를 명세에 따라 분석해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a8_disc_run" data-at="14 202 1150 92">[예시] 담화 프레임 분류와 근거 확인하기</p>
   <aside><b>참고</b>모든 판정에 명세 조항과 원문 인용이 함께 기록되어야 질적 해석을 검증할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an8-02" data-stop="근거와 불일치 정리" data-pic="icon:doc">
+<section id="an8-02" data-stop="분석 방법" data-pic="icon:doc">
   <h2>근거 요약과 질적 해석 보고서 초안</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 940 28" data-text="44 156 880 28" data-typed="t:a8_check" data-n="43"><q>분석 근거(조항)와 불일치 사례를 요약해 질적 해석 보고서 초안을 정리해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a8_check_run" data-at="14 202 1150 92">[예시] 보고서 초안과 로그 저장 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an8-03" data-stop="결과와 정리" data-pic="icon:chart">
+<section id="an8-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>담화 분석 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an8-result" data-at="28 80 1144 98">[예시] LLM 담화·화용 심층 분석 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1882,21 +1911,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an9-01" data-stop="대안 가설 검토" data-pic="icon:warn">
+<section id="an9-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>자료 편향·특정 사건·중복 기사 점검</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1144 28" data-text="44 156 1084 28" data-typed="t:a9_alt" data-n="62"><q>korean-corpus-tools 대안 설명 에이전트로 자료 편향, 특정 사건, 중복 기사 영향을 검토해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a9_alt_run" data-at="14 202 1150 92">[예시] 대안 가설 점검 결과 확인하기</p>
   <aside><b>왜 반증 에이전트를 쓰나요?</b>빈도 변화가 실제 언어 변화인지, 특정 언론사 증가나 중복 보도 때문인지 먼저 의심해 보기 위해서입니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an9-02" data-stop="민감도 분석" data-pic="icon:rules">
+<section id="an9-02" data-stop="분석 방법" data-pic="icon:rules">
   <h2>36가지 분석 조건 민감도 매트릭스</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 904 28" data-text="44 156 844 28" data-typed="t:a9_sens" data-n="41"><q>36가지 분석 조건에서 결론이 유지되는지 민감도 분석표를 만들어 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a9_sens_run" data-at="14 202 1150 92">[예시] 민감도 분석 결과 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an9-03" data-stop="결과와 정리" data-pic="icon:chart">
+<section id="an9-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>반증·민감도 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an9-result" data-at="28 80 1144 98">[예시] 대안 설명과 민감도 검토 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -1910,21 +1939,21 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
 </section>
 
-<section id="an10-01" data-stop="시각화 시안" data-pic="icon:app">
+<section id="an10-01" data-stop="분석 목적" data-pic="icon:target">
   <h2>교차 비교 시각화 시안 5종 생성</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1048 28" data-text="44 156 988 28" data-typed="t:a10_dash" data-n="54"><q>말뭉치 통계, NLP, AI 분석 결과를 교차 비교하는 시각화 시안 5개를 HTML로 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a10_dash_run" data-at="14 202 1150 92">[예시] 시안 5종 생성 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an10-02" data-stop="대시보드 확정" data-pic="icon:doc">
+<section id="an10-02" data-stop="분석 방법" data-pic="icon:doc">
   <h2>최종 HTML 대시보드와 재현 정보 수록</h2>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:a10_fin" data-n="47"><q>선택한 시안으로 최종 통합 분석 대시보드 HTML을 생성하고 출처·버전을 기록해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:a10_fin_run" data-at="14 202 1150 92">[예시] 최종 대시보드 저장 확인하기</p>
   <aside><b>참고</b>도구·모델 버전과 Git 커밋 해시를 함께 수록해야 연구 결과를 재현할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
-<section id="an10-03" data-stop="결과와 정리" data-pic="icon:chart">
+<section id="an10-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>통합 대시보드 확인과 정리</h2>
   <p data-do="look" data-shot="an10-result" data-at="28 80 1144 98">[예시] 통합 분석 시각화 대시보드 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
@@ -2209,8 +2238,8 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
   if ('table' in s.dataset) {
     const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal), hasTool = lis.some((e) => e.dataset.tool);
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
-    const col2 = s.dataset.col2 ?? '데이터 유형';
-    const mkTbl = (arr) => { const rows = arr.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join(''); return `<table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">${col2}</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`; };
+    const col2 = s.dataset.col2 ?? '데이터 유형', w2 = col2 === '분석 유형' ? 196 : 124;
+    const mkTbl = (arr) => { const rows = arr.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join(''); return `<table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:${w2}px">${col2}</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`; };
     const secs = [...new Set(lis.map((e) => e.dataset.sec).filter(Boolean))];
     const body = !lis.length ? `<div class="soon-box">${s.dataset.soon ?? '준비 중...'}</div>` : secs.length ? secs.map((g, gi) => `<h3${gi ? ` class="sub${Math.min(gi + 1, 3)}"` : ''}>${g}</h3>${mkTbl(lis.filter((e) => e.dataset.sec === g))}`).join('') : mkTbl(lis);
     box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div>${body}`;
