@@ -2443,7 +2443,7 @@ function copyable(root) {   // q가 URL이면 새 탭으로 열고, 그 외에�
     if (isUrl) {
       const href = /^https?:\/\//i.test(text) ? text : 'https://' + text;
       const b = Object.assign(document.createElement('a'), {href, target: '_blank', rel: 'noopener'});
-      b.innerHTML = '열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg>';
+      b.innerHTML = '바로 가기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg>';
       q.classList.add('url'); lines.at(-1).at(-1).append(b);
       q.replaceChildren(...lines.flatMap((w, r) => [...(r ? [document.createElement('br')] : []), ...w.flatMap((x, i) => i ? [' ', x] : [x])]));
       b.onclick = (e) => e.stopPropagation();
