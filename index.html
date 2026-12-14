@@ -987,12 +987,15 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="menu"></p>
   <ul>
     <li data-cat="텍스트·이미지" data-tool="Upstage API" data-to="col-00">스캔 PDF 텍스트 추출</li>
-    <li data-cat="텍스트" data-tool="Google YouTube Data API" data-to="yt-00">유튜브 댓글 수집</li>
+    <li data-cat="텍스트" data-tool="Google YouTube Data API" data-to="yt-00">댓글 수집</li>
     <li data-cat="텍스트" data-tool="공공데이터포털 Open API" data-to="pub-00">공공 데이터 수집</li>
-    <li data-cat="텍스트" data-tool="열린국회정보 Open API" data-to="law-00">국회 회의록과 법령 수집</li>
+    <li data-cat="텍스트" data-tool="열린국회정보 Open API" data-to="law-00">국회 회의록 수집</li>
+    <li data-cat="텍스트" data-tool="국가법령정보 Open API" data-to="law2-00">국가법령정보 수집</li>
     <li data-cat="텍스트" data-tool="위키백과 API" data-to="wiki-00">개념 문서 수집</li>
     <li data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
-    <li data-cat="텍스트" data-tool="KCI, OpenAlex API" data-to="sch-00">학술 논문 서지 수집</li>
+    <li data-cat="텍스트" data-tool="KCI Open API" data-to="sch-00">학술 논문 서지 수집</li>
+    <li data-cat="텍스트" data-tool="모두의 말뭉치 Open API" data-to="modu-00">모두의 말뭉치 수집</li>
+    <li data-cat="멀티모달" data-tool="AI Hub CLI (aihubshell)" data-to="aihub-00">AI 학습용 데이터 수집</li>
   </ul>
 </section>
 </article>
@@ -1119,10 +1122,10 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 </article>
-<article data-title="국회 회의록과 국가법령정보 API" data-group="데이터 수집">
+<article data-title="국회 회의록 Open API" data-group="데이터 수집">
 
 <section id="law-00" data-list>
-  <h2>국회 회의록과 법령 API 실습<span>전체 목록</span></h2>
+  <h2>국회 회의록 Open API 실습<span>전체 목록</span></h2>
   <p data-do="menu"></p>
 </section>
 
@@ -1130,7 +1133,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>열린국회정보 인증키 발급과 저장</h2>
   <p data-do="click" data-shot="law-portal" data-at="1046 100 106 43"><q>open.assembly.go.kr</q>에서 <i class="ui btn">인증키 발급</i> 클릭</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1169 28" data-text="44 156 1109 28" data-typed="t:law_env" data-n="68"><q>프로젝트 루트 폴더에 .env 파일을 만들어 ASSEMBLY_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <aside><b>법령과 회의록은 왜 자유롭게 쓸 수 있나요?</b>저작권법 제7조에 따라 법령과 국회 회의록은 보호받지 못하는 공공저작물입니다.</aside>
+  <aside><b>국회 회의록은 왜 자유롭게 쓸 수 있나요?</b>저작권법 제7조에 따라 국회 회의록은 보호받지 못하는 공공저작물입니다.</aside>
 </section>
 
 <section id="law-02" data-stop="테스트와 수집" data-pic="icon:loop">
@@ -1138,14 +1141,45 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:law_t1" data-n="53"><q>열린국회정보 Open API로 회의록 1건만 먼저 테스트 수집해 발언자와 날짜 형식을 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="look" data-shot="t:law_t1_run" data-at="14 202 1150 112">[예시] 회의록 1건 테스트 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.<br>화자명, 위원회, 회의 일자가 함께 추출되는지 확인하세요.</aside>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 964 28" data-text="44 156 904 28" data-typed="t:law_all" data-n="47"><q>선택한 기간의 회의록과 관련 법령 조문을 수집해 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <p data-do="look" data-shot="t:law_all_run" data-at="14 202 1150 112">[예시] 전체 회의록과 법령 수집 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 964 28" data-text="44 156 904 28" data-typed="t:law_all" data-n="47"><q>선택한 기간의 국회 회의록을 모두 수집해 원본 JSON과 화자별 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:law_all_run" data-at="14 202 1150 92">[예시] 전체 회의록 수집 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
 <section id="law-03" data-stop="결과와 정리" data-pic="icon:chart">
   <h2>수집 결과 확인과 정리</h2>
-  <p data-do="look" data-shot="law-result" data-at="28 80 1144 98">[예시] 발언 단락과 법령 조문 요약 확인하기</p>
+  <p data-do="look" data-shot="law-result" data-at="28 80 1144 98">[예시] 회의록 발언 단락 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="국가법령정보 Open API" data-group="데이터 수집">
+
+<section id="law2-00" data-list>
+  <h2>국가법령정보 Open API 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="law2-01" data-stop="API 키 준비" data-pic="icon:plug">
+  <h2>국가법령정보 인증키(OC) 발급과 저장</h2>
+  <p data-do="click" data-shot="law-only-portal" data-at="1060 100 92 43"><q>open.law.go.kr</q>에서 <i class="ui btn">API 신청</i> 클릭</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1096 28" data-text="44 156 1036 28" data-typed="t:law2_env" data-n="62"><q>프로젝트 루트 폴더에 .env 파일을 만들어 LAW_API_OC= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>법령 본문은 저작권 문제가 없나요?</b>저작권법 제7조에 따라 법령, 고시, 판례는 저작권 보호 대상에서 제외됩니다.</aside>
+</section>
+
+<section id="law2-02" data-stop="테스트와 수집" data-pic="icon:loop">
+  <h2>법령 1건 테스트와 전체 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1000 28" data-text="44 156 940 28" data-typed="t:law2_t1" data-n="49"><q>국가법령정보 Open API로 ‘국어기본법’ 조문을 테스트 수집해 응답 구조를 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:law2_t1_run" data-at="14 202 1150 92">[예시] 국어기본법 조문 테스트 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 952 28" data-text="44 156 892 28" data-typed="t:law2_all" data-n="47"><q>관련 법령 5건의 전문과 시행일을 수집해 원본 JSON과 조문별 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:law2_all_run" data-at="14 202 1150 92">[예시] 법령 5건 수집 완료 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="law2-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="law-only-result" data-at="28 80 1144 98">[예시] 법령 조문 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
@@ -1208,30 +1242,89 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 </article>
-<article data-title="학술 서지 API" data-group="데이터 수집">
+<article data-title="KCI Open API" data-group="데이터 수집">
 
 <section id="sch-00" data-list>
-  <h2>KCI와 OpenAlex 서지 실습<span>전체 목록</span></h2>
+  <h2>KCI Open API 실습<span>전체 목록</span></h2>
   <p data-do="menu"></p>
 </section>
 
 <section id="sch-01" data-stop="서지 테스트" data-pic="icon:search">
-  <h2>학술 논문 서지 10편 테스트 수집</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1132 28" data-text="44 156 1072 28" data-typed="t:sch_t1" data-n="67"><q>OpenAlex API로 ‘corpus linguistics’ 최근 논문 10편의 서지와 초록을 테스트 수집해 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <p data-do="look" data-shot="t:sch_t1_run" data-at="14 202 1150 112">[예시] 서지와 초록 10편 테스트 확인하기</p>
+  <h2>KCI 논문 서지 10편 테스트 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1024 28" data-text="44 156 964 28" data-typed="t:sch_t1" data-n="54"><q>KCI Open API로 ‘신어’ 관련 최근 논문 10편의 서지와 초록을 테스트 수집해 보여 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:sch_t1_run" data-at="14 202 1150 92">[예시] KCI 서지와 초록 10편 테스트 확인하기</p>
   <aside><b>저작권 문제가 없나요?</b>논문 본문이 아닌 서지 메타데이터와 공개 초록은 연구 동향 분석에 합법적으로 수집할 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
 <section id="sch-02" data-stop="전체 수집" data-pic="icon:loop">
-  <h2>연도별 서지 메타데이터 수집</h2>
-  <p data-do="type" data-shot="t:yt0" data-at="14 156 1048 28" data-text="44 156 988 28" data-typed="t:sch_all" data-n="60"><q>2015~2026년 관련 논문 120편의 DOI, 저자, 연도, 초록을 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
-  <p data-do="look" data-shot="t:sch_all_run" data-at="14 202 1150 112">[예시] 120편 서지 수집 완료 확인하기</p>
+  <h2>연도별 KCI 서지 메타데이터 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1108 28" data-text="44 156 1048 28" data-typed="t:sch_all" data-n="65"><q>KCI Open API로 2015~2026년 관련 논문 120편의 서지와 초록을 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:sch_all_run" data-at="14 202 1150 92">[예시] KCI 120편 서지 수집 완료 확인하기</p>
   <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
 </section>
 
 <section id="sch-03" data-stop="결과와 정리" data-pic="icon:chart">
   <h2>수집 결과 확인과 정리</h2>
-  <p data-do="look" data-shot="sch-result" data-at="28 80 1144 98">[예시] 연도별 논문 서지와 초록 요약 확인하기</p>
+  <p data-do="look" data-shot="sch-result" data-at="28 80 1144 98">[예시] 연도별 KCI 서지와 초록 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="모두의 말뭉치 Open API" data-group="데이터 수집">
+
+<section id="modu-00" data-list>
+  <h2>모두의 말뭉치 Open API 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="modu-01" data-stop="API 키 준비" data-pic="icon:plug">
+  <h2>모두의 말뭉치 인증키 발급과 저장</h2>
+  <p data-do="click" data-shot="modu-portal" data-at="1046 100 106 43"><q>kli.korean.go.kr</q>에서 말뭉치 승인 후 <i class="ui btn">인증키 신청</i> 클릭</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1120 28" data-text="44 156 1060 28" data-typed="t:modu_env" data-n="64"><q>프로젝트 루트 폴더에 .env 파일을 만들어 MODU_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>왜 Open API로 받나요?</b>웹에서 파일마다 수동 클릭할 필요 없이 터미널에서 버전과 해시 기록까지 남기며 자동 다운로드할 수 있습니다.</aside>
+</section>
+
+<section id="modu-02" data-stop="말뭉치 수집" data-pic="icon:loop">
+  <h2>Open API로 말뭉치 다운로드</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1072 28" data-text="44 156 1012 28" data-typed="t:modu_dl" data-n="54"><q>모두의 말뭉치 Open API로 승인받은 말뭉치를 내려받고 문서 수와 JSON 구조를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:modu_dl_run" data-at="14 202 1150 92">[예시] 말뭉치 다운로드와 구조 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.<br>내려받은 원본 말뭉치는 수정하지 말고 별도 폴더에 보관하세요.</aside>
+</section>
+
+<section id="modu-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="modu-result" data-at="28 80 1144 98">[예시] 모두의 말뭉치 구성 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="NIA AI Hub CLI" data-group="데이터 수집">
+
+<section id="aihub-00" data-list>
+  <h2>NIA AI Hub CLI 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="aihub-01" data-stop="API 키 준비" data-pic="icon:plug">
+  <h2>AI Hub API 키 발급과 저장</h2>
+  <p data-do="click" data-shot="aihub-portal" data-at="1044 100 108 43"><q>aihub.or.kr</q>에서 데이터 승인 후 <i class="ui btn">API 키 발급</i> 클릭</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1132 28" data-text="44 156 1072 28" data-typed="t:aihub_env" data-n="65"><q>프로젝트 루트 폴더에 .env 파일을 만들어 AIHUB_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>aihubshell이 무엇인가요?</b>AI Hub의 대용량 텍스트, 이미지, 음성 데이터를 터미널에서 바로 조회하고 내려받는 공식 CLI 도구입니다.</aside>
+</section>
+
+<section id="aihub-02" data-stop="조회와 수집" data-pic="icon:loop">
+  <h2>파일 목록 조회와 선택 다운로드</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 867 28" data-text="44 156 807 28" data-typed="t:aihub_list" data-n="43"><q>aihubshell로 승인받은 데이터셋의 파일 목록과 용량을 먼저 조회해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:aihub_list_run" data-at="14 202 1150 92">[예시] 파일 목록과 용량 확인하기</p>
+  <aside><b>왜 목록부터 조회하나요?</b>AI Hub 데이터셋은 수십 GB가 넘는 경우가 많습니다.<br>필요한 filekey만 골라 내려받아야 디스크를 아낄 수 있습니다.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1096 28" data-text="44 156 1036 28" data-typed="t:aihub_dl" data-n="58"><q>필요한 filekey만 골라 aihubshell로 내려받고 압축 해제 전 디스크 여유 공간을 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:aihub_dl_run" data-at="14 202 1150 92">[예시] 선택 다운로드와 검증 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="aihub-03" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="aihub-result" data-at="28 80 1144 98">[예시] AI Hub 데이터셋 구성 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
