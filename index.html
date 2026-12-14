@@ -887,6 +887,14 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <ul data-words hidden><li>신어</li><li>임시어</li><li>혼성어</li><li>사전</li><li>단어 형성법</li><li>차용어</li></ul>
 </section>
 
+<section id="kb-02b" data-cards data-scene="kb_ref">
+  <h2>개인 지식 베이스와 LLM 위키</h2>
+  <p data-do="card" data-term="Bush (1945)" data-ex="As We May Think">개인 지식 저장 장치 ‘메멕스’와 연상 경로 구상 | 개인 지식 베이스와 하이퍼링크의 출발점</p>
+  <p data-do="card" data-term="Ferreira et al. (2025)" data-ex="INTERACT 2025">IBM 연구자 7명의 ‘Obsidian’ 개인 지식 베이스 사례 연구 | 되찾으려는 검색 전략이 정리 방식을 규정</p>
+  <p data-do="card" data-term="Karpathy (2026)" data-ex="llm-wiki (GitHub Gist)">원자료와 사용자 사이에 LLM이 구축하고 유지하는 마크다운 위키 | 위키 작성과 교차 참조 유지를 에이전트에 위임</p>
+  <ul data-words hidden><li>https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</li><li>https://www.youtube.com/watch?v=LCEmiRjPEtQ</li></ul>
+</section>
+
 <section id="kb-03" data-stop="Obsidian" data-pic="logo:obsidian.svg">
   <h2>Obsidian 설치</h2>
   <p data-do="click" data-shot="kb-obs" data-at="465 640 270 60"><q>obsidian.md/download</q> 접속 후 <i class="ui btn">Download</i> 클릭</p>
@@ -953,18 +961,20 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </section>
 
 </article>
-<article data-title="데이터 수집">
+<article data-title="데이터 수집" data-group="데이터 수집" data-head>
 <section id="part-4" data-cover="4" data-table>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
     <li data-cat="OCR" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출하기</li>
-    <li data-cat="[분류]">[사례 2 내용]</li>
+    <li data-cat="API" data-to="yt-00">YouTube Data API로 댓글과 메타데이터 수집하기</li>
     <li data-cat="[분류]">[사례 3 내용]</li>
     <li data-cat="[분류]">[사례 4 내용]</li>
     <li data-cat="[분류]">[사례 5 내용]</li>
   </ul>
 </section>
+</article>
+<article data-title="OCR" data-group="데이터 수집">
 
 <section id="col-00" data-list>
   <h2>OCR 실습<span>전체 목록</span></h2>
@@ -1012,6 +1022,47 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="look" data-shot="ocr-diff" data-at="517 121 644 135">[예시] 원본 이미지와 교정 내역 대조하기</p>
   <p data-do="look" data-shot="ocr-result" data-at="28 80 1144 98">[예시] 추출 결과 요약 확인하기</p>
   <p data-do="type" data-shot="t:ocr0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:ocr_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="YouTube Data API" data-group="데이터 수집">
+
+<section id="yt-00" data-list>
+  <h2>YouTube Data API 실습<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="yt-01" data-stop="API 키 준비" data-pic="icon:plug">
+  <h2>YouTube API 키 발급과 저장</h2>
+  <p data-do="click" data-shot="yt-gcloud" data-at="969 90 191 36"><q>console.cloud.google.com</q>에서 ‘YouTube Data API v3’ 사용 설정 후 <i class="ui btn">+ CREATE CREDENTIALS</i> 클릭</p>
+  <p data-do="click" data-shot="yt-gcloud" data-at="1057 283 56 29">발급된 API 키 옆 <i class="ui btn">Copy</i> 클릭</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1157 28" data-text="44 156 1097 28" data-typed="t:yt_env" data-n="67"><q>프로젝트 루트 폴더에 .env 파일을 만들어 YOUTUBE_API_KEY= 칸을 두고, .gitignore에 추가해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>할당량은 얼마인가요?</b>YouTube Data API v3는 하루 10,000 unit까지 무료입니다.<br>API 키는 반드시 ‘.gitignore’에 등록해 외부 유출을 막으세요.</aside>
+  <p data-do="look" data-shot="yt-env-edit" data-at="286 90 914 31">VS Code에서 ‘.env’에 ‘YOUTUBE_API_KEY=’와 키를 붙여넣기 후 저장</p>
+</section>
+
+<section id="yt-02" data-stop="영상 선정" data-pic="icon:search">
+  <h2>대상 영상 목록 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1084 28" data-text="44 156 1024 28" data-typed="t:yt_vid" data-n="59"><q>YouTube Data API로 국립국어원 채널 최근 영상 5개의 제목, 게시일, 영상 ID를 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:yt_vid_run" data-at="14 202 1150 132">[예시] 영상 목록 5건과 수집 조건 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.<br>검색어, 채널, 기간 같은 수집 조건도 메타데이터로 함께 남기세요.</aside>
+</section>
+
+<section id="yt-03" data-stop="댓글 수집" data-pic="icon:chat">
+  <h2>1개 영상 테스트와 전체 수집</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1108 28" data-text="44 156 1048 28" data-typed="t:yt_c1" data-n="51"><q>전체 수집 전에 1개 영상만 댓글과 대댓글을 테스트 수집하고 소요 시간과 할당량을 알려 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:yt_c1_run" data-at="14 202 1150 132">[예시] 1개 영상 테스트 결과와 메타데이터 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.<br>작성자 식별자, 작성 시각, 좋아요 수가 빠지지 않았는지 확인하세요.</aside>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 904 28" data-text="44 156 844 28" data-typed="t:yt_all" data-n="44"><q>나머지 영상의 댓글과 대댓글도 모두 수집해 원본 JSON과 CSV로 저장해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:yt_all_run" data-at="14 202 1150 132">[예시] 전체 수집 완료와 사용 쿼터 확인하기</p>
+  <aside><b>참고</b>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="yt-04" data-stop="결과와 정리" data-pic="icon:chart">
+  <h2>수집 결과 확인과 정리</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1048 28" data-text="44 156 988 28" data-typed="t:yt_rep" data-n="49"><q>수집한 댓글의 영상별 건수와 작성자 분포를 요약한 HTML로 만들어 브라우저로 띄워 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="yt-result" data-at="28 80 1144 98">[예시] 영상별 댓글 수와 메타데이터 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
 </article>
@@ -1165,7 +1216,7 @@ const at = (x, y, w, h, k, cls, body) => `<div${k === '' ? '' : ` data-k="${k}"`
 const draw = (k, body) => `<svg${k === '' ? '' : ` data-k="${k}"`} viewBox="0 0 1200 760" style="left:0;top:0;width:1200px;height:760px">${body}</svg>`;
 const said = (q, l) => `❯ ${q}` + l.filter(Boolean).map((x) => `<br><span class="hot">⏺</span> ${x}`).join('');
 const under = (s) => s.includes(' (') ? `<div>${s.replace(/ (\(.*)/, '<em style="display:block;font-size:20px;font-weight:500;white-space:nowrap">$1</em>')}</div>` : s;   // 괄호 안은 아래에 작게
-const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool', 'ocr_cmp'];   // 필수 용어: 빨리 나오는 장면
+const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool', 'ocr_cmp', 'kb_ref'];   // 필수 용어: 빨리 나오는 장면
 const parts = (d) => d.split(/, (?![^(]*\))/).filter(Boolean);   // 쉼표로 나눈 칸. 괄호 안의 쉼표는 나누지 않는다
 const head = (x, e = '') => `<div class="row"><div class="ic">${x.i}</div><strong>${x.t}</strong>${e && `<em>${e}</em>`}</div>`, name = (x) => `<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><strong>${x.t}</strong><em>${x.e}</em></div>`;
 const SCENE = {
@@ -1204,6 +1255,10 @@ const SCENE = {
       + L.map((r, row) => { const y = 160 + row * 176, cells = r.d.split(' | '), hot = r.e === '실습';
         return at(x[0], y, col[0] - 10, 156, row, 'cell ' + (hot ? 'best' : 'fill'), `<div style="padding:0 20px;text-align:center"><strong style="font-size:25px;line-height:1.35;${hot ? 'color:#fff' : ''}">${r.t}</strong>${hot ? `<em style="display:inline-block;margin-top:10px;padding:4px 14px;border-radius:99px;background:var(--orange);color:#fff;font-size:17px;font-weight:700">${r.e}</em>` : ''}</div>`)
           + cells.map((c, ci) => at(x[ci + 1], y, col[ci + 1] - 10, 156, row, 'cell ' + (hot ? 'only' : 'paper'), `<div style="padding:0 24px;font-size:22px;line-height:1.5;font-weight:${hot ? 600 : 500};color:var(--ink)">${c}</div>`)).join(''); }).join(''); },
+  kb_ref: (L, w) => L.map((x, i) => { const y = 44 + i * 198, hot = i === 2, [core, mean] = x.d.split(' | ');
+    return at(44, y, 316, 174, i, 'cell ' + (hot ? 'best' : 'fill'), `<div style="padding:0 20px;text-align:center"><strong style="font-size:27px;line-height:1.3;${hot ? 'color:#fff' : ''}">${x.t}</strong><em style="display:block;margin-top:8px;font-size:18px;${hot ? 'color:#DCE9F5' : 'color:var(--sub)'}">${x.e}</em></div>`)
+      + at(376, y, 780, 174, i, 'cell ' + (hot ? 'only' : 'paper'), `<div style="padding:0 30px;text-align:left;width:100%"><div style="font-size:23px;font-weight:700;color:var(--ink);line-height:1.45">${core}</div><div style="margin-top:10px;font-size:20px;color:var(--sub);line-height:1.4">${mean}</div></div>`); }).join('')
+    + at(44, 650, 1112, 66, 2, '', `<div style="display:flex;align-items:center;justify-content:flex-end;gap:14px;height:100%"><a href="${w[0]}" target="_blank" rel="noopener" style="padding:10px 20px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-size:18px;font-weight:700">Karpathy llm-wiki 원문 (Gist)</a><a href="${w[1]}" target="_blank" rel="noopener" style="padding:10px 20px;border:2px solid var(--orange);border-radius:10px;background:#FFF4EE;color:#B4552B;font-size:18px;font-weight:700">Karpathy 강연 영상 (YouTube)</a></div>`),
   orch: ([head0, ...tools]) => at(44, 68, 1112, 624, 0, 'cell fill box', '')
     + at(80, 116, 1040, 0, 0, '', `<div style="text-align:center"><strong style="font-size:44px">${head0.t}</strong><em style="display:block;margin-top:14px;font-size:25px;color:var(--ink)">${head0.d}</em></div>`)
     + tools.map((x, i) => at(84 + 354 * i, 300, 324, 336, i + 1, 'cell box paper', `<div class="tile" style="gap:20px"><div class="ic big" style="width:116px;height:116px;border-radius:24px;overflow:hidden">${x.i}</div><strong style="font-size:36px">${x.t}</strong></div>`)).join(''),
