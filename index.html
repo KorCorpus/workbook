@@ -863,6 +863,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="card">내가 수정되는 걸 실시간으로 볼 수 있게 HTML을 띄워서 작업해 줘.</p>
   <p data-do="card">전체 데이터 분석 전에 1%로 먼저 테스트하고, 예상 소요 시간 알려 줘.</p>
   <p data-do="card">데이터 분석이 끝나면, 간단한 대시보드와 함께 HTML로 보고해 줘.</p>
+  <p data-do="card">데이터 분석이 끝나면, 시각화 자료 시안 10개를 만들어서 HTML로 보여 줘.</p>
   <p data-do="card">고생했어. ‘작업 일지.md’에 기록해 줘.
 그리고 ‘CLAUDE.md’에는 다음 세션 때 ‘작업 일지.md’부터 읽으라고 적어 줘.</p>
   <p data-do="card">이번 세션에서 장기 메모리에 기록할 것, 스킬로 만들 것 추천해 줘.</p>
@@ -889,7 +890,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="kb-01" data-stop="지식 베이스" data-pic="icon:memory" data-cards data-scene="docs">
   <h2>지식 베이스의 개념</h2>
-  <p data-do="card" data-term="원문 (PDF)" data-ex="남길임, 안진산, 이수진(2025)">인용 대조용 원본</p>
+  <p data-do="card" data-term="원문 (PDF)" data-ex="남길임 외(2025)">인용 대조용 원본</p>
   <p data-do="card" data-term="논문 요약" data-ex="목적, 방법, 결과, 한계">[[남길임 외(2025)]]</p>
   <p data-do="card" data-term="신어" data-ex="개념 문서 체계">정의|새로 만들어지거나 새로 들어온 말;;유형|[[임시어]] [[혼종어]];;관련 개념|[[사전 미등재어]] [[순화어]];;인용|[[남길임 외(2025)]]</p>
   <p data-do="card" data-term="연결 개념">[[임시어]];;[[혼종어]];;[[사전 미등재어]]</p>
@@ -1604,6 +1605,7 @@ function show(next, prev) {
     const btn = Object.assign(document.createElement('button'), {type: 'button', className: 'fold-btn', innerHTML: '<svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>'});
     btn.setAttribute('aria-expanded', String(!isFold)); btn.setAttribute('aria-label', isFold ? '하위 목차 펼치기' : '하위 목차 접기');
     btn.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); const f = d.classList.toggle('fold'); btn.setAttribute('aria-expanded', String(!f)); btn.setAttribute('aria-label', f ? '하위 목차 펼치기' : '하위 목차 접기'); if (f) folded.add(no); else folded.delete(no); keep('fold', JSON.stringify([...folded])); };
+    hd.onclick = () => { if (d.classList.contains('fold')) { folded.delete(no); keep('fold', JSON.stringify([...folded])); } };
     hd.append(btn);
   }
   const trackable = open.flatMap((a) => steps(a)).filter((e) => !('empty' in e.dataset)), readAll = seen(), doneAll = trackable.filter((e) => readAll.has(e.id)).length, pct = trackable.length ? Math.round(doneAll / trackable.length * 100) : 0;
