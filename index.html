@@ -986,13 +986,13 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="텍스트·이미지" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출</li>
-    <li data-cat="텍스트" data-to="yt-00">Google YouTube Data API로 댓글 수집</li>
-    <li data-cat="텍스트" data-to="pub-00">공공데이터포털 Open API로 공공 데이터 수집</li>
-    <li data-cat="텍스트" data-to="law-00">국회 회의록과 국가법령정보 Open API 수집</li>
-    <li data-cat="텍스트" data-to="wiki-00">위키백과 API로 개념 문서 수집</li>
-    <li data-cat="텍스트·이미지" data-to="cls-00">한국고전종합DB와 조선왕조실록 원문 수집</li>
-    <li data-cat="텍스트" data-to="sch-00">KCI와 OpenAlex API로 학술 논문 서지 수집</li>
+    <li data-cat="텍스트·이미지" data-tool="Upstage API" data-to="col-00">스캔 PDF 텍스트 추출</li>
+    <li data-cat="텍스트" data-tool="Google YouTube Data API" data-to="yt-00">유튜브 댓글 수집</li>
+    <li data-cat="텍스트" data-tool="공공데이터포털 Open API" data-to="pub-00">공공 데이터 수집</li>
+    <li data-cat="텍스트" data-tool="열린국회정보 Open API" data-to="law-00">국회 회의록과 법령 수집</li>
+    <li data-cat="텍스트" data-tool="위키백과 API" data-to="wiki-00">개념 문서 수집</li>
+    <li data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
+    <li data-cat="텍스트" data-tool="KCI, OpenAlex API" data-to="sch-00">학술 논문 서지 수집</li>
   </ul>
 </section>
 </article>
@@ -1523,10 +1523,10 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
   const listed = [...s.querySelectorAll('li')].map((e) => { const x = [e.firstChild.textContent, e.querySelector('span')?.textContent ?? '']; return e.dataset.to ? item({id: e.dataset.to}, x) : `<div class="soon"><b>${x[0]}</b><em>준비 중</em></div>`; }).join('');
   if ('home' in s.dataset) return $('#cards').replaceChildren(Village.open(s.querySelector('h2').textContent));   // 화면/마을.js
   if ('table' in s.dataset) {
-    const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal);
+    const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal), hasTool = lis.some((e) => e.dataset.tool);
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
-    const rows = lis.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td><td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join('');
-    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">데이터 유형</th><th>내용</th><th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const rows = lis.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join('');
+    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">데이터 유형</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`;
   } else if ('cover' in s.dataset) {
     const parts = open.filter((a) => a.dataset.group === part.dataset.group && !('head' in a.dataset));
     box.className = 'part'; box.innerHTML = `<div><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><div class="rows${(s.querySelectorAll('li').length || own.length) > 4 ? ' many' : ''}">${listed || ( part.dataset.group ? parts.map((a) => item(a.children[0], [a.dataset.title, a.dataset.sub])).join('') : own.map((e) => item(e, name(e))).join(''))}</div>`;
