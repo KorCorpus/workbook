@@ -163,6 +163,7 @@ header:has(+ #order:not(:empty)) { border-radius:var(--r-md) var(--r-md) 0 0; bo
 .part-tbl table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:2px solid var(--ink); border-radius:var(--r-md); overflow:hidden; }
 .part-tbl th { padding:13px 14px; background:var(--ink); color:#fff; font-size:15px; font-weight:700; text-align:center; white-space:nowrap; } .part-tbl td { padding:13px 14px; font-size:16px; border-top:1px solid #E2E6EA; vertical-align:middle; text-align:center; } .part-tbl td.c { white-space:nowrap; } .part-tbl tbody tr:nth-child(even) td { background:var(--surface); } .part-tbl tbody tr:hover td { background:var(--orange-bg); } .part-tbl .c { text-align:center; } .part-tbl .no { font-weight:700; color:var(--blue); font-variant-numeric:tabular-nums; }
 #cards .part-tbl .go { display:inline-grid; place-items:center; width:96px; height:36px; border:2px solid var(--ink); border-radius:var(--r-sm); background:#fff; color:var(--ink); font-size:14px; font-weight:600; } #cards .part-tbl .go:hover { border-color:var(--orange); background:var(--orange); color:#fff; } .part-tbl .wait { display:inline-grid; place-items:center; width:96px; height:36px; border:2px dashed #B9C3CB; border-radius:var(--r-sm); color:var(--sub); font-size:14px; font-weight:600; }
+.part-tbl .soon-box { min-height:440px; display:grid; place-items:center; border:2px dashed #B9C3CB; border-radius:var(--r-md); background:#fff; color:var(--sub); font-size:28px; font-weight:700; }
 
 /* 8. 오버레이, 안내 말풍선, 하단 조작 바 */
 #ring { position:absolute; left:0; top:0; border:4px solid var(--orange); border-radius:var(--r-sm); box-shadow:0 0 0 4000px rgb(8 10 12 / .42); }
@@ -1355,16 +1356,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 </article>
 <article data-title="데이터 가공">
-<section id="part-5" data-cover="5" data-table>
+<section id="part-5" data-cover="5" data-table data-soon="준비 중...">
   <h2>데이터 가공</h2>
   <p data-do="menu"></p>
-  <ul>
-    <li data-cat="[분류]">[사례 1 내용]</li>
-    <li data-cat="[분류]">[사례 2 내용]</li>
-    <li data-cat="[분류]">[사례 3 내용]</li>
-    <li data-cat="[분류]">[사례 4 내용]</li>
-    <li data-cat="[분류]">[사례 5 내용]</li>
-  </ul>
 </section>
 
 </article>
@@ -1662,7 +1656,7 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
     const mkTbl = (arr) => { const rows = arr.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td>${hasTool ? `<td class="c" style="color:var(--sub);font-weight:600">${e.dataset.tool ?? ''}</td>` : ''}<td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join(''); return `<table><thead><tr><th class="c" style="width:64px">연번</th><th class="c" style="width:124px">데이터 유형</th><th>내용</th>${hasTool ? '<th class="c" style="width:236px">도구</th>' : ''}<th class="c" style="width:124px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`; };
     const secs = [...new Set(lis.map((e) => e.dataset.sec).filter(Boolean))];
-    const body = secs.length ? secs.map((g, gi) => `<h3${gi ? ' class="sub2"' : ''}>${g}</h3>${mkTbl(lis.filter((e) => e.dataset.sec === g))}`).join('') : mkTbl(lis);
+    const body = !lis.length ? `<div class="soon-box">${s.dataset.soon ?? '준비 중...'}</div>` : secs.length ? secs.map((g, gi) => `<h3${gi ? ' class="sub2"' : ''}>${g}</h3>${mkTbl(lis.filter((e) => e.dataset.sec === g))}`).join('') : mkTbl(lis);
     box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div>${body}`;
   } else if ('cover' in s.dataset) {
     const parts = open.filter((a) => a.dataset.group === part.dataset.group && !('head' in a.dataset));
