@@ -891,8 +891,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>지식 베이스의 개념</h2>
   <p data-do="card" data-term="지식 베이스" data-ex="논문, 개념, 메모">자료를 정리하고 연결하여 모아 둔 저장소</p>
   <p data-do="card" data-term="Markdown" data-ex="파일 확장자는 ‘.md’">기호로 제목과 목록을 표시하는 텍스트 형식</p>
-  <p data-do="card" data-term="링크" data-ex="[[임시어]], [[박광길(2023)]]">관련된 개념과 인용을 연결하는 기능</p>
-  <ul data-words hidden><li># 신어</li><li>- 새로 생긴 말</li><li>- 신조어, 새말</li><li>관련 개념: [[임시어]], [[혼종어]]</li><li>인용: [[박광길(2023)]]</li><li># 임시어</li><li>- 일시적으로 사용하는 말</li><li>관련 개념: [[신어]]</li><li>인용: [[박광길(2023)]]</li></ul>
+  <p data-do="card" data-term="링크" data-ex="[[임시어]], [[남길임(2019)]]">관련된 개념과 인용을 연결하는 기능</p>
+  <ul data-words hidden><li># 신어</li><li>- 새로 생긴 말</li><li>- 신조어, 새말</li><li>관련 개념: [[임시어]], [[혼종어]]</li><li>인용: [[남길임(2019)]]</li><li># 임시어</li><li>- 일시적으로 사용하는 말</li><li>관련 개념: [[신어]]</li><li>인용: [[남길임(2019)]]</li></ul>
 </section>
 
 <section id="kb-02" data-pic="icon:graph" data-cards data-scene="graph">
@@ -982,9 +982,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <h2>데이터 수집</h2>
   <p data-do="menu"></p>
   <ul>
-    <li data-cat="OCR" data-to="col-00">Upstage API로 스캔 PDF 텍스트 추출하기</li>
-    <li data-cat="API" data-to="yt-00">Google YouTube Data API로 댓글과 메타데이터 수집하기</li>
-    <li data-cat="공공 API" data-to="pub-00">공공데이터포털(data.go.kr) Open API로 공공 데이터 수집하기</li>
+    <li data-cat="OCR" data-to="col-00" data-medal="🥇" data-short="Upstage OCR">Upstage API로 스캔 PDF 텍스트 추출하기</li>
+    <li data-cat="API" data-to="yt-00" data-medal="🥈" data-short="Google YouTube Data API">Google YouTube Data API로 댓글과 메타데이터 수집하기</li>
+    <li data-cat="공공 API" data-to="pub-00" data-medal="🥉" data-short="공공데이터포털 Open API">공공데이터포털(data.go.kr) Open API로 공공 데이터 수집하기</li>
     <li data-cat="공공 API" data-to="law-00">국회 회의록과 국가법령정보 Open API로 텍스트 수집하기</li>
     <li data-cat="위키 API" data-to="wiki-00">위키백과(Wikipedia) API로 개념 문서와 분류 수집하기</li>
     <li data-cat="고전 자료" data-to="cls-00">한국고전종합DB와 조선왕조실록 원문과 번역문 수집하기</li>
@@ -1502,7 +1502,9 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
   const listed = [...s.querySelectorAll('li')].map((e) => { const x = [e.firstChild.textContent, e.querySelector('span')?.textContent ?? '']; return e.dataset.to ? item({id: e.dataset.to}, x) : `<div class="soon"><b>${x[0]}</b><em>준비 중</em></div>`; }).join('');
   if ('home' in s.dataset) return $('#cards').replaceChildren(Village.open(s.querySelector('h2').textContent));   // 화면/마을.js
   if ('table' in s.dataset) {
-    const rows = [...s.querySelectorAll('li')].map((e, i) => `<tr><td class="c no">${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td><td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join('');
+    const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal);
+    $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
+    const rows = lis.map((e, i) => `<tr><td class="c no">${e.dataset.medal ? `<span style="margin-right:4px">${e.dataset.medal}</span>` : ''}${String(i + 1).padStart(2, '0')}</td><td class="c">${e.dataset.cat ?? ''}</td><td>${e.innerHTML}</td><td class="c">${e.dataset.to ? `<a class="go" href="#${e.dataset.to}">실습하기</a>` : '<span class="wait">실습하기</span>'}</td></tr>`).join('');
     box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><table><thead><tr><th class="c" style="width:96px">연번</th><th class="c" style="width:150px">분류</th><th>내용</th><th class="c" style="width:170px">실습하기</th></tr></thead><tbody>${rows}</tbody></table>`;
   } else if ('cover' in s.dataset) {
     const parts = open.filter((a) => a.dataset.group === part.dataset.group && !('head' in a.dataset));
