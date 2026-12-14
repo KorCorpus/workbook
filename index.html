@@ -1646,6 +1646,9 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
     <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face · Python" data-to="an6-00">워드·문장 임베딩과 의미 공간 분석</li>
     <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7-00">파인튜닝 모델 감성·태도 분석</li>
     <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7b-00">파인튜닝 모델 개체명 인식(NER)</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7c-00">파인튜닝 모델 혐오 표현 탐지</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7d-00">파인튜닝 모델 문서·담화 유형 분류</li>
+    <li data-cat="자연언어처리 기반 분석" data-tool="Hugging Face" data-to="an7e-00">파인튜닝 모델 문서 요약</li>
     <li data-cat="AI 기반 분석" data-tool="Claude Code · korean-corpus-tools" data-to="an8-00">LLM 기반 담화·화용·프레임 분석</li>
     <li data-cat="AI 기반 분석" data-tool="korean-corpus-tools" data-to="an9-00">대안 설명과 민감도 에이전트 검토</li>
     <li data-cat="AI 기반 분석" data-tool="Claude Code · HTML" data-to="an10-00">통합 분석 시각화 대시보드</li>
@@ -1872,6 +1875,90 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 <section id="an7b-03" data-stop="분석 결과" data-pic="icon:chart">
   <h2>개체명 인식 결과 확인과 정리</h2>
   <p data-do="look" data-shot="an7b-result" data-at="28 80 1144 98">[예시] 개체명 인식(NER) 추론 및 검증 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="파인튜닝 모델 혐오 표현 탐지" data-group="데이터 분석">
+
+<section id="an7c-00" data-list>
+  <h2>파인튜닝 모델 혐오 표현 탐지<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="an7c-01" data-stop="분석 목적" data-pic="icon:target">
+  <h2>혐오 표현 탐지 모델과 범주 확인</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1157 28" data-text="44 156 1097 28" data-typed="t:a7c_pick" data-n="62"><q>Hugging Face에서 한국어 혐오 표현 탐지 모델(UnSmile 등)을 찾아 범주와 라이선스를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7c_pick_run" data-at="14 202 1150 92">[예시] 탐지 모델과 범주 확인하기</p>
+  <aside><b>재현과 윤리 기준</b>라벨 정의·임계값(0.5)·모델 버전을 먼저 명세하고, 개인정보가 남지 않도록 비식별화합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7c-02" data-stop="분석 방법" data-pic="icon:loop">
+  <h2>댓글 추론, 표본 대조 및 분포 시각화</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1144 28" data-text="44 156 1084 28" data-typed="t:a7c_infer" data-n="53"><q>선택한 모델로 댓글 말뭉치를 추론하고 사람 표본 30건 대조와 유형별 분포 시각화를 만들어 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7c_infer_run" data-at="14 202 1150 92">[예시] 탐지 결과와 오탐 점검 확인하기</p>
+  <aside><b>반증 검토</b>인용문·풍자·반어 표현이 혐오로 오탐되는 사례를 사람 표본으로 반드시 분리해 검토합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7c-03" data-stop="분석 결과" data-pic="icon:chart">
+  <h2>혐오 표현 탐지 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="an7c-result" data-at="28 80 1144 98">[예시] 혐오 표현 탐지 및 검증 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="파인튜닝 모델 문서·담화 유형 분류" data-group="데이터 분석">
+
+<section id="an7d-00" data-list>
+  <h2>파인튜닝 모델 문서·담화 유형 분류<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="an7d-01" data-stop="분석 목적" data-pic="icon:target">
+  <h2>제로샷·문서 분류 모델과 범주 명세</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1108 28" data-text="44 156 1048 28" data-typed="t:a7d_pick" data-n="56"><q>Hugging Face에서 한국어 문서·제로샷 분류 모델을 찾아 지원 언어와 평가 지표를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7d_pick_run" data-at="14 202 1150 92">[예시] 분류 모델과 지표 확인하기</p>
+  <aside><b>재현 기준</b>범주 이름과 정의 문구(가설 템플릿)에 따라 분류 결과가 달라지므로 명세를 파일로 고정합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7d-02" data-stop="분석 방법" data-pic="icon:loop">
+  <h2>담화 범주 분류와 혼동 행렬 시각화</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1170 28" data-text="44 156 1121 28" data-typed="t:a7d_infer" data-n="55"><q>연구자가 정한 담화 범주로 전체 문서를 분류하고 사람 표본 30건 대조와 혼동 행렬을 시각화해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7d_infer_run" data-at="14 202 1150 92">[예시] 분류 성능과 혼동 행렬 확인하기</p>
+  <aside><b>시각화 검토</b>혼동 행렬을 눈으로 확인하면 서로 자주 섞이는 경계 범주의 정의를 정교하게 다듬을 수 있습니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7d-03" data-stop="분석 결과" data-pic="icon:chart">
+  <h2>문서 분류 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="an7d-result" data-at="28 80 1144 98">[예시] 문서·담화 유형 분류 요약 확인하기</p>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+</article>
+<article data-title="파인튜닝 모델 문서 요약" data-group="데이터 분석">
+
+<section id="an7e-00" data-list>
+  <h2>파인튜닝 모델 문서 요약<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="an7e-01" data-stop="분석 목적" data-pic="icon:target">
+  <h2>한국어 요약 모델 선정과 입력 길이 확인</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1170 28" data-text="44 156 1121 28" data-typed="t:a7e_pick" data-n="59"><q>Hugging Face에서 한국어 문서 요약 파인튜닝 모델을 찾아 최대 입력 길이와 라이선스를 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7e_pick_run" data-at="14 202 1150 92">[예시] 요약 모델과 최대 토큰 확인하기</p>
+  <aside><b>재현 기준</b>최대 입력 길이를 넘는 긴 문서의 분할 방식과 생성 파라미터(beam, max_length)를 먼저 기록합니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7e-02" data-stop="분석 방법" data-pic="icon:loop">
+  <h2>문서 요약, 사실 대조 및 압축률 시각화</h2>
+  <p data-do="type" data-shot="t:yt0" data-at="14 156 1060 28" data-text="44 156 1000 28" data-typed="t:a7e_infer" data-n="50"><q>긴 문서 50건을 요약하고 원문 핵심 사실 대조(환각 점검)와 압축률 분포를 시각화해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="look" data-shot="t:a7e_infer_run" data-at="14 202 1150 92">[예시] 사실 대조와 압축률 분포 확인하기</p>
+  <aside><b>반증 검토</b>요약문 속 숫자·연도·인명이 원문에 실제로 있는지 자동 대조해 환각(오기재)을 걸러냅니다.<br>터미널 응답은 사용자마다 다를 수 있습니다.</aside>
+</section>
+
+<section id="an7e-03" data-stop="분석 결과" data-pic="icon:chart">
+  <h2>문서 요약 결과 확인과 정리</h2>
+  <p data-do="look" data-shot="an7e-result" data-at="28 80 1144 98">[예시] 문서 요약 및 사실 대조 요약 확인하기</p>
   <p data-do="type" data-shot="t:yt0" data-at="14 156 771 28" data-text="44 156 711 28" data-typed="t:yt_move" data-n="34"><q>끝난 파일을 내 프로젝트의 디렉토리 구조에 맞게 이동시켜 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
