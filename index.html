@@ -133,7 +133,16 @@ header:has(+ #order:not(:empty)) { border-radius:var(--r-md) var(--r-md) 0 0; bo
 .kit { position:absolute; translate:-50% -50%; padding:0 12px; background:#fff; color:var(--sub); font-size:19px; font-weight:700; line-height:30px; white-space:nowrap; } .map a em { display:block; height:20px; white-space:nowrap; } .map a em svg { width:18px; height:18px; fill:#D3D7DA; } .map a em .on { fill:#FFB81C; }
 .shelf { padding:16px 28px 20px; display:flex; flex-direction:column; gap:10px; }
 .shelf-tip { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 18px; border-radius:var(--r-md); background:var(--blue-bg); border:1.5px solid var(--blue-bd); } .shelf-tip span { font-size:16px; font-weight:600; color:var(--ink); }
+.shelf-tip.combo { background:var(--orange-bg); border-color:var(--orange); }
 #cards .shelf-tip a { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border:2px solid var(--blue); border-radius:var(--r-sm); background:#fff; color:var(--blue); font-size:15px; font-weight:700; } #cards .shelf-tip a:hover { border-color:var(--orange); background:var(--orange); color:#fff; } .shelf-tip img { width:20px; height:20px; object-fit:contain; }
+#cards .shelf-tip.combo a { border-color:var(--orange); color:var(--orange-ink); } #cards .shelf-tip.combo a:hover { background:var(--orange); color:#fff; }
+#cards .combo-item { display:flex; align-items:center; gap:14px; padding:0 18px; width:100%; height:100%; border:1.5px solid #D5D8DA; border-radius:12px; background:#fff; text-align:left; transition:border-color .15s, translate .15s; }
+#cards .combo-item:hover { border-color:var(--orange); background:#FFF8F4; translate:0 -2px; }
+#cards .combo-item i { display:grid; place-items:center; width:36px; height:36px; flex:none; }
+#cards .combo-item i img { width:34px; height:34px; object-fit:contain; }
+#cards .combo-item i svg { width:30px; height:30px; fill:none; stroke:var(--blue); stroke-width:1.6; }
+#cards .combo-item b { display:block; font-size:21px; font-weight:700; color:var(--ink); line-height:1.25; }
+#cards .combo-item em { display:block; font-size:16px !important; color:var(--sub); line-height:1.3; margin-top:2px; }
 .shelf-grid { display:grid; grid-template-columns:124px 1fr; gap:8px 14px; align-items:stretch; } .shelf h3 { align-self:center; margin:0; font-size:17px; line-height:1.35; word-break:keep-all; } .shelf-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
 #cards .shelf-row a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:76px; padding:8px; border:1.5px solid #C6CBCF; border-radius:var(--r-md); background:#fff; text-align:center; line-height:1.2; transition:translate .15s; } #cards .shelf-row a:hover { border-color:var(--orange); translate:0 -2px; } .shelf-row i { display:grid; place-items:center; width:32px; height:32px; } .shelf-row i img { width:30px; height:30px; object-fit:contain; } .shelf-row i svg { width:28px; height:28px; fill:none; stroke:var(--blue); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .shelf-row b { font-size:15px; }
 .shelf-sep { border:0; border-top:1.5px solid var(--line); margin:4px 0; }
@@ -676,6 +685,14 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <small data-when>설치</small>
 </section>
 
+<section id="plug-combo" data-kit="조합" data-pic="logo:clawd.svg" data-cards data-scene="combo">
+  <h2>추천 플러그인 조합<span>작업별 도구 구성</span></h2>
+  <p data-do="card" data-term="Claude Code" data-ex="하나의 프롬프트로 여러 도구를 조합해 실행">상위 에이전트</p>
+  <p data-do="card" data-term="문헌 조사와 지식 베이스">plug-aside|Aside|웹 탐색과 자료 수집;;plug-05|Obsidian|문서 작성과 연결;;plug-06|Graphify|지식 그래프 생성;;plug-01|claude-mem|이전 작업 기억</p>
+  <p data-do="card" data-term="데이터 수집과 관리">plug-gdata|Google Data API|공식 데이터 수집;;plug-playwright|Playwright|브라우저 자동화;;plug-firecrawl|Firecrawl|웹 마크다운 추출;;plug-gdrive|Google Drive|클라우드 문서 연결</p>
+  <p data-do="card" data-term="문서 작성과 발표">plug-07|HWPX|한글 문서 작성;;plug-pandoc|Pandoc|문서 형식 변환;;plug-08|PowerPoint MCP|발표 자료 편집;;plug-09|Diagram Design|도표와 그래프 제작</p>
+</section>
+
 <section id="plug-trend" data-kit="추천" data-pic="logo:trendshift.png">
   <h2>Trendshift<span>확장 기능 찾기</span></h2>
   <p data-do="look" data-shot="trendshift" data-at="32 230 804 420"><q>trendshift.io/weekly</q> 접속 후 주간 인기 저장소 확인하기</p>
@@ -997,8 +1014,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
     <li data-sec="현대 자료" data-cat="텍스트" data-tool="KCI Open API" data-to="sch-00">학술 논문 서지 수집</li>
     <li data-sec="현대 자료" data-cat="멀티모달" data-tool="모두의 말뭉치 Open API" data-to="modu-00">모두의 말뭉치 수집</li>
     <li data-sec="현대 자료" data-cat="멀티모달" data-tool="AI Hub CLI" data-to="aihub-00">AI 학습용 데이터 수집</li>
-    <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
     <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="Upstage API" data-to="col-00">OCR</li>
+    <li data-sec="고전 자료" data-cat="텍스트·이미지" data-tool="한국고전종합DB Open API" data-to="cls-00">고전 원문과 번역문 수집</li>
   </ul>
 </section>
 </article>
@@ -1482,7 +1499,7 @@ const at = (x, y, w, h, k, cls, body) => `<div${k === '' ? '' : ` data-k="${k}"`
 const draw = (k, body) => `<svg${k === '' ? '' : ` data-k="${k}"`} viewBox="0 0 1200 760" style="left:0;top:0;width:1200px;height:760px">${body}</svg>`;
 const said = (q, l) => `❯ ${q}` + l.filter(Boolean).map((x) => `<br><span class="hot">⏺</span> ${x}`).join('');
 const under = (s) => s.includes(' (') ? `<div>${s.replace(/ (\(.*)/, '<em style="display:block;font-size:20px;font-weight:500;white-space:nowrap">$1</em>')}</div>` : s;   // 괄호 안은 아래에 작게
-const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool', 'ocr_cmp', 'kb_ref', 'docs'];   // 필수 용어: 빨리 나오는 장면
+const QUICK = ['range', 'compare', 'hub', 'window', 'terminal', 'list', 'modes', 'ko', 'orch', 'herdr', 'herdr_ex', 'tool', 'ocr_cmp', 'kb_ref', 'docs', 'combo'];   // 필수 용어: 빨리 나오는 장면
 const parts = (d) => d.split(/, (?![^(]*\))/).filter(Boolean);   // 쉼표로 나눈 칸. 괄호 안의 쉼표는 나누지 않는다
 const head = (x, e = '') => `<div class="row"><div class="ic">${x.i}</div><strong>${x.t}</strong>${e && `<em>${e}</em>`}</div>`, name = (x) => `<div style="display:flex;flex-direction:column;justify-content:center;height:100%"><strong>${x.t}</strong><em>${x.e}</em></div>`;
 const SCENE = {
@@ -1574,6 +1591,21 @@ const SCENE = {
     const line = ([p, q], s) => `<path d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}" style="stroke:${s ? 'var(--orange);stroke-width:10' : '#8FA6B8;stroke-width:4'}"/>`, ball = ([x, y, R, s], on) => `<circle cx="${x}" cy="${y}" r="${R}" stroke-width="4" fill="${on ? 'var(--blue)' : '#fff'}"/><text x="${x}" y="${y + (s.length > 4 ? 7 : 9)}" ${on ? 'style="fill:#fff;font-size:32px"' : s.length > 4 ? 'style="font-size:21px"' : ''}>${s}</text>`;
     return draw(2, E.map((e) => line(e)).join('')) + draw(1, line([0, 1], true) + ball(N[1])) + draw(2, N.slice(2).map((n) => ball(n)).join('')) + draw(0, ball(N[0], true))
       + [a, b, c].map((x, i) => at(800, 96 + 210 * i, 350, 0, i, 'def', def(x))).join(''); },
+  combo: ([top, ...cols]) => {
+    const xs = [44, 422, 800], w = 356, cx = xs.map((x) => x + w / 2);
+    const bus = `M600 176V218M${cx[0]} 218H${cx[2]}` + cx.map((x) => `M${x} 218V252`).join('');
+    return draw(0, `<path stroke="var(--blue)" stroke-width="5" d="${bus}"/>`)
+      + at(180, 32, 840, 144, 0, 'cell ink box', `<div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:0 32px"><img src="그림/로고/clawd.svg" alt="" style="width:68px;height:68px;flex:none"><div style="text-align:left"><strong style="display:block;font-size:38px;color:#fff;line-height:1.2">${top.t}</strong><em style="display:block;margin-top:6px;font-size:22px!important;color:#CBD4DC">${top.e}</em></div></div>`)
+      + cols.map((col, ci) => {
+        const items = col.d.split(';;').map((s) => s.split('|')), cls = ci === 1 ? 'only' : 'fill', hc = ci === 1 ? '#B4552B' : 'var(--ink)';
+        return at(xs[ci], 252, w, 474, ci + 1, `cell ${cls} box`, '')
+          + at(xs[ci], 270, w, 54, ci + 1, '', `<div style="text-align:center"><strong style="font-size:26px;color:${hc}">${col.t}</strong></div>`)
+          + items.map(([id, label, role], ri) => {
+            const sec = document.getElementById(id), pic = sec ? emblem(sec, label) : '';
+            return at(xs[ci] + 16, 336 + ri * 94, w - 32, 82, ci + 1, '', `<a class="combo-item" href="#${id}"><i>${pic}</i><div><b>${label}</b><em>${role}</em></div></a>`);
+          }).join('');
+      }).join('');
+  },
 };
 const DRAW = {phone: '<rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M10.500 18h3"/>', laptop: '<rect x="3.500" y="5" width="17" height="11.500" rx="1.800"/><path d="M1.500 19h21"/>', studio: '<rect x="3.500" y="6.500" width="17" height="11" rx="2.500"/><path d="M6.500 14h2M11 14h2M15.500 14h2"/>', app: '<rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8.500 21h7M12 17v4"/>', image: '<rect x="3" y="4.500" width="18" height="15" rx="2"/><circle cx="8.500" cy="10" r="1.800"/><path d="M4 17.500l5-4.500 3.500 3 4-4.500 4 4.500"/>', web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>', search: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>', graph: '<circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5.500" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5.500" cy="19" r="2"/><circle cx="19.500" cy="17.500" r="2"/><path d="M9.800 10L6 6.900M14.200 9.900l3.400-3.500M10 14.200l-3.200 3.400M14.600 13.500l3.200 2.700"/>', folder: '<path d="M3 6.500A1.500 1.500 0 0 1 4.500 5H9l2 2.500h8.500A1.500 1.500 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', rules: '<path d="M4 6l1.500 1.500L8 5M4 12l1.500 1.500L8 11M4 18l1.500 1.500L8 17M11.500 6.500H20M11.500 12.500H20M11.500 18.500H20"/>', git: '<circle cx="7" cy="5" r="2.300"/><circle cx="7" cy="19" r="2.300"/><circle cx="17" cy="8" r="2.300"/><path d="M7 7.300v9.400M17 10.300c0 4-10 2-10 6"/>', loop: '<path d="M19.500 9A8 8 0 0 0 5 7.500M4.500 15A8 8 0 0 0 19 16.500M5 3v4.500h4.500M19 21v-4.500h-4.500"/>', chart: '<path d="M3.500 3.500v17h17M7.500 17v-5M12 17V7M16.500 17v-8"/>', memory: '<path d="M4 6c0-3.300 16-3.300 16 0v12c0 3.300-16 3.300-16 0zM4 6c0 3.300 16 3.300 16 0M4 12c0 3.300 16 3.300 16 0"/>', code: '<path d="M8 6.500L2.500 12 8 17.500M16 6.500l5.500 5.500-5.500 5.500M13.500 4l-3 16"/>', spark: '<path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15.500v5M16.500 18h5"/>', text: '<path d="M4 5h16M4 10h16M4 15h10M4 20h6M16 20l4-4"/>', chat: '<path d="M4 4.500h16v11.500H11l-4.500 4V16H4zM8 8.500h8M8 12h5"/>', token: '<path d="M2.500 8.500h5v7h-5zM9.500 8.500h5v7h-5zM16.500 8.500h5v7h-5z"/>', warn: '<path d="M12 3.500L22 20.500H2zM12 10v5M12 17.800v.2"/>', doc: '<path d="M6 2.500h8l4 4v15H6zM14 2.500v4h4M9 11h6M9 14.500h6M9 18h4"/>', chip: '<path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3.500V7M15 3.500V7M9 17v3.500M15 17v3.500M3.500 9H7M3.500 15H7M17 9h3.500M17 15h3.500"/>', gauge: '<path d="M3.500 17a8.500 8.500 0 0 1 17 0M12 17l4-5.500M3.500 17h2M18.500 17h2M12 8.500v2"/>', hook: '<path d="M12 6.500V15a4 4 0 0 1-8 0v-2l2.500 2.500M12 6.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>', plug: '<path d="M8.500 2.500V8M15.500 2.500V8M6 8h12v3.500a6 6 0 0 1-12 0zM12 17.500v4"/>'};
 const flat = (a) => a.do === 'card' || a.do === 'menu', steps = (a) => kids(a).filter((s) => !('cover' in s.dataset || 'list' in s.dataset || 'home' in s.dataset));   // 간지와 목록은 단계 수에서 뺀다
@@ -1583,13 +1615,15 @@ const stops = (own) => own.reduce((m, e) => { if (e.dataset.stop || !m.length ||
 const emblem = (e, title) => { const v = (e.dataset.pic ?? document.querySelector(`#src [data-term="${title}"]`)?.dataset.pic)?.split(':'); return v?.[0] === 'logo' ? `<img src="그림/로고/${v[1].split('|')[0]}" alt="">` : `<svg viewBox="0 0 24 24">${DRAW[v?.[1] ?? 'plug']}</svg>`; };
 function shelf(box, own, name) {   // 순서 없이 골라 쓰는 목록
   const card = (e) => { const [a] = name(e); return `<a href="#${e.id}"><i>${emblem(e, a)}</i><b>${a}</b></a>`; };
+  const combo = own.find((e) => e.dataset.kit === '조합');
   const tip = own.find((e) => e.dataset.kit === '추천');
   const browsers = own.filter((e) => e.dataset.kit === '에이전트용 브라우저');
-  const main = own.filter((e) => e.dataset.kit !== '추천' && e.dataset.kit !== '에이전트용 브라우저');
+  const main = own.filter((e) => e.dataset.kit !== '조합' && e.dataset.kit !== '추천' && e.dataset.kit !== '에이전트용 브라우저');
   const top3 = [['plug-aside', '🥇'], ['plug-01', '🥈'], ['plug-08', '🥉']].map(([id, lab]) => { const e = own.find((x) => x.id === id); if (!e) return ''; const [a] = name(e); return `<a href="#${e.id}"><span class="m">${lab}</span>${emblem(e, a)}<b>${a}</b></a>`; }).join('');
   $('#top3').innerHTML = top3 ? `<h3>추천 TOP 3</h3><div class="shelf-medals">${top3}</div>` : '';
   box.className = 'shelf';
-  box.innerHTML = (tip ? `<div class="shelf-tip"><span>내 작업에 맞는 플러그인을 찾고 싶다면?</span><a href="#${tip.id}"><img src="그림/로고/trendshift.png" alt="">${name(tip)[0]}</a></div>` : '')
+  box.innerHTML = (combo ? `<div class="shelf-tip combo"><span>Claude Code가 여러 도구를 어떻게 함께 쓰는지 궁금하다면?</span><a href="#${combo.id}"><img src="그림/로고/clawd.svg" alt="">추천 조합 보러가기</a></div>` : '')
+    + (tip ? `<div class="shelf-tip"><span>내 작업에 맞는 플러그인을 찾고 싶다면?</span><a href="#${tip.id}"><img src="그림/로고/trendshift.png" alt="">${name(tip)[0]}</a></div>` : '')
     + `<div class="shelf-grid">${[...new Set(main.map((e) => e.dataset.kit))].map((k) => `<h3>${k}</h3><div class="shelf-row">${main.filter((e) => e.dataset.kit === k).map(card).join('')}</div>`).join('')}</div>`
     + `<p class="shelf-note">※ 일부(Supabase, Figma, Dropbox 등)는 앱 설정의 커넥터 메뉴에서 연결합니다.</p>`
     + (browsers.length ? `<hr class="shelf-sep"><div class="shelf-sub"><strong>에이전트용 브라우저</strong><em>별도 앱</em></div><div class="shelf-grid"><h3>브라우저</h3><div class="shelf-row">${browsers.map(card).join('')}</div></div><div class="shelf-warn"><span>내 로그인 계정으로 실제 행동을 합니다. 민감한 계정에서는 맡길 범위를 먼저 정하세요.</span><a href="#cmd-permissions">/permissions 보기</a></div>` : '');
@@ -1689,6 +1723,7 @@ function order() {   // 한 장에 동작이 둘 이상이면 위에 순서를 �
 const pages = () => [...new Set(path.map((a) => a.s))], first = (s) => { const m = acts.filter((a) => a.s === s); return still && m[0].do === 'card' ? m.at(-1) : m[0]; };
 function show(next, prev) {
   cur = next; const s = cur.s, part = s.parentElement, own = steps(part), n = own.indexOf(s), all = kids(part).find((e) => 'list' in e.dataset) ?? kids(part).find((e) => 'cover' in e.dataset && !part.dataset.group);
+  if (prev?.s !== s) $('#stage').scrollTop = 0;
   if (OS.includes(part.dataset.tab)) tab = part.dataset.tab;
   const open = arts.filter((a) => !OS.includes(a.dataset.tab) || a.dataset.tab === tab), listed = open.filter((a) => !('home' in a.dataset));   // 이전/다음은 고른 운영 체제만 지난다
   path = acts.filter((a) => open.includes(a.s.parentElement)); document.body.classList.toggle('at-home', 'home' in s.dataset);
