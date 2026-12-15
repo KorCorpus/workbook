@@ -97,7 +97,7 @@ edits/                 편집 서버가 쓰는 메모와 수정 기록(Git 제�
 
 ### 시작하기
 - 단계 이름은 대상까지 온전하게 쓴다: VS Code 설치, VS Code 확장 프로그램 설치, Claude Code 로그인, 터미널용 Claude Code 설치, Claude Code 실행(다섯 정거장).
-- Windows 탭(`win-*`)은 Mac과 같은 흐름이다. 화면은 사용자의 Windows 컴퓨터(Herdr의 `desktop`)에서 에이전트가 찍었다(2026-12-15, `assets/screens/win-*.webp`). Windows에만 있는 장: 설치 파일 열기, 설치 마법사, 홈 폴더 신뢰 확인, 작업 폴더 신뢰. Mac과 Windows를 한 장에 섞지 않는다.
+- Windows 탭(`win-*`)은 Mac과 같은 흐름이다. 화면은 사용자의 Windows 컴퓨터(Herdr의 `desktop`)에서 에이전트가 찍었다(2026-12-15, `assets/screens/win-*.webp`). Windows에만 있는 장: 설치 파일 열기, 설치 마법사, 홈 폴더 신뢰 확인, 작업 폴더 신뢰. Mac과 Windows를 한 장에 섞지 않는다. 시작하기 밖의 장은 두 운영체제가 함께 보며 화면은 Mac으로 찍는다. 운영체제마다 다른 단축키가 나오면 Mac과 Windows 단축키를 모두 적는다(2026-12-15 사용자).
 - 수강생이 이유를 궁금해할 단계에는 Claude 캐릭터가 옆에서 설명한다(동작 `<p>` 뒤의 `<aside>`). 지금은 VS Code 로그인, Chat 창, 게시자 신뢰, PATH, 다시 시작, 폴더 신뢰에 있다.
 
 ### 커맨드 익히기
