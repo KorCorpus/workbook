@@ -326,9 +326,179 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 </article>
 <article data-title="시작하기" data-sub="설치와 로그인" data-group="기초 실습" data-tab="Windows">
 
-<section id="win-01" data-empty>
-  <h2>[Windows 설치]</h2>
-  <p>[Windows 화면]</p>
+<section id="win-00" data-list>
+  <h2>시작하기<span>전체 목록</span></h2>
+  <p data-do="menu"></p>
+</section>
+
+<section id="win-01" data-pic="logo:vscode.png" data-stop="VS Code 설치">
+  <h2>VS Code 다운로드</h2>
+  <p data-do="type" data-shot="win-browser0" data-at="76 44 938 32" data-text="128 50 138 20" data-typed="win-browser1" data-n="21">주소 칸에 <q>code.visualstudio.com</q> 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="click" data-shot="win-download" data-at="730 97 206 42"><i class="ui btn">Download for Windows</i> 클릭</p>
+</section>
+
+<section id="win-01b">
+  <h2>설치 파일 열기</h2>
+  <p data-do="click" data-shot="win-download-open" data-at="768 162 48 16">오른쪽 위 <i class="ui tab">다운로드</i>에서 <i class="ui btn">파일 열기</i> 클릭</p>
+</section>
+
+<section id="win-setup">
+  <h2>VS Code 설치 옵션 선택</h2>
+  <p data-do="click" data-shot="win-setup-license" data-at="188 603 138 27"><i class="ui opt">동의합니다</i> 선택</p>
+  <p data-do="click" data-shot="win-setup-license-yes" data-at="807 699 117 34"><i class="ui btn">다음</i> 클릭</p>
+  <p data-do="click" data-shot="win-setup-dir" data-at="807 699 117 34"><i class="ui btn">다음</i> 클릭</p>
+  <p data-do="click" data-shot="win-setup-startmenu" data-at="807 699 117 34"><i class="ui btn">다음</i> 클릭</p>
+  <p data-do="look" data-shot="win-setup-tasks" data-at="192 446 339 29"><i class="ui opt">PATH에 추가</i> 체크 확인하기</p>
+  <p data-do="click" data-shot="win-setup-tasks" data-at="807 699 117 34"><i class="ui btn">다음</i> 클릭</p>
+</section>
+
+<section id="win-setup2">
+  <h2>VS Code 설치</h2>
+  <p data-do="click" data-shot="win-setup-copilot" data-at="188 364 261 27"><i class="ui opt">Don't add the copilot command</i> 선택</p>
+  <p data-do="click" data-shot="win-setup-copilot-no" data-at="807 699 117 34"><i class="ui btn">다음</i> 클릭</p>
+  <p data-do="click" data-shot="win-setup-ready-no" data-at="807 699 117 34"><i class="ui btn">설치</i> 클릭</p>
+  <p data-do="click" data-shot="win-setup-finish" data-at="807 699 117 34"><i class="ui btn">종료</i> 클릭</p>
+</section>
+
+<section id="win-02">
+  <h2>로그인 없이 시작</h2>
+  <p data-do="click" data-shot="win-welcome" data-at="857 614 195 31"><i class="ui btn">Continue without Signing In</i> 클릭</p>
+  <aside><b>여기서 로그인하지 않아도 되나요?</b>VS Code 계정은 필요 없습니다.<br>Claude 로그인은 나중에 합니다.</aside>
+</section>
+
+<section id="win-03">
+  <h2>화면 테마 선택</h2>
+  <p data-do="click" data-shot="win-theme" data-at="152 276 217 93">원하는 테마 클릭</p>
+  <p data-do="click" data-shot="win-theme" data-at="953 614 99 31"><i class="ui btn">Get Started</i> 클릭</p>
+</section>
+
+<section id="win-04">
+  <h2>‘Chat’ 창 닫기</h2>
+  <p data-do="click" data-shot="win-chat" data-at="1169 41 22 22">오른쪽 <i class="ui tab">Chat</i> 탭의 <i class="ui ic">✕</i> 클릭</p>
+  <aside><b>왜 닫나요?</b>Claude Code가 아닌 VS Code의 기본 AI 창입니다.</aside>
+</section>
+
+<section id="win-05" data-pic="logo:extensions.svg" data-stop="확장 프로그램 내 설치">
+  <h2>확장 프로그램 화면 열기</h2>
+  <p data-do="click" data-shot="win-main" data-at="8 215 36 36">왼쪽 사이드바의 <i class="ui ic"><img src="assets/logos/extensions.svg" alt="확장"></i> 확장 아이콘 클릭</p>
+  <kbd>Ctrl+Shift+X</kbd>
+</section>
+
+<section id="win-06">
+  <h2>Claude Code 검색</h2>
+  <p data-do="type" data-shot="win-search0" data-at="57 72 281 26" data-text="64 76 73 18" data-typed="win-search" data-then="win-search" data-n="11"><q>Claude Code</q> 검색</p>
+</section>
+
+<section id="win-07">
+  <h2>Claude Code 확장 프로그램 설치</h2>
+  <p data-do="click" data-shot="win-search" data-at="292 157 40 18">맨 위 <i class="ui tab">Claude Code for VS Code</i>의 <i class="ui btn">Install</i> 클릭</p>
+</section>
+
+<section id="win-08">
+  <h2>게시자 신뢰 확인</h2>
+  <p data-do="click" data-shot="win-trust" data-at="526 491 143 26"><i class="ui btn">Trust Publisher &amp; Install</i> 클릭</p>
+  <aside><b>왜 신뢰하는지 묻나요?</b>확장 프로그램은 내 컴퓨터에서 실행됩니다.<br>게시자가 Anthropic인지 확인하세요.</aside>
+</section>
+
+<section id="win-ko" data-cards data-scene="ko">
+  <h2>VS Code 한국어 설정<span>선택</span></h2>
+  <p data-do="card" data-term="1. 확장 검색" data-ex="Ctrl+Shift+X">Korean</p>
+  <p data-do="card" data-term="2. 언어 팩 설치" data-ex="Korean Language Pack for Visual Studio Code">Install 클릭</p>
+  <p data-do="card" data-term="3. 재시작" data-ex="오른쪽 아래 알림창">Change Language and Restart 클릭</p>
+</section>
+
+<section id="win-09" data-pic="logo:claude.svg" data-stop="로그인">
+  <h2>Claude Code 열기</h2>
+  <p data-do="click" data-shot="win-installed" data-at="8 259 36 36">왼쪽 사이드바의 <i class="ui ic"><img src="assets/logos/claude.svg" alt="Claude Code"></i> Claude Code 아이콘 클릭</p>
+</section>
+
+<section id="win-10">
+  <h2>Claude Code 로그인</h2>
+  <p data-do="click" data-shot="win-login" data-at="65 287 265 57"><i class="ui btn">Claude.ai subscription</i> 클릭 후 유료 계정으로 로그인</p>
+</section>
+
+<section id="win-11">
+  <h2>새 세션 열기</h2>
+  <p data-do="click" data-shot="win-claude" data-at="295 41 22 22">위쪽 <i class="ui ic">+</i> 클릭</p>
+</section>
+
+<section id="win-11b">
+  <h2>홈 폴더 신뢰 확인</h2>
+  <p data-do="click" data-shot="win-trust-folder-ext" data-at="685 473 97 23"><i class="ui btn">Trust folder</i> 클릭</p>
+</section>
+
+<section id="win-12">
+  <h2>안내 창 닫기</h2>
+  <p data-do="click" data-shot="win-newsession" data-at="1149 224 22 22">안내 창의 <i class="ui ic">✕</i> 클릭</p>
+</section>
+
+<section id="win-13" data-pic="logo:terminal.png" data-stop="터미널 내 설치">
+  <h2>터미널 내 Claude Code 설치</h2>
+  <p data-do="type" data-shot="win-prompt0" data-at="790 637 389 74" data-text="802 650 277 18" data-typed="win-prompt1" data-n="32"><q>터미널에서도 Claude Code를 쓸 수 있게 설치해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+<section id="win-14">
+  <h2>PATH 설정</h2>
+  <p data-do="type" data-shot="win-prompt0" data-at="790 637 389 74" data-text="802 650 335 18" data-typed="win-prompt2" data-n="38"><q>터미널에서 claude 명령이 바로 실행되도록 PATH를 설정해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+  <aside><b>PATH가 무엇인가요?</b>터미널이 프로그램을 찾는 폴더 목록입니다.<br>등록하면 ‘claude’만 입력해도 실행됩니다.</aside>
+</section>
+
+<section id="win-15">
+  <h2>VS Code 재시작</h2>
+  <p data-do="click" data-shot="win-menu-file" data-at="40 615 322 24"><i class="ui tab">File</i> 메뉴의 <i class="ui btn">Exit</i> 클릭</p>
+  <aside><b>왜 재시작하나요?</b>재시작해야 새 PATH가 적용됩니다.</aside>
+  <p data-do="key" data-shot="" data-then="win-prompt0">VS Code 다시 실행하기</p>
+</section>
+
+<section id="win-16">
+  <h2>설치 확인</h2>
+  <p data-do="type" data-shot="win-prompt0" data-at="790 637 389 74" data-text="802 650 277 18" data-typed="win-prompt3" data-n="31"><q>새 터미널에서 claude 명령이 실행되는지 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+<section id="win-folder" data-pic="logo:clawd.svg" data-stop="실행">
+  <h2>작업 폴더 만들기</h2>
+  <p data-do="click" data-shot="win-folder0" data-at="69 140 258 26"><i class="ui btn">Open Folder</i> 클릭</p>
+  <kbd>Ctrl+K Ctrl+O</kbd>
+  <p data-do="click" data-shot="win-folder1" data-at="229 178 70 26"><i class="ui tab">바탕 화면</i>에서 <i class="ui btn">새 폴더</i> 클릭</p>
+  <p data-do="type" data-shot="win-folder2a" data-at="742 311 71 19" data-text="745 312 66 17" data-typed="win-folder2" data-n="8">‘폴더명’ 입력 후 <kbd>Enter</kbd></p>
+  <p data-do="click" data-shot="win-folder3" data-at="818 599 107 26" data-then="win-folder4"><i class="ui btn">Select folder</i> 클릭</p>
+</section>
+
+<section id="win-folder-trust">
+  <h2>작업 폴더 신뢰</h2>
+  <p data-do="click" data-shot="win-folder4" data-at="521 37 49 22">위쪽 파란 띠의 <i class="ui btn">Manage</i> 클릭</p>
+  <p data-do="click" data-shot="win-trust-workspace" data-at="324 565 89 26"><i class="ui btn">Trust</i> 클릭</p>
+  <p data-do="click" data-shot="win-trust-workspace-done" data-at="1049 96 22 22"><i class="ui ic">✕</i> 클릭</p>
+</section>
+
+<section id="win-17">
+  <h2>터미널 열기</h2>
+  <p data-do="click" data-shot="win-prompt9" data-at="1010 7 22 22">오른쪽 위의 <i class="ui ic"><svg viewBox="0 0 16 16"><path d="M2 2.500h12v11H2zM2 9.500h12" fill="none" stroke="currentColor" stroke-width="1.300"></path><path d="M2 9.500h12v4H2z" fill="currentColor"></path></svg></i> 패널 아이콘 클릭</p>
+  <kbd>Ctrl+J</kbd>
+</section>
+
+<section id="win-18">
+  <h2>터미널에서 Claude Code 실행</h2>
+  <p data-do="type" data-shot="win-term0" data-at="637 510 400 20" data-text="639 511 44 17" data-typed="win-termcmd" data-n="6"><q>claude</q> 입력 후 <kbd>Enter</kbd></p>
+</section>
+
+<section id="win-19">
+  <h2>폴더 신뢰 확인</h2>
+  <p data-do="look" data-shot="win-start" data-at="378 630 190 34" data-then="win-start-yes"><kbd>↓</kbd>로 <i class="ui opt">Yes, I trust this folder</i> 선택 후 <kbd>Enter</kbd></p>
+  <aside><b>왜 신뢰하는지 묻나요?</b>저는 폴더의 파일을 읽고, 고치고, 실행할 수 있습니다.<br>직접 만들었거나 믿을 수 있는 폴더만 ‘Yes’를 선택하세요.</aside>
+</section>
+
+<section id="win-20">
+  <h2>실행 확인</h2>
+  <p data-do="look" data-shot="win-run" data-at="374 509 260 54">로고와 버전 확인하기</p>
+</section>
+
+<section id="win-21" data-cards data-scene="modes">
+  <h2>실행 모드</h2>
+  <p data-do="card" data-term="기본 실행" data-ex="작업마다 확인 후 실행">claude</p>
+  <p data-do="card" data-term="YOLO 모드" data-ex="확인 없이 바로 실행 (시작할 때만 입력)">claude --dangerously-skip-permissions</p>
+  <p data-do="card" data-term="실행 중 모드 전환" data-ex="YOLO 모드는 전환 불가">default (기본 모드), accept edits (자동 편집 모드), plan mode (계획 모드)</p>
+  <ul data-words hidden><li>Shift + Tab</li></ul>
 </section>
 
 </article>
