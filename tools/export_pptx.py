@@ -2,7 +2,7 @@
 # dependencies = ["python-pptx", "pillow", "beautifulsoup4"]
 # ///
 """워크북(index.html)에서 고른 단계만 PPTX로 만든다.
-사용: uv run pptx로.py 템플릿.pptx 결과.pptx mac-01 mac-05 …   (단계를 적지 않으면 채워진 단계 전부. 템플릿은 ‘본문 05 토론’ 레이아웃이 있는 강의 파일)"""
+사용: uv run tools/export_pptx.py 템플릿.pptx 결과.pptx mac-01 mac-05 …   (단계를 적지 않으면 채워진 단계 전부. 템플릿은 ‘본문 05 토론’ 레이아웃이 있는 강의 파일)"""
 import copy, re, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
@@ -11,7 +11,7 @@ from pptx import Presentation
 from pptx.util import Pt
 sys.path.insert(0, str(Path.home() / '.claude/skills/deliverables/scripts'))
 from make_pptx import BLUE, F, FB, NAVY, SUB, box, write
-HERE, LAYOUT = Path(__file__).parent, '본문 05 토론'
+HERE, LAYOUT = Path(__file__).resolve().parent.parent, '본문 05 토론'
 def text(sl, y, t, size, font=F, color=NAVY):
     b = sl.shapes.add_textbox(Pt(60), Pt(y), Pt(840), Pt(size * 1.8)); write(b.text_frame, [(t, size, font, color)], m=0); return y + size * 1.8 + 6
 def main(template, out, *ids):

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인문학도를 위한 Claude Code Workbook</title>
 <!-- 내용은 아래 #src만 고친다. article = 왼쪽 탭(data-title, 묶는 이름은 data-group)과 위쪽 탭(data-tab), section = 단계, p = 동작 하나(‘다음’ 한 번).
-     p: data-do click | type | key | look, data-shot 바탕 화면(화면/이름.webp, t:이름은 화면/터미널.js), data-at 강조할 곳 “x y 너비 높이”(1200×760 기준)
+     p: data-do click | type | key | look, data-shot 바탕 화면(assets/screens/이름.webp, t:이름은 js/terminal.js), data-at 강조할 곳 “x y 너비 높이”(1200×760 기준)
         입력은 data-typed 입력된 화면, data-text 글자 자리, data-n 글자 수, data-then 입력 뒤 화면
      p 안의 q는 입력할 말(누르면 복사). i.ui는 화면에 있는 이름(btn 버튼 | tab 탭 | ic 아이콘 | opt 터미널 선택지). p 뒤의 aside는 캐릭터의 설명. section의 data-star는 중요도(3~5), data-kit은 전체 목록에서 한 줄에 놓을 주제. section의 data-stop(이름|설명)은 로드맵의 한 정거장이 시작되는 장(다음 data-stop 앞까지 한 정거장). 전체 목록의 data-pick은 순서 없이 골라 쓰는 목록(로드맵 대신 진열대). p 뒤의 kbd는 단축키, small은 설명이나 쓰임.
-     용어 장면: section에 data-cards와 data-scene(SCENE의 이름), p에 data-do=card, data-term, data-ex(예시), 그림 속 글은 ul data-words에 순서대로, data-pic(logo:그림/로고/의 파일 | icon:DRAW의 이름). img는 인쇄와 PPTX에 나온다. data-empty는 아직 채우지 않은 단계.
-     특강용 PPTX: uv run pptx로.py 템플릿.pptx 결과.pptx mac-01 mac-07 … -->
+     용어 장면: section에 data-cards와 data-scene(SCENE의 이름), p에 data-do=card, data-term, data-ex(예시), 그림 속 글은 ul data-words에 순서대로, data-pic(logo:assets/logos/의 파일 | icon:DRAW의 이름). img는 인쇄와 PPTX에 나온다. data-empty는 아직 채우지 않은 단계.
+     특강용 PPTX: uv run tools/export_pptx.py 템플릿.pptx 결과.pptx mac-01 mac-07 … -->
 <style>
 /* 1. 디자인 토큰 */
 :root {
@@ -106,9 +106,9 @@ header:has(+ #order:not(:empty)) { border-radius:var(--r-md) var(--r-md) 0 0; bo
 .term header { height:36px; min-height:0; gap:10px; padding:0 14px; background:#2A2E32; border:0; border-radius:0; } .term header i { width:13px; height:13px; border-radius:50%; background:#FF5F57; } .term header i + i { background:#FEBC2E; } .term header i + i + i { background:#28C840; }
 .term pre { margin:0; padding:2px 20px; font:20px/24px Menlo,Consolas,monospace; font-size-adjust:ch-width .602; white-space:pre; } .term pre div { height:24px; } .term pre i { display:inline-block; font-style:normal; text-align:center; height:24px; line-height:24px; vertical-align:top; font-size:20px; font-family:Menlo,"Apple SD Gothic Neo","Malgun Gothic",monospace; } .term .w { display:inline-block; white-space:pre; height:24px; vertical-align:top; overflow:visible; }
 
-/* 6. 홈: 도트 마을(화면/마을.js) */
+/* 6. 홈: 도트 마을(js/village.js) */
 .at-home :is(#play,#pace,#prev,#next,#steps) { display:none; }
-@font-face { font-family:Galmuri11; src:url(그림/글꼴/Galmuri11.woff2); font-display:block; } @font-face { font-family:Galmuri11; font-weight:700; src:url(그림/글꼴/Galmuri11-Bold.woff2); font-display:block; }
+@font-face { font-family:Galmuri11; src:url(assets/fonts/Galmuri11.woff2); font-display:block; } @font-face { font-family:Galmuri11; font-weight:700; src:url(assets/fonts/Galmuri11-Bold.woff2); font-display:block; }
 .at-home #stage { background:none; border:0; border-radius:0; }
 .village { --body:#D97757; --dim:#B65A3C; position:absolute; inset:6px 0 8px; border:5px solid var(--ink); border-radius:80px 80px 120px 120px; background:var(--body); box-shadow:inset 0 9px 0 #E99A7F, inset 0 -16px 0 var(--dim); font-family:Galmuri11,"IBM Plex Sans KR",sans-serif; font-weight:400; } .village button { border-radius:0; }
 .village .lcd { position:absolute; left:163px; top:42px; width:864px; height:576px; overflow:hidden; outline:26px solid var(--ink); border-radius:4px; } .village canvas { display:block; width:864px; height:576px; image-rendering:pixelated; }
@@ -238,7 +238,7 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
 </style>
 </head>
 <body>
-<nav aria-label="목차"><h1><a href="#home"><img src="그림/로고/clawd.svg" alt=""><span><small>인문학도를 위한</small><b>Claude Code<br>Workbook</b></span></a></h1></nav>
+<nav aria-label="목차"><h1><a href="#home"><img src="assets/logos/clawd.svg" alt=""><span><small>인문학도를 위한</small><b>Claude Code<br>Workbook</b></span></a></h1></nav>
 <div id="grip" role="separator" aria-orientation="vertical" aria-label="목차 너비" tabindex="0" title="목차 너비"></div>
 <main>
 <div id="way" role="navigation" aria-label="로드맵에서 지금 위치"></div>
@@ -247,12 +247,12 @@ footer > div { display:flex; align-items:center; gap:10px; } footer > :last-chil
   <div id="cam"><div class="shot" id="was"></div><div class="shot" id="now"></div><div class="shot" id="typed"></div><div class="shot" id="then"></div></div>
   <div id="cards"></div>
   <div id="ring"></div>
-  <div id="guide" hidden><img src="그림/로고/clawd.svg" alt="Claude"><p></p></div>
+  <div id="guide" hidden><img src="assets/logos/clawd.svg" alt="Claude"><p></p></div>
   <div id="say" aria-live="polite"></div>
   <div id="mouse" aria-hidden="true"><i></i><svg viewBox="0 0 29 33"><path d="M2.500 2v23.500l6.200-5.600 4.200 10 4.700-2-4.200-9.700h8.600z" fill="#fff" stroke="#23282E" stroke-width="2.200" stroke-linejoin="round"/></svg></div>
   <div id="blank"></div>
   <div id="toast" role="status"></div>
-  <div id="cheer" hidden role="dialog" aria-modal="true"><canvas></canvas><div class="box"><img src="그림/로고/clawd.svg" alt=""><h3></h3><p></p><div class="btns"></div></div></div>
+  <div id="cheer" hidden role="dialog" aria-modal="true"><canvas></canvas><div class="box"><img src="assets/logos/clawd.svg" alt=""><h3></h3><p></p><div class="btns"></div></div></div>
   <div id="clip" hidden role="dialog" aria-modal="true"><div class="box"><div class="top"><strong></strong><button type="button" aria-label="닫기">✕</button></div><video controls playsinline><track kind="subtitles" srclang="ko" label="한국어" default></video><div class="foot"><span></span><a target="_blank" rel="noopener">YouTube에서 원본 보기</a></div></div></div>
 </div></div>
 <footer><div><button id="play">정지</button><div id="pace"><button id="speed" aria-haspopup="true" aria-expanded="false"></button><div id="speeds" hidden><button value="0.5">0.5배</button><button value="0.75">0.75배</button><button value="1">1배</button><button value="1.5">1.5배</button><button value="2">2배</button></div></div></div><div id="steps"><output id="count"></output></div><div><button id="prev">이전</button><button id="next">다음</button></div></footer>
@@ -341,54 +341,54 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="mac-01" data-pic="logo:vscode.png" data-stop="VS Code 설치">
   <h2>VS Code 다운로드</h2>
-  <img src="그림/mac01.png" alt="VS Code 내려받기 화면" width="1680" height="600">
+  <img src="assets/slides/mac01.png" alt="VS Code 내려받기 화면" width="1680" height="600">
   <p data-do="type" data-shot="browser0" data-at="210 12 780 36" data-text="235 18 162 24" data-typed="browser1" data-n="22">주소 칸에 <q>code.visualstudio.com</q> 입력 후 <kbd>Enter</kbd></p>
   <p data-do="click" data-shot="download" data-at="784 77 212 42"><i class="ui btn">Download for Mac</i> 클릭</p>
 </section>
 
 <section id="mac-02">
   <h2>로그인 없이 시작</h2>
-  <img src="그림/mac02.png" alt="로그인 없이 시작 화면" width="1920" height="1140">
+  <img src="assets/slides/mac02.png" alt="로그인 없이 시작 화면" width="1920" height="1140">
   <p data-do="click" data-shot="welcome" data-at="858 616 186 30"><i class="ui btn">Continue without Signing In</i> 클릭</p>
   <aside><b>여기서 로그인하지 않아도 되나요?</b>VS Code 계정은 필요 없습니다.<br>Claude 로그인은 나중에 합니다.</aside>
 </section>
 
 <section id="mac-03">
   <h2>화면 테마 선택</h2>
-  <img src="그림/mac03.png" alt="화면 테마 선택 화면" width="1920" height="1140">
+  <img src="assets/slides/mac03.png" alt="화면 테마 선택 화면" width="1920" height="1140">
   <p data-do="click" data-shot="theme" data-at="151 274 294 118">원하는 테마 클릭</p>
   <p data-do="click" data-shot="theme" data-at="947 614 106 32"><i class="ui btn">Get Started</i> 클릭</p>
 </section>
 
 <section id="mac-04">
   <h2>‘Chat’ 창 닫기</h2>
-  <img src="그림/mac04.png" alt="Chat 창 닫기 화면" width="1280" height="720">
+  <img src="assets/slides/mac04.png" alt="Chat 창 닫기 화면" width="1280" height="720">
   <p data-do="click" data-shot="chat" data-at="1166 39 28 28">오른쪽 <i class="ui tab">Chat</i> 탭의 <i class="ui ic">✕</i> 클릭</p>
   <aside><b>왜 닫나요?</b>Claude Code가 아닌 VS Code의 기본 AI 창입니다.</aside>
 </section>
 
 <section id="mac-05" data-pic="logo:extensions.svg" data-stop="확장 프로그램 내 설치">
   <h2>확장 프로그램 화면 열기</h2>
-  <img src="그림/mac05.png" alt="확장 화면 열기 화면" width="1120" height="640">
-  <p data-do="click" data-shot="main" data-at="8 217 34 34">왼쪽 사이드바의 <i class="ui ic"><img src="그림/로고/extensions.svg" alt="확장"></i> 확장 아이콘 클릭</p>
+  <img src="assets/slides/mac05.png" alt="확장 화면 열기 화면" width="1120" height="640">
+  <p data-do="click" data-shot="main" data-at="8 217 34 34">왼쪽 사이드바의 <i class="ui ic"><img src="assets/logos/extensions.svg" alt="확장"></i> 확장 아이콘 클릭</p>
   <kbd>Cmd+Shift+X</kbd>
 </section>
 
 <section id="mac-06">
   <h2>Claude Code 검색</h2>
-  <img src="그림/mac06.png" alt="Claude Code 검색 화면" width="1120" height="620">
+  <img src="assets/slides/mac06.png" alt="Claude Code 검색 화면" width="1120" height="620">
   <p data-do="type" data-shot="search0" data-at="56 72 282 27" data-text="62 74 84 22" data-typed="search" data-then="search" data-n="11"><q>Claude Code</q> 검색</p>
 </section>
 
 <section id="mac-07">
   <h2>Claude Code 확장 프로그램 설치</h2>
-  <img src="그림/mac07.png" alt="Claude Code 확장 설치 화면" width="1120" height="620">
+  <img src="assets/slides/mac07.png" alt="Claude Code 확장 설치 화면" width="1120" height="620">
   <p data-do="click" data-shot="search" data-at="286 155 48 20">맨 위 <i class="ui tab">Claude Code for VS Code</i>의 <i class="ui btn">Install</i> 클릭</p>
 </section>
 
 <section id="mac-08">
   <h2>게시자 신뢰 확인</h2>
-  <img src="그림/mac08.png" alt="게시자 신뢰 확인 화면" width="960" height="632">
+  <img src="assets/slides/mac08.png" alt="게시자 신뢰 확인 화면" width="960" height="632">
   <p data-do="click" data-shot="trust" data-at="661 490 157 30"><i class="ui btn">Trust Publisher &amp; Install</i> 클릭</p>
   <aside><b>왜 신뢰하는지 묻나요?</b>확장 프로그램은 내 컴퓨터에서 실행됩니다.<br>게시자가 Anthropic인지 확인하세요.</aside>
 </section>
@@ -402,38 +402,38 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="mac-09" data-pic="logo:claude.svg" data-stop="로그인">
   <h2>Claude Code 열기</h2>
-  <img src="그림/mac09.png" alt="Claude Code 열기 화면" width="1120" height="620">
-  <p data-do="click" data-shot="installed" data-at="8 260 34 34">왼쪽 사이드바의 <i class="ui ic"><img src="그림/로고/claude.svg" alt="Claude Code"></i> Claude Code 아이콘 클릭</p>
+  <img src="assets/slides/mac09.png" alt="Claude Code 열기 화면" width="1120" height="620">
+  <p data-do="click" data-shot="installed" data-at="8 260 34 34">왼쪽 사이드바의 <i class="ui ic"><img src="assets/logos/claude.svg" alt="Claude Code"></i> Claude Code 아이콘 클릭</p>
 </section>
 
 <section id="mac-10">
   <h2>Claude Code 로그인</h2>
-  <img src="그림/mac10.png" alt="로그인 화면" width="850" height="670">
+  <img src="assets/slides/mac10.png" alt="로그인 화면" width="850" height="670">
   <p data-do="click" data-shot="login" data-at="790 148 389 57"><i class="ui btn">Claude.ai subscription</i> 클릭 후 유료 계정으로 로그인</p>
 </section>
 
 <section id="mac-11">
   <h2>새 세션 열기</h2>
-  <img src="그림/mac11.png" alt="새 세션 열기 화면" width="1120" height="640">
+  <img src="assets/slides/mac11.png" alt="새 세션 열기 화면" width="1120" height="640">
   <p data-do="click" data-shot="claude" data-at="292 39 26 26">위쪽 <i class="ui ic">+</i> 클릭</p>
 </section>
 
 <section id="mac-12">
   <h2>안내 창 닫기</h2>
-  <img src="그림/mac12.png" alt="안내 창 닫기 화면" width="860" height="1040">
+  <img src="assets/slides/mac12.png" alt="안내 창 닫기 화면" width="860" height="1040">
   <p data-do="click" data-shot="newsession" data-at="1146 222 26 26">안내 창의 <i class="ui ic">✕</i> 클릭</p>
   <p data-do="click" data-shot="newsession" data-at="1051 605 26 26">아래쪽 안내문의 <i class="ui ic">✕</i> 클릭</p>
 </section>
 
 <section id="mac-13" data-pic="logo:terminal.png" data-stop="터미널 내 설치">
   <h2>터미널 내 Claude Code 설치</h2>
-  <img src="그림/mac13.png" alt="터미널용 Claude Code 설치 화면" width="860" height="320">
+  <img src="assets/slides/mac13.png" alt="터미널용 Claude Code 설치 화면" width="860" height="320">
   <p data-do="type" data-shot="prompt0" data-at="790 638 389 72" data-text="799 648 280 24" data-typed="prompt1" data-n="32"><q>터미널에서도 Claude Code를 쓸 수 있게 설치해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
 <section id="mac-14">
   <h2>PATH 설정</h2>
-  <img src="그림/mac14.png" alt="PATH 설정 화면" width="860" height="320">
+  <img src="assets/slides/mac14.png" alt="PATH 설정 화면" width="860" height="320">
   <p data-do="type" data-shot="prompt0" data-at="790 638 389 72" data-text="799 648 334 24" data-typed="prompt2" data-n="38"><q>터미널에서 claude 명령이 바로 실행되도록 PATH를 설정해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
   <aside><b>PATH가 무엇인가요?</b>터미널이 프로그램을 찾는 폴더 목록입니다.<br>등록하면 ‘claude’만 입력해도 실행됩니다.</aside>
 </section>
@@ -448,7 +448,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="mac-16">
   <h2>설치 확인</h2>
-  <img src="그림/mac16.png" alt="설치 확인 화면" width="860" height="320">
+  <img src="assets/slides/mac16.png" alt="설치 확인 화면" width="860" height="320">
   <p data-do="type" data-shot="prompt0" data-at="790 638 389 72" data-text="799 648 278 24" data-typed="prompt3" data-n="31"><q>새 터미널에서 claude 명령이 실행되는지 확인해 줘.</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
@@ -463,14 +463,14 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="mac-17">
   <h2>터미널 열기</h2>
-  <img src="그림/mac17.png" alt="터미널 열기 화면" width="1000" height="260">
+  <img src="assets/slides/mac17.png" alt="터미널 열기 화면" width="1000" height="260">
   <p data-do="click" data-shot="prompt9" data-at="1138 6 26 26">오른쪽 위의 <i class="ui ic"><svg viewBox="0 0 16 16"><path d="M2 2.500h12v11H2zM2 9.500h12" fill="none" stroke="currentColor" stroke-width="1.300"></path><path d="M2 9.500h12v4H2z" fill="currentColor"></path></svg></i> 패널 아이콘 클릭</p>
   <kbd>Cmd+J</kbd>
 </section>
 
 <section id="mac-18">
   <h2>터미널에서 Claude Code 실행</h2>
-  <img src="그림/mac18.png" alt="터미널에서 Claude Code 실행 화면" width="1016" height="188">
+  <img src="assets/slides/mac18.png" alt="터미널에서 Claude Code 실행 화면" width="1016" height="188">
   <p data-do="type" data-shot="term0" data-at="560 470 330 28" data-text="606 474 60 20" data-typed="termcmd" data-n="6"><q>claude</q> 입력 후 <kbd>Enter</kbd></p>
 </section>
 
@@ -482,7 +482,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 <section id="mac-20">
   <h2>실행 확인</h2>
-  <img src="그림/mac19.png" alt="실행 확인 화면" width="1016" height="166">
+  <img src="assets/slides/mac19.png" alt="실행 확인 화면" width="1016" height="166">
   <p data-do="look" data-shot="run" data-at="366 478 400 52">로고와 버전 확인하기</p>
 </section>
 
@@ -934,7 +934,7 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <p data-do="card" data-term="2022" data-ex="ChatGPT 출시">대화형 LLM의 등장</p>
   <p data-do="card" data-term="2025" data-ex="Ferreira et al. (2025)|https://arxiv.org/abs/2509.20187">‘Obsidian’ 개인 지식 베이스 연구</p>
   <p data-do="card" data-term="2026" data-ex="Andrej Karpathy (2026)|https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">에이전트 기반 개인 지식 베이스 구축과 유지·보수</p>
-  <ul data-words hidden><li>https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</li><li>https://www.youtube.com/watch?v=96jN2OCOfLs&amp;t=413s</li><li>화면/카파시_지식베이스.mp4</li><li>화면/카파시_지식베이스.vtt</li><li>Andrej Karpathy, “From Vibe Coding to Agentic Engineering” (Sequoia AI Ascent 2026, 06:53~07:24)</li></ul>
+  <ul data-words hidden><li>https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</li><li>https://www.youtube.com/watch?v=96jN2OCOfLs&amp;t=413s</li><li>assets/screens/카파시_지식베이스.mp4</li><li>assets/screens/카파시_지식베이스.vtt</li><li>Andrej Karpathy, “From Vibe Coding to Agentic Engineering” (Sequoia AI Ascent 2026, 06:53~07:24)</li></ul>
 </section>
 
 <section id="kb-01" data-cards data-scene="docs">
@@ -1976,8 +1976,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
   <div data-foot>
     <h3 class="sub2">배포 예시</h3>
     <div class="ex-grid">
-      <a href="https://korneo.github.io/KNO/" target="_blank" rel="noopener"><img src="화면/ex-kno.webp" alt="한국어 신어 관측 시스템 홈 화면"><div class="cap"><div><b>한국어 신어 관측 시스템</b><span>https://korneo.github.io/KNO/</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg></div></a>
-      <a href="https://korneo.github.io/KNO-KG/" target="_blank" rel="noopener"><img src="화면/ex-kno-kg.webp" alt="한국어 신어 지식 그래프 홈 화면"><div class="cap"><div><b>한국어 신어 지식 그래프</b><span>https://korneo.github.io/KNO-KG/</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg></div></a>
+      <a href="https://korneo.github.io/KNO/" target="_blank" rel="noopener"><img src="assets/screens/ex-kno.webp" alt="한국어 신어 관측 시스템 홈 화면"><div class="cap"><div><b>한국어 신어 관측 시스템</b><span>https://korneo.github.io/KNO/</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg></div></a>
+      <a href="https://korneo.github.io/KNO-KG/" target="_blank" rel="noopener"><img src="assets/screens/ex-kno-kg.webp" alt="한국어 신어 지식 그래프 홈 화면"><div class="cap"><div><b>한국어 신어 지식 그래프</b><span>https://korneo.github.io/KNO-KG/</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14L19 5"/><path d="M19 14v5H5V5h5"/></svg></div></a>
     </div>
   </div>
 </section>
@@ -2105,8 +2105,8 @@ UI 대신, 명령어로 컴퓨터를 조작하는 것</p>
 
 </article>
 </div>
-<script src="화면/터미널.js"></script>
-<script src="화면/마을.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/village.js"></script>
 <script>
 const $ = (q) => document.querySelector(q), speed = document.querySelector('#speed'), kids = (e) => [...e.children], secs = [...document.querySelectorAll('#src section')], arts = [...document.querySelectorAll('#src article')];
 const W = 1200, H = 760, FULL = {x: W / 2, y: H / 2, z: 1}, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2135,7 +2135,7 @@ const acts = secs.flatMap((s) => {
 const fill = (el, name) => {
   if (el.dataset.name === name) return; el.dataset.name = name;
   if (name.startsWith('t:')) el.innerHTML = `<div class="term"><header><i></i><i></i><i></i></header><pre>${TERM[name.slice(2)]}</pre></div>`;
-  else if (name) { const i = new Image(); i.src = `화면/${name}.webp`; i.alt = ''; el.replaceChildren(i); }
+  else if (name) { const i = new Image(); i.src = `assets/screens/${name}.webp`; i.alt = ''; el.replaceChildren(i); }
   else el.replaceChildren();
 };
 const ramp = (t, a, b) => { const p = Math.min(1, Math.max(0, (t - a) / (b - a))); return p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2; };
@@ -2277,7 +2277,7 @@ const SCENE = {
     const xs = [44, 422, 800], w = 356, cx = xs.map((x) => x + w / 2);
     const bus = `M600 176V218M${cx[0]} 218H${cx[2]}` + cx.map((x) => `M${x} 218V252`).join('');
     return draw(0, `<path stroke="var(--blue)" stroke-width="5" d="${bus}"/>`)
-      + at(180, 32, 840, 144, 0, 'cell ink box', `<div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:0 32px"><img src="그림/로고/clawd.svg" alt="" style="width:68px;height:68px;flex:none"><div style="text-align:left"><strong style="display:block;font-size:38px;color:#fff;line-height:1.2">${top.t}</strong><em style="display:block;margin-top:6px;font-size:22px!important;color:#CBD4DC">${top.e}</em></div></div>`)
+      + at(180, 32, 840, 144, 0, 'cell ink box', `<div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:0 32px"><img src="assets/logos/clawd.svg" alt="" style="width:68px;height:68px;flex:none"><div style="text-align:left"><strong style="display:block;font-size:38px;color:#fff;line-height:1.2">${top.t}</strong><em style="display:block;margin-top:6px;font-size:22px!important;color:#CBD4DC">${top.e}</em></div></div>`)
       + cols.map((col, ci) => {
         const items = col.d.split(';;').map((s) => s.split('|')), cls = ci === 1 ? 'only' : 'fill', hc = ci === 1 ? '#B4552B' : 'var(--ink)';
         return at(xs[ci], 252, w, 474, ci + 1, `cell ${cls} box`, '')
@@ -2294,7 +2294,7 @@ const flat = (a) => a.do === 'card' || a.do === 'menu', steps = (a) => kids(a).f
 const starry = (n) => [1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 24 24" class="${i <= n ? 'on' : ''}" style="animation-delay:${i * 70}ms"><path d="M12 2.600l2.900 5.900 6.500.950-4.700 4.600 1.100 6.450L12 17.450 6.200 20.500l1.100-6.450-4.700-4.600 6.500-.950z"/></svg>`).join('');
 const seen = () => { try { return new Set(JSON.parse(keep('seen') ?? '[]')); } catch { return new Set(); } };   // 본 장
 const stops = (own) => own.reduce((m, e) => { if (e.dataset.stop || !m.length || !own[0].dataset.stop) { const h = e.querySelector('h2'), [a, c] = e.dataset.stop?.split('|') ?? [h.firstChild.textContent, h.querySelector('span')?.textContent ?? '']; m.push({e, name: a, sub: c, pages: [e]}); } else m.at(-1).pages.push(e); return m; }, []);
-const emblem = (e, title) => { const v = (e.dataset.pic ?? document.querySelector(`#src [data-term="${title}"]`)?.dataset.pic)?.split(':'); return v?.[0] === 'logo' ? `<img src="그림/로고/${v[1].split('|')[0]}" alt="">` : `<svg viewBox="0 0 24 24">${DRAW[v?.[1] ?? 'plug']}</svg>`; };
+const emblem = (e, title) => { const v = (e.dataset.pic ?? document.querySelector(`#src [data-term="${title}"]`)?.dataset.pic)?.split(':'); return v?.[0] === 'logo' ? `<img src="assets/logos/${v[1].split('|')[0]}" alt="">` : `<svg viewBox="0 0 24 24">${DRAW[v?.[1] ?? 'plug']}</svg>`; };
 function shelf(box, own, name) {   // 순서 없이 골라 쓰는 목록
   const card = (e) => { const [a] = name(e); return `<a href="#${e.id}"><i>${emblem(e, a)}</i><b>${a}</b></a>`; };
   const combo = own.find((e) => e.dataset.kit === '조합');
@@ -2304,8 +2304,8 @@ function shelf(box, own, name) {   // 순서 없이 골라 쓰는 목록
   const top3 = [['plug-aside', '🥇'], ['plug-01', '🥈'], ['plug-08', '🥉']].map(([id, lab]) => { const e = own.find((x) => x.id === id); if (!e) return ''; const [a] = name(e); return `<a href="#${e.id}"><span class="m">${lab}</span>${emblem(e, a)}<b>${a}</b></a>`; }).join('');
   $('#top3').innerHTML = top3 ? `<h3>추천 TOP 3</h3><div class="shelf-medals">${top3}</div>` : '';
   box.className = 'shelf';
-  box.innerHTML = (combo ? `<div class="shelf-tip combo"><span>Claude Code가 여러 도구를 어떻게 함께 쓰는지 궁금하다면?</span><a href="#${combo.id}"><img src="그림/로고/clawd.svg" alt="">추천 조합 보러가기</a></div>` : '')
-    + (tip ? `<div class="shelf-tip"><span>내 작업에 맞는 플러그인을 찾고 싶다면?</span><a href="#${tip.id}"><img src="그림/로고/trendshift.png" alt="">${name(tip)[0]}</a></div>` : '')
+  box.innerHTML = (combo ? `<div class="shelf-tip combo"><span>Claude Code가 여러 도구를 어떻게 함께 쓰는지 궁금하다면?</span><a href="#${combo.id}"><img src="assets/logos/clawd.svg" alt="">추천 조합 보러가기</a></div>` : '')
+    + (tip ? `<div class="shelf-tip"><span>내 작업에 맞는 플러그인을 찾고 싶다면?</span><a href="#${tip.id}"><img src="assets/logos/trendshift.png" alt="">${name(tip)[0]}</a></div>` : '')
     + `<div class="shelf-grid">${[...new Set(main.map((e) => e.dataset.kit))].map((k) => `<h3>${k}</h3><div class="shelf-row">${main.filter((e) => e.dataset.kit === k).map(card).join('')}</div>`).join('')}</div>`
     + `<p class="shelf-note">※ 일부(Supabase, Figma, Dropbox 등)는 앱 설정의 커넥터 메뉴에서 연결합니다.</p>`
     + (browsers.length ? `<hr class="shelf-sep"><div class="shelf-sub"><strong>에이전트용 브라우저</strong><em>별도 앱</em></div><div class="shelf-grid"><h3>브라우저</h3><div class="shelf-row">${browsers.map(card).join('')}</div></div><div class="shelf-warn"><span>내 로그인 계정으로 실제 행동을 합니다. 민감한 계정에서는 맡길 범위를 먼저 정하세요.</span><a href="#cmd-permissions">/permissions 보기</a></div>` : '');
@@ -2324,7 +2324,7 @@ function roadmap(box, own, name) {
     + (kits ? rows.map((row, k) => { const [a, z] = at.filter((x) => x.k === k); return `<div class="kit" style="left:${(a.x + z.x) / 2}px;top:${a.y}px">${kits[k]}</div>`; }).join('') : '')
     + `<div class="goal" style="left:${goal}px;top:${y0 + dy * last}px"><svg viewBox="0 0 24 24"><path d="M6 22V3"/><path d="M6 3.500h13l-3 4 3 4H6z"/></svg></div>`
     + at.map((a, i) => { const [t] = name(a.e), to = stop.get(a.e).pages.find((e) => !read.has(e.id)) ?? a.e; return `<a href="#${to.id}" class="${done.has(a.e.id) ? 'seen' : ''}${a === next ? ' next' : ''}" style="left:${a.x}px;top:${a.y - rad}px;width:${Math.min(230, (E - L) / Math.max(1, a.n - 1) - 12)}px;animation-delay:${i * 45}ms"><i>${pic(a)}</i><b>${t}</b>${a.e.dataset.star ? `<em aria-label="별 ${a.e.dataset.star}개">${starry(a.e.dataset.star)}</em>` : ''}</a>`; }).join('')
-    + `<img class="walker" src="그림/로고/clawd.svg" alt="" style="offset-path:path('${way}')">`;
+    + `<img class="walker" src="assets/logos/clawd.svg" alt="" style="offset-path:path('${way}')">`;
   const doneCnt = at.filter((a) => done.has(a.e.id)).length;
   $('#title').insertAdjacentHTML('beforeend', `<em>${doneCnt} / ${at.length} 완료</em><button type="button" class="reset-btn"${doneCnt ? '' : ' disabled'}>초기화</button>`);
   $('#title .reset-btn').onclick = () => { if (!confirm('이 장의 학습 진도를 초기화할까요?')) return; const r = seen(); all.flatMap((s) => s.pages).forEach((e) => r.delete(e.id)); keep('seen', JSON.stringify([...r])); show(cur, null); toast('초기화 완료!'); };
@@ -2333,7 +2333,7 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
   const s = cur.s, name = (e) => { const h = e.querySelector('h2'); return [h.firstChild.textContent, h.querySelector('span')?.textContent ?? '']; };
   const item = (e, [a], lead = '') => `<a href="#${e.id}">${lead}<b>${a}</b></a>`, box = document.createElement('div');
   const listed = [...s.querySelectorAll('li')].map((e) => { const x = [e.firstChild.textContent, e.querySelector('span')?.textContent ?? '']; return e.dataset.to ? item({id: e.dataset.to}, x) : `<div class="soon"><b>${x[0]}</b><em>준비 중</em></div>`; }).join('');
-  if ('home' in s.dataset) return $('#cards').replaceChildren(Village.open(s.querySelector('h2').textContent));   // 화면/마을.js
+  if ('home' in s.dataset) return $('#cards').replaceChildren(Village.open(s.querySelector('h2').textContent));   // js/village.js
   if ('table' in s.dataset) {
     const lis = [...s.querySelectorAll('li')], medals = lis.filter((e) => e.dataset.medal), hasTool = lis.some((e) => e.dataset.tool);
     $('#top3').innerHTML = medals.length ? `<h3>필수 실습 TOP 3</h3><div class="shelf-medals">${medals.map((e) => `<a href="#${e.dataset.to}"><span class="m">${e.dataset.medal}</span><b>${e.dataset.short ?? e.textContent}</b></a>`).join('')}</div>` : '';
@@ -2342,10 +2342,10 @@ function menu(part, own, open) {   // 간지(data-cover)와 전체 목록(data-l
     const secs = [...new Set(lis.map((e) => e.dataset.sec).filter(Boolean))];
     const body = !lis.length ? `<div class="soon-box">${s.dataset.soon ?? '준비 중...'}</div>` : secs.length ? secs.map((g, gi) => `<h3${gi ? ` class="sub${Math.min(gi + 1, 3)}"` : ''}>${g}</h3>${mkTbl(lis.filter((e) => e.dataset.sec === g))}`).join('') : mkTbl(lis);
     const foot = s.querySelector('[data-foot]')?.innerHTML ?? '';
-    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div>${body}${foot}`;
+    box.className = 'part-tbl'; box.innerHTML = `<div class="head"><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="assets/logos/clawd.svg" alt=""></div>${body}${foot}`;
   } else if ('cover' in s.dataset) {
     const parts = open.filter((a) => a.dataset.group === part.dataset.group && !('head' in a.dataset));
-    box.className = 'part'; box.innerHTML = `<div><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="그림/로고/clawd.svg" alt=""></div><div class="rows${(s.querySelectorAll('li').length || own.length) > 4 ? ' many' : ''}">${listed || ( part.dataset.group ? parts.map((a) => item(a.children[0], [a.dataset.title, a.dataset.sub])).join('') : own.map((e) => item(e, name(e))).join(''))}</div>`;
+    box.className = 'part'; box.innerHTML = `<div><i>${s.dataset.cover}</i><strong>${name(s)[0]}</strong><img src="assets/logos/clawd.svg" alt=""></div><div class="rows${(s.querySelectorAll('li').length || own.length) > 4 ? ' many' : ''}">${listed || ( part.dataset.group ? parts.map((a) => item(a.children[0], [a.dataset.title, a.dataset.sub])).join('') : own.map((e) => item(e, name(e))).join(''))}</div>`;
   } else ('pick' in s.dataset ? shelf : roadmap)(box, own, name);
   $('#cards').replaceChildren(box);
 }
@@ -2461,7 +2461,7 @@ function show(next, prev) {
   $('#way').replaceChildren(...(n < 0 || pick ? [] : win.map((x, j) => {
     const idx = w0 + j, a = link(x.e, '', idx === here);
     a.className = (idx < here ? 'past' : '') + (j ? '' : ' head') + (j === win.length - 1 ? ' tail' : '');
-    a.innerHTML = `<span><i>${idx === here ? '<img src="그림/로고/clawd.svg" alt="">' : idx + 1}</i><b>${x.name}</b></span>`;
+    a.innerHTML = `<span><i>${idx === here ? '<img src="assets/logos/clawd.svg" alt="">' : idx + 1}</i><b>${x.name}</b></span>`;
     return a;
   })));
   $('#steps').style.visibility = n >= 0 && own.length > 1 && !pick ? '' : 'hidden'; $('#count').textContent = `${n + 1} / ${own.length}`;
@@ -2485,7 +2485,7 @@ function show(next, prev) {
   say.style.fontSize = ''; const tall = () => words.getClientRects().length && words.offsetHeight > 1.9 * parseFloat(getComputedStyle(words).fontSize) * 1.5;
   const size = parseFloat(getComputedStyle(p).fontSize); for (const f of [.92, .86, .8, .74]) { if (!tall() || size * f < 14.5) break; p.style.fontSize = size * f + 'px'; } if (tall()) p.style.fontSize = '';   // 조금 넘치면 글자를 줄여 한 줄로
   playing = false; start(prev); rest(); place(); if (still) { t = T.end; render(); } else play(true);
-  const after = path[path.indexOf(cur) + 1]; if (after?.shot && !after.shot.startsWith('t:')) new Image().src = `화면/${after.shot}.webp`;
+  const after = path[path.indexOf(cur) + 1]; if (after?.shot && !after.shot.startsWith('t:')) new Image().src = `assets/screens/${after.shot}.webp`;
 }
 const learned = () => { if (cur.do !== 'menu') keep('seen', JSON.stringify([...seen().add(cur.s.id)])); };
 let cheerRaf = 0;
@@ -2564,7 +2564,7 @@ addEventListener('keydown', (e) => {
   if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); if (cur.do) play(!playing); }
 });
 document.fonts.ready.then(() => cur.do && !flat(cur) && place()); open(); side(+(keep('nav') ?? 232), false);
-if (location.hostname === '127.0.0.1') document.body.append(Object.assign(document.createElement('script'), {src: '편집.js'}));   // ‘워크북 수정.command’로 열었을 때만 수정 단추가 나온다
+if (location.hostname === '127.0.0.1') document.body.append(Object.assign(document.createElement('script'), {src: 'js/editor.js'}));   // ‘edit-workbook.command’로 열었을 때만 수정 단추가 나온다
 </script>
 </body>
 </html>

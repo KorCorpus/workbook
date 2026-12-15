@@ -1,6 +1,6 @@
 import json,re,html,unicodedata
 from pathlib import Path
-S=Path('/private/tmp/claude-501/s/054694452451/scratchpad'); c=json.load(open(S/'cap.json'))
+S=Path(__file__).resolve().parent/'runs'; c=json.load(open(S/'cap.json'))
 txt=lambda r:''.join(s for s,_ in r).rstrip()
 wd=lambda s:sum(2 if unicodedata.east_asian_width(x) in 'WF' else 0 if unicodedata.combining(x) else 1 for x in s)
 for k,v in c.items(): c[k]=[[[unicodedata.normalize('NFC',s).replace('\xa0',' '),a] for s,a in r] for r in v]
@@ -35,4 +35,4 @@ for k,v in F.items():
     v=v[:30]
     while v and not txt(v[-1]): v.pop()
     out[k]=''.join(f'<div>{row(r)}</div>' for r in v); print('==',k); [print(i,txt(r)) for i,r in enumerate(v)]
-Path.home().joinpath('Desktop/클로드코드 강의/워크북/화면/터미널.js').write_text('// 실제 Claude Code v2.1.346 실행 화면(2026-12-12). 작업 폴더 이름만 ~/work로 바꿈\nconst TERM = '+json.dumps(out,ensure_ascii=False,indent=0)+';\n')
+Path.home().joinpath('Desktop/클로드코드 강의/워크북/js/terminal.js').write_text('// 실제 Claude Code v2.1.346 실행 화면(2026-12-12). 작업 폴더 이름만 ~/work로 바꿈\nconst TERM = '+json.dumps(out,ensure_ascii=False,indent=0)+';\n')

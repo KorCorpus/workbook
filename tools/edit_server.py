@@ -4,9 +4,10 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-PAGE, LOG, PORT = HERE / 'index.html', HERE / '만들기' / '수정 기록.jsonl', 8917
-MEMO = HERE / '만들기' / '메모.json'
+HERE = Path(__file__).resolve().parent.parent   # 워크북 폴더
+PAGE, LOG, PORT = HERE / 'index.html', HERE / 'edits' / 'history.jsonl', 8917
+MEMO = HERE / 'edits' / 'memos.json'
+MEMO.parent.mkdir(exist_ok=True)
 HOSTS, lock, past = {f'127.0.0.1:{PORT}'}, threading.Lock(), []
 
 

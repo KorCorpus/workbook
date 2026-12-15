@@ -1,12 +1,12 @@
 # /// script
 # dependencies=["pyte","pexpect"]
 # ///
-import unicodedata,sys,re,pyte,pexpect,os,time,json
-S='/private/tmp/claude-501/s/054694452451/scratchpad/'
-env={k:v for k,v in os.environ.items() if not k.startswith(('CLAUDE','AI_AGENT'))}; env.update(TERM='xterm-256color',COLORTERM='truecolor',LANG='ko_KR.UTF-8',GIT_AUTHOR_NAME='learner',GIT_AUTHOR_EMAIL='learner@example.com',GIT_COMMITTER_NAME='learner',GIT_COMMITTER_EMAIL='learner@example.com')
+import sys,re,pyte,pexpect,os,time,json
+S=__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/runs/'
+env={k:v for k,v in os.environ.items() if not k.startswith(('CLAUDE','AI_AGENT'))}; env.update(TERM='xterm-256color',COLORTERM='truecolor',LANG='ko_KR.UTF-8')
 W,H=96,64
 sc=pyte.Screen(W,H); st=pyte.ByteStream(sc); out={}
-p=pexpect.spawn('/Users/san/.local/bin/claude',['--setting-sources','project','--model','opus',*sys.argv[2:]],cwd=S+'n11/지식 베이스',env=env,dimensions=(H,W))
+p=pexpect.spawn('/Users/san/.local/bin/claude',['--setting-sources','project','--model','opus',*sys.argv[2:]],cwd=S+sys.argv[1][:2]+'/설문 분석',env=env,dimensions=(H,W))
 def w(t):
     e=time.time()+t
     while time.time()<e:
@@ -38,13 +38,6 @@ def ask(n,c,m,esc=False):
     p.send(c); w(1.5); shot(n+'_typed'); p.send('\r'); idle(m); shot(n+'_run')
     if esc: p.send('\x1b'); w(1.5)
     json.dump(out,open(S+'q_'+sys.argv[1]+'.json','w'),ensure_ascii=False)
-
-
-R={'n_note':'원문의 PDF를 읽고 논문별, 개념별 Markdown 문서를 만들어 [[링크]]로 연결해 줘.',
-'n_git':'Git 저장소를 초기화하고 문서를 커밋해 줘. PDF는 .gitignore에 추가해 줘.',
-'n_q':'신어의 정의가 논문마다 어떻게 달라? 문서에만 근거해 답하고 논문과 쪽수를 표시해 줘.',
-'n_check':'답변의 인용을 원문 PDF와 대조해 틀린 부분을 문서에서 수정해 줘.'}
-for t in R.values(): assert sum(2 if unicodedata.east_asian_width(x) in 'WF' else 1 for x in t)<92,t
-json.dump(R,open(S+'rules_n2.json','w'),ensure_ascii=False)
-for k,t in R.items(): ask(k,t,1500)
+T=json.load(open(S+'q.json'))
+for a in T[sys.argv[1]]: ask(*a)
 p.close(force=True)

@@ -2,7 +2,7 @@
 # dependencies=["pyte","pexpect"]
 # ///
 import unicodedata,sys,re,pyte,pexpect,os,time,json
-S='/private/tmp/claude-501/s/054694452451/scratchpad/'
+S=__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/runs/'
 env={k:v for k,v in os.environ.items() if not k.startswith(('CLAUDE','AI_AGENT'))}; env.update(TERM='xterm-256color',COLORTERM='truecolor',LANG='ko_KR.UTF-8',GIT_AUTHOR_NAME='learner',GIT_AUTHOR_EMAIL='learner@example.com',GIT_COMMITTER_NAME='learner',GIT_COMMITTER_EMAIL='learner@example.com')
 W,H=96,64
 sc=pyte.Screen(W,H); st=pyte.ByteStream(sc); out={}

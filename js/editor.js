@@ -1,4 +1,4 @@
-// 화면에서 문구를 고치고 지운다. ‘워크북 수정.command’(편집 서버)로 열었을 때만 쓰인다
+// 화면에서 문구를 고치고 지운다. ‘edit-workbook.command’(편집 서버)로 열었을 때만 쓰인다
 (async () => {
   let raw = await (await fetch('index.html', {cache: 'no-store'})).text(), sec = null, on = false;
   const dirty = new Set(), titles = new Map(), $$ = (q, r = document) => [...r.querySelectorAll(q)];
@@ -87,11 +87,11 @@
     for (let k = 0; k < 4 && n && n.id !== 'stage' && !hit; k++, n = n.parentElement) { const v = flat(n.textContent); if (v) hit = all.find((x) => flat(x.textContent) === v) ?? all.find((x) => v.length > 1 && flat(x.textContent).includes(v)); }
     if (hit) { hit.focus(); hit.scrollIntoView({block: 'center'}); getSelection().selectAllChildren(hit); getSelection().collapseToEnd(); }
   }, true);
-  // 메모: 화면을 누르면 그 자리에 붙고 ‘만들기/메모.json’에 저장된다. Claude가 읽어 고친 뒤 지운다
+  // 메모: 화면을 누르면 그 자리에 붙고 ‘edits/memos.json’에 저장된다. Claude가 읽어 고친 뒤 지운다
   document.head.append(Object.assign(document.createElement('style'), {textContent: `
     body.memoing :is(#stage, #title, #order), body.memoing :is(#stage, #title, #order) * { cursor:crosshair !important; } #memo.on { background:#FFE27A; }
     .memo { position:fixed; z-index:50; width:230px; border-radius:8px; background:#FFE27A; box-shadow:0 3px 10px #0003; font-size:17px; line-height:1.45; } .memo div { display:flex; justify-content:flex-end; cursor:grab; touch-action:none; } .memo button { border:0; background:none; padding:4px 10px; font-size:15px; } .memo p { margin:0; padding:0 14px 14px; min-height:38px; outline:0; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; } .memo p:empty::before { content:'메모 입력'; color:#8A7430; }`}));
-  const memos = new Map(Object.entries(await fetch('만들기/메모.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : {}))), tag = Object.assign(document.createElement('button'), {id: 'memo'}); toggle.after(tag);
+  const memos = new Map(Object.entries(await fetch('edits/memos.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : {}))), tag = Object.assign(document.createElement('button'), {id: 'memo'}); toggle.after(tag);
   let memoing = false;
   const label = () => { tag.textContent = (memoing ? '메모 닫기' : '메모') + (memos.size ? ` (${memos.size})` : ''); tag.classList.toggle('on', memoing); document.body.classList.toggle('memoing', memoing); };
   const store = (id) => post('memo', {id, memo: memos.get(id) ?? null});

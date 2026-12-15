@@ -2,11 +2,11 @@
 # dependencies=["pyte","pexpect"]
 # ///
 import sys,re,pyte,pexpect,os,time,json
-S='/private/tmp/claude-501/s/054694452451/scratchpad/'
+S=__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/runs/'
 env={k:v for k,v in os.environ.items() if not k.startswith(('CLAUDE','AI_AGENT'))}; env.update(TERM='xterm-256color',COLORTERM='truecolor',LANG='ko_KR.UTF-8')
 W,H=96,64
 sc=pyte.Screen(W,H); st=pyte.ByteStream(sc); out={}
-p=pexpect.spawn('/Users/san/.local/bin/claude',['--setting-sources','project','--model','opus',*sys.argv[2:]],cwd=S+'n8/데이터 분석',env=env,dimensions=(H,W))
+p=pexpect.spawn('/Users/san/.local/bin/claude',['--setting-sources','project','--model','opus',*sys.argv[2:]],cwd=S+'n5/지식 베이스',env=env,dimensions=(H,W))
 def w(t):
     e=time.time()+t
     while time.time()<e:
@@ -38,10 +38,9 @@ def ask(n,c,m,esc=False):
     p.send(c); w(1.5); shot(n+'_typed'); p.send('\r'); idle(m); shot(n+'_run')
     if esc: p.send('\x1b'); w(1.5)
     json.dump(out,open(S+'q_'+sys.argv[1]+'.json','w'),ensure_ascii=False)
-
-R=json.load(open(S+'rules.json'))
-def save(): json.dump(out,open(S+'q_n8.json','w'),ensure_ascii=False)
-shot('m_auto')
-for k in('m_manual','m_edit','m_plan','m_auto2'): p.send('\x1b[Z'); w(1.5); shot(k)
-for k,t in R.items(): ask(k,t,180); save()
-ask('r_memory','/memory',12,True); save(); p.close(force=True)
+T=json.load(open(S+'q.json'))
+import shutil
+for a in T[sys.argv[1]]:
+    if a[0]=='cp': [shutil.copy(S+'kbsrc/'+f,S+'n5/지식 베이스/원문/') for f in a[1]]
+    else: ask(*a)
+p.close(force=True)

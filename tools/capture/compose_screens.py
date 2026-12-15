@@ -4,7 +4,7 @@
 import cv2,numpy as np
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-H=Path.home(); A=H/'Desktop/클로드코드 강의/tmp/appx'; O=H/'Desktop/클로드코드 강의/워크북/화면'; O.mkdir(exist_ok=True)
+H=Path.home(); A=H/'Desktop/클로드코드 강의/tmp/appx'; O=H/'Desktop/클로드코드 강의/워크북/assets/screens'; O.mkdir(exist_ok=True)
 rd=lambda p:cv2.imdecode(np.fromfile(str(p),np.uint8),1)
 def full(n): return cv2.resize(rd(A/'dark'/f'{n}.png'),(2400,1520),interpolation=cv2.INTER_LANCZOS4)
 def put(f,k,x,y,clip=None):
