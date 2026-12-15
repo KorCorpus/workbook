@@ -108,7 +108,7 @@ const Village = (() => {
     box.innerHTML = `<div class="lcd"><canvas width="${VW}" height="${VH}" role="img" aria-label="${title}"></canvas><div class="score" aria-label="만난 사람"><svg viewBox="0 0 14 14"><path d="M5 1h4v3h4v4h-2v5H8v-2H6v2H3V8H1V4h4z"/></svg><b>${count()}</b></div><h3>${title.replace('인문학도를 위한 Claude Code Workbook', '인문학도를 위한\nClaude Code\nWorkbook')}</h3><div class="talk" role="dialog" aria-live="polite" hidden></div></div>`
       + `<div class="pad" role="group" aria-label="방향키">${[['up', '위', '1/2'], ['left', '왼쪽', '2/1'], ['down', '아래', '3/2'], ['right', '오른쪽', '2/3']].map(([d, n, p]) => `<button data-dir="${d}" aria-label="${n}" style="grid-area:${p}"><svg viewBox="0 0 10 10" style="rotate:${{up: 0, right: 90, down: 180, left: 270}[d]}deg"><path d="M4 2h2v1h1v1h1v1h1v2H1V5h1V4h1V3h1z"/></svg></button>`).join('')}<i></i></div>`
       + `<button class="key" aria-label="컨트롤 대화·점프">CTRL</button><button class="alt" aria-label="알트 빠르게 달리기">ALT</button><button class="auto" aria-pressed="false"><i></i>AUTO</button><div class="brand">${title}</div><div class="holes"></div>`;
-    const g = box.querySelector('canvas').getContext('2d'), talk = box.querySelector('.talk'), head = box.querySelector('h3'); head.hidden = met;   // 제목은 처음 움직일 때까지만
+    const g = box.querySelector('canvas').getContext('2d'), talk = box.querySelector('.talk'), head = box.querySelector('h3'); head.hidden = true;   // 제목 카드는 졸업 때만 보인다. 처음은 교수의 대화로 시작한다
     const me = {...home, from: null, t: 0, route: [], aim: null, leg: 1, jump: 0}, held = [], folk = FOLK.map((f, i) => ({...f, i, face: 'down', jump: 0})); let last = performance.now(), line = null, cam = {x: 0, y: 0}, party = 0, auto = false, keyDash = false, btnDash = false;
     const isDash = () => keyDash || btnDash;
     const who = (x, y) => folk.find((f) => f.at[0] === x && f.at[1] === y), solid = (x, y) => !WALK.includes(world.ground[y]?.[x]) || !!who(x, y);
@@ -173,7 +173,7 @@ const Village = (() => {
     box.querySelector('.alt').onclick = () => { btnDash = !btnDash; light(); };
     box.querySelector('.auto').onclick = () => { if (!auto && solved.size === FOLK.length) { solved.clear(); party = 0; head.classList.add('gone'); box.querySelector('.score b').textContent = count(); } setAuto(!auto); };
     game = {box, press, lift, act, sprint, talking: () => !!line, stop: () => { held.length = 0; keyDash = false; light(); }, look: () => ({cam, x: me.x, y: me.y, route, solved: solved.size, auto})}; requestAnimationFrame(frame);
-    if (!greeted) setTimeout(() => { if (box.isConnected && !greeted) meet(folk[0]); }, 1300);   // 교수가 먼저 축하한다
+    if (!greeted) setTimeout(() => { if (box.isConnected && !greeted) meet(folk[0]); }, 0);   // 교수가 먼저 축하한다
     return box;
   }
   const isAlt = (e) => e.key === 'Alt' || e.code === 'AltLeft' || e.code === 'AltRight';
