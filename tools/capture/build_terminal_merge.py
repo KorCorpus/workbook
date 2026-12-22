@@ -59,4 +59,4 @@ out={k:''.join(f'<div>{row(r)}</div>' for r in v) for k,v in F.items()}
 for k,v in F.items():
     if k in RULES or k[:2] in('r_','w_','n_') and k.endswith('_run') or k in('zz','rewind_run','context_run','export_run','compact_run','clear_run','resume_run'): print('==',k); [print(i,txt(r)) for i,r in enumerate(v)]
 bad=[k for k,v in out.items() if '/private/' in v or 'claude-501' in v or '/Users/' in v]; print('개인 경로 남은 화면',bad)
-Path.home().joinpath('Documents/강의/20261223_연세대학교 특강/워크북/js/terminal.js').write_text('// 실제 Claude Code v2.1.346 실행 화면(2026-12-12). 작업 폴더와 세션 이름만 ‘데이터 분석’으로 바꿈\nconst TERM = '+json.dumps(out,ensure_ascii=False,indent=0)+';\n')
+Path.home().joinpath('Documents/앱/02_클로드코드 워크북/워크북/js/terminal.js').write_text('// 실제 Claude Code v2.1.346 실행 화면(2026-12-12). 작업 폴더와 세션 이름만 ‘데이터 분석’으로 바꿈\nconst TERM = '+json.dumps(out,ensure_ascii=False,indent=0)+';\n')

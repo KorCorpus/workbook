@@ -35,4 +35,4 @@ for k,v in F.items():
     v=v[:30]
     while v and not txt(v[-1]): v.pop()
     out[k]=''.join(f'<div>{row(r)}</div>' for r in v); print('==',k); [print(i,txt(r)) for i,r in enumerate(v)]
-Path.home().joinpath('Documents/강의/20261223_연세대학교 특강/워크북/js/terminal.js').write_text('// 실제 Claude Code v2.1.346 실행 화면(2026-12-12). 작업 폴더 이름만 ~/work로 바꿈\nconst TERM = '+json.dumps(out,ensure_ascii=False,indent=0)+';\n')
+Path.home().joinpath('Documents/앱/02_클로드코드 워크북/워크북/js/terminal.js').write_text('// 실제 Claude Code v2.1.346 실행 화면(2026-12-12). 작업 폴더 이름만 ~/work로 바꿈\nconst TERM = '+json.dumps(out,ensure_ascii=False,indent=0)+';\n')
